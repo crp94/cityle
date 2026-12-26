@@ -1,24 +1,20 @@
+'use client';
+
+import NextLink from 'next/link';
+import { usePathname } from 'next/navigation';
 import { getTranslation } from '@/lib/i18n';
+import { localePath, LOCALES, saveLocale } from '@/lib/locales';
+import { useLocale } from '@/lib/useLocale';
 
 const CREDIT_URL = 'https://carlosrodriguezpardo.es/';
 const CREDIT_NAME = 'Carlos Rodríguez-Pardo';
+const LANGUAGE_NAMES = { en: 'English', es: 'Español', it: 'Italiano' };
 
-/**
- * Global, single-line credit footer mounted once in the root layout so it
- * renders on genuinely every route (daily/unlimited/archive/photo game,
- * Atlas, Almanac, Marathon, result pages, challenge links) without touching
- * any individual page. Deliberately separate from GameApp.tsx's own inline
- * footer (methodology/sources button + tagline), which stays untouched and
- * simply sits above this one on the two routes that render GameApp.
- *
- * Plain server component: no hooks, no client-side state needed. Locale
- * switching elsewhere in the app is a client-only preference (localStorage,
- * read inside GameApp) that a root-layout server component has no way to
- * read, so this quiet credit line renders in the default locale, matching
- * the <html lang="en"> the root layout already declares.
- */
+/** On every page: the credit line, and this page in the other languages. */
 export default function Footer() {
-  const t = getTranslation('en');
+  const pathname = usePathname();
+  const locale = useLocale();
+  const t = getTranslation(locale);
 
   return (
     <footer className="border-t border-white/10 bg-[#0A0C10] py-4 text-center text-xs text-[#8f9dac]">
@@ -33,6 +29,22 @@ export default function Footer() {
           {CREDIT_NAME}
         </a>
       </p>
+      <nav aria-label={t.languageLabel} className="mt-1 flex justify-center gap-1">
+        {LOCALES.map((other) => (
+          <NextLink
+            key={other}
+            href={localePath(other, pathname)}
+            hrefLang={other}
+            lang={other}
+            prefetch={false}
+            aria-current={other === locale ? 'true' : undefined}
+            onClick={() => saveLocale(other)}
+            className="px-2 py-2.5 transition-colors hover:text-[#c5ced7] aria-[current]:font-semibold aria-[current]:text-[#c5ced7]"
+          >
+            {LANGUAGE_NAMES[other]}
+          </NextLink>
+        ))}
+      </nav>
     </footer>
   );
 }

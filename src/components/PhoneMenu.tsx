@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/components/Link';
 import { CalendarDays, HelpCircle, Menu, X, type LucideIcon } from 'lucide-react';
 import type { Locale, Translations } from '../lib/i18n';
 import { exploreGroups } from './ExploreMenu';

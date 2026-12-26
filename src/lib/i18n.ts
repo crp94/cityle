@@ -2,6 +2,12 @@ export type Locale = 'en' | 'es' | 'it';
 
 export interface Translations {
   locale: Locale;
+  siteTitle: string;
+  playCityle: string;
+  challengeShareText: string;
+  notesLanguageNote: string;
+  notFoundTitle: string;
+  notFoundText: string;
   yearUnit: string;
   ageUnit: string;
   photoClueAlt: string;
@@ -634,6 +640,12 @@ export interface Translations {
 export const TRANSLATIONS: Record<Locale, Translations> = {
   en: {
     locale: 'en',
+    siteTitle: 'Cityle — Urban Climate Deduction',
+    playCityle: 'Play Cityle',
+    challengeShareText: 'Think you can find this city faster than me?',
+    notesLanguageNote: '',
+    notFoundTitle: 'Page not found',
+    notFoundText: 'There is no page at this address. The link may be mistyped or out of date.',
     yearUnit: 'yr',
     ageUnit: 'yr',
     photoClueAlt: "Photo clue. The city stays hidden until the game ends.",
@@ -1206,6 +1218,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
   },
   es: {
     locale: 'es',
+    siteTitle: 'Cityle — Adivina la ciudad por su clima',
+    playCityle: 'Jugar a Cityle',
+    challengeShareText: '¿Crees que puedes encontrar esta ciudad antes que yo?',
+    notesLanguageNote: 'Los ensayos están en inglés.',
+    notFoundTitle: 'Página no encontrada',
+    notFoundText: 'No hay ninguna página en esta dirección. Puede que el enlace esté mal escrito o ya no exista.',
     yearUnit: 'año',
     ageUnit: 'años',
     photoClueAlt: "Foto pista. La ciudad queda oculta hasta el final de la partida.",
@@ -1778,6 +1796,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
   },
   it: {
     locale: 'it',
+    siteTitle: 'Cityle — Indovina la città dal suo clima',
+    playCityle: 'Gioca a Cityle',
+    challengeShareText: 'Pensi di trovare questa città prima di me?',
+    notesLanguageNote: 'I saggi sono in inglese.',
+    notFoundTitle: 'Pagina non trovata',
+    notFoundText: 'Non c’è nessuna pagina a questo indirizzo. Il link potrebbe essere sbagliato o non più valido.',
     yearUnit: 'anno',
     ageUnit: 'anni',
     photoClueAlt: "Foto indizio. La città resta nascosta fino alla fine della partita.",

@@ -15,7 +15,8 @@ import {
 import { assertNever } from './exhaustive';
 import { climateMatch, matchSquares, MAX_POINTS } from './climateRules';
 import { DAILY_POOL, findPoolCity, getCycleInfo, poolForCycle, seededShuffle, type DailyPoolGroup } from './dailyPool';
-import { SITE_URL } from './siteUrl';
+import { localeUrl } from './locales';
+import type { Locale } from './i18n';
 
 /**
  * Returns the day number since project epoch (e.g. Aug 1, 2026).
@@ -311,7 +312,9 @@ export function generateShareText(
   mode: GameMode = 'daily',
   maxGuesses: number = 6,
   /** Set for a game with the climate rules. */
-  climateGame?: { target: City; points: number }
+  climateGame?: { target: City; points: number },
+  /** Whose address the text links to. */
+  locale: Locale = 'en'
 ): string {
   const scoreText = won ? `${guesses.length}/${maxGuesses}` : `X/${maxGuesses}`;
   // Archive shares are tagged distinctly so a replayed-with-hindsight result
@@ -352,7 +355,7 @@ export function generateShareText(
       const filled = matchSquares(match);
       return `${'🟧'.repeat(filled)}${'⬛'.repeat(5 - filled)} ${match}%`;
     });
-    return `${title}${won ? ` · ${points}/${MAX_POINTS}` : ''}\n\n${rows.join('\n')}\n\n${SITE_URL}`;
+    return `${title}${won ? ` · ${points}/${MAX_POINTS}` : ''}\n\n${rows.join('\n')}\n\n${localeUrl(locale)}`;
   }
 
   const rows = guesses.map((g) => {
@@ -371,5 +374,5 @@ export function generateShareText(
     return `${continentBox}${popBox}${pmBox}${koppenBox} 🧭 ${g.distanceKm.toLocaleString()}km ${g.bearingArrow}`;
   });
 
-  return `${title}\n\n${rows.join('\n')}\n\n${SITE_URL}`;
+  return `${title}\n\n${rows.join('\n')}\n\n${localeUrl(locale)}`;
 }

@@ -46,7 +46,7 @@
  * covers it.
  */
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = `cityle-${CACHE_VERSION}`;
 
 // Small, stable (non-content-hashed) app-shell URLs safe to precache by
@@ -54,6 +54,8 @@ const CACHE_NAME = `cityle-${CACHE_VERSION}`;
 // those are content-hashed per build and unknown to this hand-written file.
 const PRECACHE_URLS = [
   '/',
+  '/es',
+  '/it',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
@@ -169,7 +171,8 @@ async function networkFirst(request) {
     // No network and nothing cached for this exact URL yet (e.g. first-ever
     // visit was offline) — fall back to the cached root shell if we have
     // it, otherwise let the failure propagate.
-    const shell = await cache.match('/');
+    const language = new URL(request.url).pathname.match(/^\/(?:es|it)(?=\/|$)/);
+    const shell = (language && (await cache.match(language[0]))) || (await cache.match('/'));
     if (shell) return shell;
     throw error;
   }

@@ -9,9 +9,12 @@
 // Kept fully static (solid colors, text, flex layout only — no external
 // font/image fetches) so both images can be generated at build time.
 
+import type { Locale } from '@/lib/i18n';
+import { getPageTexts } from '@/lib/pageTexts';
+
 const TILE_COLORS = ['#3FD17C', '#FFB238', '#3FD17C', '#FFB238', '#3FD17C'];
 
-export function buildOgLayout() {
+export function buildOgLayout(locale: Locale) {
   return (
     <div
       style={{
@@ -55,7 +58,7 @@ export function buildOgLayout() {
             textTransform: 'uppercase',
           }}
         >
-          Urban &amp; Climate Deduction
+          {getPageTexts(locale).previewTagline}
         </div>
         <div
           style={{

@@ -1,0 +1,298 @@
+import type { Locale } from './i18n';
+
+/** Texts that only the server renders: titles, shared pages and preview images. Kept out of the browser's code. */
+const en = {
+  siteDescription: 'Identify a curated global city in six guesses using progressive climate, population, urban-form, and map clues.',
+  almanacTitle: 'City Almanac — Browse All 255 Cities | Cityle',
+  almanacDescription:
+    'Browse the full curated pool of 255 Cityle cities — photo, flag, and Köppen climate class for every one, filterable by continent, climate group, and population tier. No spoilers, no stats.',
+  atlasTitle: 'Atlas — Compare Any Two Cities | Cityle',
+  atlasDescription:
+    'Pick any two cities from the full Cityle pool and see them side by side — climate, population, mobility, and 2050 climate outlook compared at a glance.',
+  compareTitle: '{a} vs {b} — Atlas | Cityle',
+  compareDescription: '{a} and {b} side by side: climate, air, population, mobility and the 2050 climate outlook.',
+  marathonTitle: "Marathon — Today's 5-City Sequence | Cityle",
+  marathonDescription:
+    'Marathon of the Day: five curated cities in the same guess sequence for every player today. Solve as many as you can — your score is directly comparable to anyone else who runs it.',
+  notesTitle: "Curator's Notes | Cityle",
+  notesDescription:
+    "First-person essays from Cityle's curator — why specific cities earned a spot in the pool, honest limits of the data, and the equity angle behind the game's numbers.",
+  playlistsTitle: 'Curated Playlists | Cityle',
+  playlistsDescription:
+    'Themed, curated runs through the Cityle city pool — built around one climate or urban angle at a time, using the same guess-and-clue mechanics as Marathon. Play any playlist, in any order.',
+  playlistTitle: '{name} — Playlist | Cityle',
+  quickfireTitle: 'Sixty-Second Cityle — Quick City Comparisons | Cityle',
+  quickfireDescription: 'Four cities, one stat, sixty seconds: which is the hottest, the wettest, the biggest or the highest? Play as often as you like.',
+  timeMachineTitle: 'Climate Time Machine — Guess a City from Its 2050 Climate | Cityle',
+  timeMachineDescription: 'Find the city from the climate projected for it in 2050. Six guesses, a new city every time.',
+
+  previewTagline: 'Urban & Climate Deduction',
+  play: 'Play Cityle',
+  resultNotFound: 'Result not found — Cityle',
+  resultNotFoundDescription: 'This Cityle result link is invalid or has expired.',
+
+  resultLabel: 'Cityle Result',
+  solvedTitle: 'Solved {what} in {score} — Cityle',
+  missedTitle: 'Missed {what} in {score} — Cityle',
+  resultDescription: 'Can you find {city} faster? Play Cityle, the daily game of guessing a city from its climate and urban data.',
+  theCity: 'the city',
+  solvedHeadline: 'SOLVED IT.',
+  missedHeadline: 'NOT TODAY.',
+  solvedIn: 'Solved in {n}/6 guesses',
+  notFoundIn: 'Not found in {n} guesses',
+  revealedAfter: 'Revealed after {n} guesses',
+  cityHidden: 'The city stays hidden here so you can still play it.',
+  scoreGrid: 'Score Grid',
+  playThisCity: 'Play this city',
+  challengeFriend: 'Challenge a friend to this exact city',
+  modeDaily: 'DAILY',
+  modeArchive: 'ARCHIVE',
+  modeChallenge: 'CHALLENGE',
+  modePhoto: 'PHOTO',
+  modeUnlimited: 'UNLIMITED',
+  previewWhichCity: 'Which city is it?',
+  previewSixGuesses: 'Six guesses. Real climate clues.',
+  previewGuesses: 'GUESSES',
+  previewPoints: 'POINTS',
+  previewSolved: 'SOLVED',
+  previewMatch: '{n}% climate match',
+
+  marathonResultLabel: 'Cityle Marathon Result',
+  playlistResultLabel: 'Cityle Playlist Result',
+  marathonResultDescription: 'Can you beat this Cityle Marathon run? Play the daily five-city Marathon, built on real climate and urban data.',
+  playlistResultDescription: "Can you beat this run through {name}? Play Cityle's curated playlists, built on real climate and urban data.",
+  marathon: 'Marathon',
+  playlist: 'Playlist',
+  fiveCityRun: 'FIVE-CITY RUN',
+  playlistRun: 'PLAYLIST RUN',
+  totalScore: 'TOTAL SCORE',
+  columnCity: 'City',
+  columnGuesses: 'Guesses',
+  columnResult: 'Result',
+  cityNumber: 'City {n}',
+  solved: 'Solved',
+  missed: 'Missed',
+  playMarathon: "Play Today's Marathon",
+  playPlaylist: 'Play This Playlist',
+  allPlaylists: 'All Playlists',
+
+  challengeLabel: 'CHALLENGE LINK',
+  challengeTitle: 'Cityle Challenge — Can You Find This City?',
+  challengeDescription: 'Someone challenged you to find a city in six guesses, from its climate and urban data.',
+  challengeBroken: 'This challenge link looks broken.',
+  challengeBrokenText:
+    "It may have been mistyped, cut off when it was shared, or it just isn't a valid Cityle challenge. No city was harmed — just head back and start a fresh game, or ask your friend to resend it.",
+  backToCityle: 'Back to Cityle',
+
+  postcardLabel: 'Cityle Postcard',
+  postcardTitle: '{city} — a Cityle Postcard',
+  postcardDescription:
+    "A generative skyline poster for {city}, {country} — built from the city's own real urban-form data. Play Cityle, the daily city-guessing game built on real climate and urban data.",
+  postcardNotFound: 'Postcard not found — Cityle',
+  postcardNote: 'Generative art, deterministic per city — the same seed always draws the same postcard.',
+
+  statPopulation: 'Population',
+  statMeanTemp: 'Mean Temp',
+  statElevation: 'Elevation',
+  statTransit: 'Transit Share',
+};
+
+export type PageTexts = typeof en;
+
+const es: PageTexts = {
+  siteDescription: 'Encuentra una ciudad del mundo en seis intentos con pistas sobre su clima, su población, su forma urbana y su mapa.',
+  almanacTitle: 'Almanaque de ciudades — Las 255 ciudades | Cityle',
+  almanacDescription:
+    'Explora las 255 ciudades de Cityle: foto, bandera y clima de Köppen de cada una, con filtros por continente, grupo climático y población. Sin destripes ni estadísticas.',
+  atlasTitle: 'Atlas — Compara dos ciudades | Cityle',
+  atlasDescription: 'Elige dos ciudades de Cityle y compáralas: clima, población, movilidad y el clima previsto para 2050, de un vistazo.',
+  compareTitle: '{a} y {b} — Atlas | Cityle',
+  compareDescription: '{a} y {b}, frente a frente: clima, aire, población, movilidad y el clima previsto para 2050.',
+  marathonTitle: 'Maratón — Las 5 ciudades de hoy | Cityle',
+  marathonDescription:
+    'El Maratón del Día: cinco ciudades, las mismas y en el mismo orden para todo el mundo. Resuelve todas las que puedas y compara tu puntuación.',
+  notesTitle: 'Notas del Curador | Cityle',
+  notesDescription:
+    'Ensayos en primera persona (en inglés) sobre por qué ciertas ciudades están en Cityle, los límites de los datos y lo que cuentan sobre la desigualdad.',
+  playlistsTitle: 'Listas Seleccionadas de ciudades | Cityle',
+  playlistsDescription:
+    'Recorridos temáticos por las ciudades de Cityle, cada uno con una idea climática o urbana, y con los mismos intentos y pistas que el Maratón. Juega la lista que quieras, en el orden que quieras.',
+  playlistTitle: '{name} — Lista | Cityle',
+  quickfireTitle: 'Cityle en 60 Segundos — Compara ciudades a contrarreloj | Cityle',
+  quickfireDescription: 'Cuatro ciudades, un dato y sesenta segundos: ¿cuál es la más cálida, la más lluviosa, la más grande o la más alta? Juega las veces que quieras.',
+  timeMachineTitle: 'Máquina del Tiempo Climática — Adivina la ciudad por su clima en 2050 | Cityle',
+  timeMachineDescription: 'Encuentra la ciudad a partir del clima previsto para ella en 2050. Seis intentos y una ciudad nueva cada vez.',
+
+  previewTagline: 'Ciudades y clima',
+  play: 'Jugar a Cityle',
+  resultNotFound: 'Resultado no encontrado — Cityle',
+  resultNotFoundDescription: 'Este enlace a un resultado de Cityle no es válido o ha caducado.',
+
+  resultLabel: 'Resultado de Cityle',
+  solvedTitle: '{what}: resuelto en {score} — Cityle',
+  missedTitle: '{what}: sin resolver, {score} — Cityle',
+  resultDescription: '¿Puedes encontrar {city} en menos intentos? Juega a Cityle, el juego diario de adivinar una ciudad por su clima y sus datos urbanos.',
+  theCity: 'la ciudad',
+  solvedHeadline: 'RESUELTO.',
+  missedHeadline: 'HOY NO.',
+  solvedIn: 'Resuelto en {n}/6 intentos',
+  notFoundIn: 'Sin resolver tras {n} intentos',
+  revealedAfter: 'Revelada tras {n} intentos',
+  cityHidden: 'La ciudad sigue oculta para que puedas jugarla.',
+  scoreGrid: 'Resultado',
+  playThisCity: 'Jugar esta ciudad',
+  challengeFriend: 'Retar a un amigo con esta misma ciudad',
+  modeDaily: 'DIARIO',
+  modeArchive: 'ARCHIVO',
+  modeChallenge: 'DESAFÍO',
+  modePhoto: 'FOTO',
+  modeUnlimited: 'ILIMITADO',
+  previewWhichCity: '¿Qué ciudad es?',
+  previewSixGuesses: 'Seis intentos. Pistas climáticas reales.',
+  previewGuesses: 'INTENTOS',
+  previewPoints: 'PUNTOS',
+  previewSolved: 'RESUELTO',
+  previewMatch: '{n}% de parecido climático',
+
+  marathonResultLabel: 'Resultado del Maratón de Cityle',
+  playlistResultLabel: 'Resultado de una lista de Cityle',
+  marathonResultDescription: '¿Puedes superar este Maratón de Cityle? Juega las cinco ciudades del día, con datos climáticos y urbanos reales.',
+  playlistResultDescription: '¿Puedes superar este recorrido por «{name}»? Juega las listas de Cityle, con datos climáticos y urbanos reales.',
+  marathon: 'Maratón',
+  playlist: 'Lista',
+  fiveCityRun: 'CINCO CIUDADES',
+  playlistRun: 'LISTA COMPLETADA',
+  totalScore: 'PUNTUACIÓN TOTAL',
+  columnCity: 'Ciudad',
+  columnGuesses: 'Intentos',
+  columnResult: 'Resultado',
+  cityNumber: 'Ciudad {n}',
+  solved: 'Resuelta',
+  missed: 'Fallada',
+  playMarathon: 'Jugar el Maratón de hoy',
+  playPlaylist: 'Jugar esta lista',
+  allPlaylists: 'Todas las listas',
+
+  challengeLabel: 'ENLACE DE DESAFÍO',
+  challengeTitle: 'Desafío de Cityle — ¿Encuentras esta ciudad?',
+  challengeDescription: 'Alguien te reta a encontrar una ciudad en seis intentos, por su clima y sus datos urbanos.',
+  challengeBroken: 'Este enlace de desafío no funciona.',
+  challengeBrokenText:
+    'Puede que esté mal escrito, que se cortara al compartirlo o que no sea un desafío válido de Cityle. Vuelve y empieza una partida nueva, o pide que te lo envíen otra vez.',
+  backToCityle: 'Volver a Cityle',
+
+  postcardLabel: 'Postal de Cityle',
+  postcardTitle: '{city} — una postal de Cityle',
+  postcardDescription:
+    'Un cartel generativo de {city} ({country}), dibujado a partir de los datos reales de su forma urbana. Juega a Cityle, el juego diario de adivinar ciudades por su clima.',
+  postcardNotFound: 'Postal no encontrada — Cityle',
+  postcardNote: 'Arte generativo: cada ciudad da siempre la misma postal.',
+
+  statPopulation: 'Población',
+  statMeanTemp: 'Temp. media',
+  statElevation: 'Elevación',
+  statTransit: 'Movilidad sostenible',
+};
+
+const it: PageTexts = {
+  siteDescription: 'Trova una città del mondo in sei tentativi con indizi su clima, popolazione, forma urbana e mappa.',
+  almanacTitle: 'Almanacco delle città — Tutte le 255 città | Cityle',
+  almanacDescription:
+    'Esplora le 255 città di Cityle: foto, bandiera e clima di Köppen di ognuna, con filtri per continente, gruppo climatico e popolazione. Niente spoiler, niente statistiche.',
+  atlasTitle: 'Atlante — Confronta due città | Cityle',
+  atlasDescription: 'Scegli due città di Cityle e confrontale: clima, popolazione, mobilità e il clima previsto per il 2050, a colpo d’occhio.',
+  compareTitle: '{a} e {b} — Atlante | Cityle',
+  compareDescription: '{a} e {b} a confronto: clima, aria, popolazione, mobilità e il clima previsto per il 2050.',
+  marathonTitle: 'Maratona — Le 5 città di oggi | Cityle',
+  marathonDescription:
+    'La Maratona del Giorno: cinque città, le stesse e nello stesso ordine per tutti. Risolvi tutte quelle che puoi e confronta il tuo punteggio.',
+  notesTitle: 'Note del Curatore | Cityle',
+  notesDescription:
+    'Saggi in prima persona (in inglese) su perché certe città sono in Cityle, sui limiti dei dati e su cosa raccontano delle disuguaglianze.',
+  playlistsTitle: 'Playlist Curate di città | Cityle',
+  playlistsDescription:
+    'Percorsi a tema tra le città di Cityle, ognuno con un’idea climatica o urbana, e con gli stessi tentativi e indizi della Maratona. Gioca la playlist che vuoi, nell’ordine che vuoi.',
+  playlistTitle: '{name} — Playlist | Cityle',
+  quickfireTitle: 'Cityle in 60 Secondi — Confronta città contro il tempo | Cityle',
+  quickfireDescription: 'Quattro città, un dato e sessanta secondi: qual è la più calda, la più piovosa, la più grande o la più alta? Gioca quante volte vuoi.',
+  timeMachineTitle: 'Macchina del Tempo Climatica — Indovina la città dal clima del 2050 | Cityle',
+  timeMachineDescription: 'Trova la città dal clima previsto per il 2050. Sei tentativi e una città nuova ogni volta.',
+
+  previewTagline: 'Città e clima',
+  play: 'Gioca a Cityle',
+  resultNotFound: 'Risultato non trovato — Cityle',
+  resultNotFoundDescription: 'Questo link a un risultato di Cityle non è valido o è scaduto.',
+
+  resultLabel: 'Risultato di Cityle',
+  solvedTitle: '{what}: risolto in {score} — Cityle',
+  missedTitle: '{what}: non risolto, {score} — Cityle',
+  resultDescription: 'Riesci a trovare {city} in meno tentativi? Gioca a Cityle, il gioco quotidiano in cui indovini una città dal clima e dai dati urbani.',
+  theCity: 'la città',
+  solvedHeadline: 'RISOLTO.',
+  missedHeadline: 'OGGI NO.',
+  solvedIn: 'Risolto in {n}/6 tentativi',
+  notFoundIn: 'Non trovata in {n} tentativi',
+  revealedAfter: 'Svelata dopo {n} tentativi',
+  cityHidden: 'La città resta nascosta, così puoi ancora giocarla.',
+  scoreGrid: 'Risultato',
+  playThisCity: 'Gioca questa città',
+  challengeFriend: 'Sfida un amico con questa stessa città',
+  modeDaily: 'GIORNALIERO',
+  modeArchive: 'ARCHIVIO',
+  modeChallenge: 'SFIDA',
+  modePhoto: 'FOTO',
+  modeUnlimited: 'ILLIMITATO',
+  previewWhichCity: 'Che città è?',
+  previewSixGuesses: 'Sei tentativi. Indizi climatici reali.',
+  previewGuesses: 'TENTATIVI',
+  previewPoints: 'PUNTI',
+  previewSolved: 'RISOLTO',
+  previewMatch: '{n}% di somiglianza climatica',
+
+  marathonResultLabel: 'Risultato della Maratona di Cityle',
+  playlistResultLabel: 'Risultato di una playlist di Cityle',
+  marathonResultDescription: 'Riesci a battere questa Maratona di Cityle? Gioca le cinque città del giorno, con dati climatici e urbani reali.',
+  playlistResultDescription: 'Riesci a battere questo percorso in «{name}»? Gioca le playlist di Cityle, con dati climatici e urbani reali.',
+  marathon: 'Maratona',
+  playlist: 'Playlist',
+  fiveCityRun: 'CINQUE CITTÀ',
+  playlistRun: 'PLAYLIST COMPLETATA',
+  totalScore: 'PUNTEGGIO TOTALE',
+  columnCity: 'Città',
+  columnGuesses: 'Tentativi',
+  columnResult: 'Risultato',
+  cityNumber: 'Città {n}',
+  solved: 'Risolta',
+  missed: 'Mancata',
+  playMarathon: 'Gioca la Maratona di oggi',
+  playPlaylist: 'Gioca questa playlist',
+  allPlaylists: 'Tutte le playlist',
+
+  challengeLabel: 'LINK DI SFIDA',
+  challengeTitle: 'Sfida di Cityle — Riesci a trovare questa città?',
+  challengeDescription: 'Qualcuno ti sfida a trovare una città in sei tentativi, dal clima e dai dati urbani.',
+  challengeBroken: 'Questo link di sfida non funziona.',
+  challengeBrokenText:
+    'Forse è scritto male, è stato tagliato quando è stato condiviso o non è una sfida valida di Cityle. Torna indietro e inizia una nuova partita, oppure chiedi che te lo rimandino.',
+  backToCityle: 'Torna a Cityle',
+
+  postcardLabel: 'Cartolina di Cityle',
+  postcardTitle: '{city} — una cartolina di Cityle',
+  postcardDescription:
+    'Un poster generativo di {city} ({country}), disegnato dai dati reali della sua forma urbana. Gioca a Cityle, il gioco quotidiano in cui indovini le città dal clima.',
+  postcardNotFound: 'Cartolina non trovata — Cityle',
+  postcardNote: 'Arte generativa: ogni città dà sempre la stessa cartolina.',
+
+  statPopulation: 'Popolazione',
+  statMeanTemp: 'Temp. media',
+  statElevation: 'Elevazione',
+  statTransit: 'Mobilità sostenibile',
+};
+
+const PAGE_TEXTS: Record<Locale, PageTexts> = { en, es, it };
+
+export const getPageTexts = (locale: Locale): PageTexts => PAGE_TEXTS[locale];
+
+/** Fills `{name}`-style gaps. */
+export const fill = (text: string, values: Record<string, string | number>) =>
+  text.replace(/\{(\w+)\}/g, (gap, key) => String(values[key] ?? gap));

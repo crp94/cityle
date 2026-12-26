@@ -24,6 +24,10 @@ import {
 import { evaluateGuess } from '../lib/gameLogic';
 import { getPlaylistById, Playlist } from '../lib/playlists';
 import { marathonHidesAnswers } from '../lib/spoilers';
+import type { Locale } from '../lib/i18n';
+import { fill, getPageTexts } from '../lib/pageTexts';
+import { cityName } from '../lib/placeNames';
+import { playlistText } from '../lib/playlistTexts';
 import { City, GuessResult } from '../lib/types';
 
 const cities = citiesData as City[];
@@ -117,9 +121,10 @@ export function resolveMultiRoundResult(encoded: string): ResolvedMultiRoundResu
  * resultImageContent.tsx). `resolved.playlist` is guaranteed non-null here
  * for kind 'playlist' — resolveMultiRoundResult never returns a
  * playlist-kind result without it. */
-export function formatCollectionBadge(resolved: ResolvedMultiRoundResult): string {
-  if (resolved.kind === 'marathon') return `MARATHON #${resolved.collectionId}`;
-  return resolved.playlist ? resolved.playlist.name.toUpperCase() : 'PLAYLIST';
+export function formatCollectionBadge(resolved: ResolvedMultiRoundResult, locale: Locale): string {
+  const texts = getPageTexts(locale);
+  if (resolved.kind === 'marathon') return `${texts.marathon} #${resolved.collectionId}`.toUpperCase();
+  return (resolved.playlist ? playlistText(resolved.playlist, locale).name : texts.playlist).toUpperCase();
 }
 
 const GREEN = '#3FD17C';
@@ -157,9 +162,10 @@ function roundTiles(round: ResolvedRound): string[] {
 // frame without recomputing a map — see this file's header comment.
 const ROUND_ITEM_WIDTH = 520;
 
-export function buildMultiRoundLayout(resolved: ResolvedMultiRoundResult) {
-  const badge = formatCollectionBadge(resolved);
-  const kindLabel = resolved.kind === 'marathon' ? 'MARATHON RESULT' : 'PLAYLIST RESULT';
+export function buildMultiRoundLayout(resolved: ResolvedMultiRoundResult, locale: Locale) {
+  const texts = getPageTexts(locale);
+  const badge = formatCollectionBadge(resolved, locale);
+  const kindLabel = (resolved.kind === 'marathon' ? texts.marathon : texts.playlist).toUpperCase();
 
   return (
     <div
@@ -200,7 +206,7 @@ export function buildMultiRoundLayout(resolved: ResolvedMultiRoundResult) {
         <div style={{ display: 'flex', fontSize: 48, fontWeight: 800, lineHeight: 1, color: '#FFB238' }}>
           {resolved.totalScore}
         </div>
-        <div style={{ display: 'flex', fontSize: 20, color: '#8f9dac' }}>/ {resolved.maxScore} total score</div>
+        <div style={{ display: 'flex', fontSize: 20, color: '#8f9dac' }}>/ {resolved.maxScore} {texts.totalScore.toLowerCase()}</div>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '10px', marginTop: 22 }}>
@@ -226,7 +232,7 @@ export function buildMultiRoundLayout(resolved: ResolvedMultiRoundResult) {
                 width: `${ROUND_ITEM_WIDTH - 76 - 80}px`,
               }}
             >
-              {resolved.hidesAnswers ? `City ${idx + 1}` : round.targetCity.name}
+              {resolved.hidesAnswers ? fill(texts.cityNumber, { n: idx + 1 }) : cityName(round.targetCity, locale)}
             </div>
             <div
               style={{

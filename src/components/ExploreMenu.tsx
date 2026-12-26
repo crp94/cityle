@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/components/Link';
 import { Compass } from 'lucide-react';
 import { Translations } from '../lib/i18n';
 
