@@ -80,6 +80,12 @@ interface GameAppProps {
 const isoDateOf = (dailyNumber: number) => getDateForDailyNumber(dailyNumber).toISOString().slice(0, 10);
 const freshLives = () => (getSettings().livesMode ? LIVES_MODE_START_COUNT : undefined);
 
+/** A game keeps the rules it started with. Before its first guess it follows the settings. */
+function rulesFor(saved: GameState | null | undefined): { difficulty: Difficulty; lives: number | undefined } {
+  if (!saved?.guesses.length) return { difficulty: getSettings().difficulty, lives: freshLives() };
+  return { difficulty: saved.difficulty ?? getSettings().difficulty, lives: saved.livesRemaining };
+}
+
 export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }: GameAppProps = {}) {
   const isChallenge = forcedMode === 'challenge' && !!challengeTargetCity;
 
@@ -199,22 +205,19 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
         document.documentElement.lang = savedLocale;
       }
 
-      if (hasSwitchedGame.current) return;
-
       if (isChallenge) {
         // Challenge mode (Workstream J) skips getDailyTargetCity/daily localStorage entirely and
         // resumes from the single-slot challenge save instead — but only when that save is for
         // *this* link's target city; a challenge link for a different city always starts fresh
         // (empty guesses, matching the lazy initial state above), never showing another
         // challenge's in-progress guesses.
+        if (hasSwitchedGame.current) return;
         const savedChallenge = getSavedChallengeState();
         if (savedChallenge?.targetCityId === targetCity.id) {
           setGuesses(savedChallenge.guesses);
           setStatus(savedChallenge.status);
-          setDifficulty(savedChallenge.difficulty ?? getSettings().difficulty);
-          setLivesRemaining(
-            savedChallenge.livesRemaining ?? freshLives()
-          );
+          setDifficulty(rulesFor(savedChallenge).difficulty);
+          setLivesRemaining(rulesFor(savedChallenge).lives);
           resumeTokenEconomy(savedChallenge);
         } else {
           // No in-progress save for this challenge's target city — still a fresh game, but
@@ -232,22 +235,21 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       const today = getDailyGameNumber();
       const todaysCity = getDailyTargetCity(cities, today);
       setDailyNumber(today);
-      setTargetCity(todaysCity);
 
       // Dailies finished before the archive recorded them live only in the daily slot.
       const lastDaily = getLastSavedDaily();
       if (lastDaily) archiveFinishedDaily(lastDaily);
 
+      if (hasSwitchedGame.current) return;
+      setTargetCity(todaysCity);
       const savedDaily = getSavedDailyState(today);
       if (savedDaily?.targetCityId === todaysCity.id) {
         setGuesses(savedDaily.guesses);
         setStatus(savedDaily.status);
         // A resumed game's own recorded difficulty takes precedence over the current settings
         // default (the player may have changed the global setting after this game started).
-        setDifficulty(savedDaily.difficulty ?? getSettings().difficulty);
-        setLivesRemaining(
-          savedDaily.livesRemaining ?? freshLives()
-        );
+        setDifficulty(rulesFor(savedDaily).difficulty);
+        setLivesRemaining(rulesFor(savedDaily).lives);
         resumeTokenEconomy(savedDaily);
       } else {
         // No in-progress save for today's puzzle — still a fresh game, but `difficulty`/
@@ -351,10 +353,8 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       setTargetCity(dailyCity);
       setGuesses(validSaved?.guesses ?? []);
       setStatus(validSaved?.status ?? 'playing');
-      setDifficulty(validSaved?.difficulty ?? getSettings().difficulty);
-      setLivesRemaining(
-        validSaved?.livesRemaining ?? freshLives()
-      );
+      setDifficulty(rulesFor(validSaved).difficulty);
+      setLivesRemaining(rulesFor(validSaved).lives);
       resumeTokenEconomy(validSaved);
       return;
     }
@@ -368,10 +368,8 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
         setTargetCity(savedPhotoCity);
         setGuesses(savedPhoto.guesses);
         setStatus('playing');
-        setDifficulty(savedPhoto.difficulty ?? getSettings().difficulty);
-        setLivesRemaining(
-          savedPhoto.livesRemaining ?? freshLives()
-        );
+        setDifficulty(rulesFor(savedPhoto).difficulty);
+        setLivesRemaining(rulesFor(savedPhoto).lives);
         resumeTokenEconomy(savedPhoto);
       } else {
         startNewPhotoGame();
@@ -385,10 +383,8 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       setTargetCity(savedCity);
       setGuesses(saved.guesses);
       setStatus('playing');
-      setDifficulty(saved.difficulty ?? getSettings().difficulty);
-      setLivesRemaining(
-        saved.livesRemaining ?? freshLives()
-      );
+      setDifficulty(rulesFor(saved).difficulty);
+      setLivesRemaining(rulesFor(saved).lives);
       resumeTokenEconomy(saved);
     } else {
       startNewUnlimitedGame();
@@ -417,10 +413,8 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       setTargetCity(dailyCity);
       setGuesses(validSaved?.guesses ?? []);
       setStatus(validSaved?.status ?? 'playing');
-      setDifficulty(validSaved?.difficulty ?? getSettings().difficulty);
-      setLivesRemaining(
-        validSaved?.livesRemaining ?? freshLives()
-      );
+      setDifficulty(rulesFor(validSaved).difficulty);
+      setLivesRemaining(rulesFor(validSaved).lives);
       resumeTokenEconomy(validSaved);
       return;
     }
@@ -433,10 +427,8 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
     setTargetCity(dayCity);
     setGuesses(validSaved?.guesses ?? []);
     setStatus(validSaved?.status ?? 'playing');
-    setDifficulty(validSaved?.difficulty ?? getSettings().difficulty);
-    setLivesRemaining(
-      validSaved?.livesRemaining ?? freshLives()
-    );
+    setDifficulty(rulesFor(validSaved).difficulty);
+    setLivesRemaining(rulesFor(validSaved).lives);
     resumeTokenEconomy(validSaved);
   }
 
@@ -809,7 +801,9 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
         onOpenWelcome={() => setIsWelcomeModalOpen(true)}
         t={t}
       />
+      {/* Keyed, so that its starting month follows the corrected daily number. */}
       <ArchiveModal
+        key={dailyNumber}
         isOpen={isArchiveModalOpen}
         onClose={() => setIsArchiveModalOpen(false)}
         cities={cities}
