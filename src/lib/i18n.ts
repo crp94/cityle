@@ -102,6 +102,7 @@ export interface Translations {
   dataSourcesTitle: string;
   sourceKoppen: string;
   sourceEstimates: string;
+  sourceAir: string;
   sourceClimateToday: string;
   sourceProjections: string;
   sourceAnalogues: string;
@@ -191,7 +192,16 @@ export interface Translations {
   briefingUnlockClimate: string;
   monthWords: string;
   rainWords: string;
+  pm25Source: string;
+  wholeCountry: string;
+  noRecentFigure: string;
   estimateNoSource: string;
+  populationSourceAgglomeration: string;
+  populationSourceDense: string;
+  populationSourceNational: string;
+  countrySources: string;
+  sourcePeople: string;
+  sourceCountries: string;
   climateMatchLabel: string;
   climateSourceNormals: string;
   climateSourceArchive: string;
@@ -295,7 +305,6 @@ export interface Translations {
   cluesUnlockedBanner: string;
   makeAnotherGuess: string;
   futureEstimatesDisclaimer: string;
-  directionalInequality: string;
   footerTagline: string;
   madeByLabel: string;
   methodologySources: string;
@@ -724,7 +733,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     glossaryTransit: 'Non-Car Modal Share: % of daily commuter trips made by public transit, walking, or cycling.',
     dataSourcesTitle: 'SCIENTIFIC CITATIONS & DATA SOURCES',
     sourceKoppen: 'Climate classes: computed from the monthly values shown, with the Köppen-Geiger rules in Beck et al. (2018), doi:10.1038/sdata.2018.214.',
-    sourceEstimates: 'Air quality, people, economy, mobility, tree cover, heat island, water and flood risk: estimates typed in by hand. We cannot yet point to a source for each value.',
+    sourceAir: 'Air quality: mean PM2.5 for 2021–2023 within 10 km of the city, from the satellite-based maps SatPM2.5 V6.GL.02.04 (Shen et al. 2024, doi:10.1021/acsestair.3c00054, CC BY 4.0). It is a model estimate; dusty places are the least certain.',
+    sourceEstimates: 'Mobility, tree cover, heat island, water and flood risk: estimates typed in by hand. We cannot yet point to a source for each value.',
     sourceClimateToday: 'Climate today: WMO Climatological Standard Normals 1991–2020 (NOAA NCEI, doi:10.25921/800j-vn07); where a city has none, station means from NOAA GHCN-Monthly v4; in a few cities, the CHELSA V2.1 grid.',
     sourceProjections: '2050 climate: the change from 1981–2010 to 2041–2070 in five climate models (CMIP6, high-emissions scenario SSP3-7.0), from CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), added to today’s values after taking off the warming they already contain.',
     sourceAnalogues: 'Climate twin: the city in the game, at least 1,500 km away, with the most similar temperature and rain month by month.',
@@ -749,8 +759,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     pm25Label: 'Annual PM2.5',
     smogSeasonLabel: 'Peak Smog Season',
     densityLabel: 'Urban Density',
-    gdpLabel: 'GDP per Capita',
-    giniLabel: 'Urban Gini Tier',
+    gdpLabel: 'GDP per Person',
+    giniLabel: 'Inequality (Gini)',
     medianAgeLabel: 'Median Age',
     modalShareLabel: 'Non-Car Modal Share',
     canopyLabel: 'Tree Canopy Cover',
@@ -814,15 +824,24 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     briefingUnlockClimate: 'Open a clue when you need it. Each one costs points.',
     monthWords: 'freezing,cold,mild,warm,hot',
     rainWords: 'dry,some rain,wet',
-    estimateNoSource: 'estimate, without a source yet',
     climateMatchLabel: '{n}% match',
     climateSourceNormals: 'Measured at a weather station, {years} (official normals)',
     climateSourceArchive: 'Measured at a weather station, {years} (NOAA archive)',
     climateSourceGrid: 'Modelled, {years} (CHELSA): no suitable station nearby',
     temperatureLabel: 'Temperature',
     rainfallLabel: 'Rain',
+    pm25Source: 'modelled from satellites and monitors, 2021–2023 (SatPM2.5)',
+    wholeCountry: 'whole country, {year}',
+    noRecentFigure: 'no recent figure',
+    estimateNoSource: 'estimate, without a source yet',
+    populationSourceAgglomeration: 'United Nations, 2025, the metro area as the country draws it',
+    populationSourceDense: 'United Nations, 2025, the joined-up dense area',
+    populationSourceNational: 'national statistics office, 2024 or 2025',
+    countrySources: 'Country figures: UN, World Bank and Global Carbon Budget.',
+    sourcePeople: 'City size: United Nations World Urbanization Prospects, for 2025. We take the larger of two counts: the metro area as each country draws it (2018 edition, a projection) and the joined-up dense area, by one rule for every country (2025 edition). Density is that of the dense area. CC BY 3.0 IGO. Three small low-rise cities use their national statistics office instead (Australian Bureau of Statistics, US Census Bureau).',
+    sourceCountries: 'Income, inequality, age and carbon are figures for the whole country, not the city, with their year: UN World Population Prospects 2024, World Bank and Global Carbon Budget, through Our World in Data (CC BY 4.0). Income is in 2021 dollars at local prices (PPP).',
     estimatesNote: 'Estimates, without a source for each value yet.',
-    carbonLabel: 'Carbon Footprint',
+    carbonLabel: 'CO₂ per Person',
     cddLabel: 'Cooling Demand (CDD)',
     currentClimateTwin: 'Current Climate Twin',
     futureClimateAnalogue: '2050 Climate Analogue',
@@ -918,7 +937,6 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     cluesUnlockedBanner: 'Curated city profiles with directional modelled indicators. Not a research or planning dataset.',
     makeAnotherGuess: 'Make another guess to unlock the next clue group.',
     futureEstimatesDisclaimer: 'Projections for 2041–2070 if emissions stay high (SSP3-7.0): the middle of five climate models, with the lowest and highest below.',
-    directionalInequality: 'Directional inequality context',
     footerTagline: 'CITYLE · a curated urban-climate deduction game',
     madeByLabel: 'Made by',
     methodologySources: 'Methodology & sources',
@@ -1080,7 +1098,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     almanacTierMegacity: 'Megacity (10M+)',
     almanacTierLarge: 'Large (3–10M)',
     almanacTierMid: 'Mid (1–3M)',
-    almanacTierSmallMid: 'Small-mid (250K–1M)',
+    almanacTierSmallMid: 'Small-mid (under 1M)',
     almanacSearchPlaceholder: 'Search by city or country...',
     almanacCompareCta: 'Compare',
     almanacClearFilters: 'Clear filters',
@@ -1287,7 +1305,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     glossaryTransit: 'Cuota No Motorizada: % de desplazamientos diarios en transporte público, a pie o en bicicleta.',
     dataSourcesTitle: 'CITAS CIENTÍFICAS Y FUENTES DE DATOS',
     sourceKoppen: 'Clases climáticas: calculadas a partir de los valores mensuales mostrados, con las reglas Köppen-Geiger de Beck et al. (2018), doi:10.1038/sdata.2018.214.',
-    sourceEstimates: 'Calidad del aire, población, economía, movilidad, arbolado, isla de calor, agua y riesgo de inundación: estimaciones introducidas a mano. Todavía no podemos citar una fuente para cada valor.',
+    sourceAir: 'Calidad del aire: media de PM2.5 de 2021–2023 a menos de 10 km de la ciudad, de los mapas por satélite SatPM2.5 V6.GL.02.04 (Shen et al. 2024, doi:10.1021/acsestair.3c00054, CC BY 4.0). Es una estimación de un modelo; los lugares con mucho polvo son los menos seguros.',
+    sourceEstimates: 'Movilidad, arbolado, isla de calor, agua y riesgo de inundación: estimaciones introducidas a mano. Todavía no podemos citar una fuente para cada valor.',
     sourceClimateToday: 'Clima actual: normales climatológicas 1991–2020 de la OMM (NOAA NCEI, doi:10.25921/800j-vn07); donde no hay, medias de estaciones de NOAA GHCN-Monthly v4; en unas pocas ciudades, la malla CHELSA V2.1.',
     sourceProjections: 'Clima en 2050: el cambio entre 1981–2010 y 2041–2070 en cinco modelos climáticos (CMIP6, escenario de altas emisiones SSP3-7.0), de CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), sumado a los valores actuales tras descontar el calentamiento que ya contienen.',
     sourceAnalogues: 'Gemela climática: la ciudad del juego, a 1.500 km o más, con la temperatura y la lluvia más parecidas mes a mes.',
@@ -1312,8 +1331,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     pm25Label: 'PM2.5 Anual',
     smogSeasonLabel: 'Pico de Contaminación',
     densityLabel: 'Densidad Urbana',
-    gdpLabel: 'PIB per Cápita',
-    giniLabel: 'Nivel Gini Urbano',
+    gdpLabel: 'PIB por Persona',
+    giniLabel: 'Desigualdad (Gini)',
     medianAgeLabel: 'Edad Mediana',
     modalShareLabel: 'Cuota No Motorizada',
     canopyLabel: 'Cobertura Arbórea',
@@ -1377,15 +1396,24 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     briefingUnlockClimate: 'Abre una pista cuando la necesites. Cada una cuesta puntos.',
     monthWords: 'helado,frío,templado,cálido,caluroso',
     rainWords: 'seco,algo de lluvia,lluvioso',
-    estimateNoSource: 'estimación, todavía sin fuente',
     climateMatchLabel: '{n} % de parecido',
     climateSourceNormals: 'Medido en una estación meteorológica, {years} (normales oficiales)',
     climateSourceArchive: 'Medido en una estación meteorológica, {years} (archivo de NOAA)',
     climateSourceGrid: 'Modelizado, {years} (CHELSA): sin una estación adecuada cerca',
     temperatureLabel: 'Temperatura',
     rainfallLabel: 'Lluvia',
+    pm25Source: 'modelizado con satélites y estaciones, 2021–2023 (SatPM2.5)',
+    wholeCountry: 'todo el país, {year}',
+    noRecentFigure: 'sin dato reciente',
+    estimateNoSource: 'estimación, todavía sin fuente',
+    populationSourceAgglomeration: 'Naciones Unidas, 2025, el área metropolitana tal como la delimita el país',
+    populationSourceDense: 'Naciones Unidas, 2025, la zona densa y continua',
+    populationSourceNational: 'instituto nacional de estadística, 2024 o 2025',
+    countrySources: 'Datos del país: ONU, Banco Mundial y Global Carbon Budget.',
+    sourcePeople: 'Tamaño de la ciudad: World Urbanization Prospects de Naciones Unidas, para 2025. Usamos el mayor de dos recuentos: el área metropolitana tal como la delimita cada país (edición de 2018, una proyección) y la zona densa y continua, con una misma regla para todos los países (edición de 2025). La densidad es la de la zona densa. CC BY 3.0 IGO. Tres ciudades pequeñas y poco densas usan el dato de su instituto nacional de estadística (Australian Bureau of Statistics, US Census Bureau).',
+    sourceCountries: 'La renta, la desigualdad, la edad y el carbono son datos de todo el país, no de la ciudad, con su año: World Population Prospects 2024 de la ONU, Banco Mundial y Global Carbon Budget, a través de Our World in Data (CC BY 4.0). La renta está en dólares de 2021 a precios locales (PPA).',
     estimatesNote: 'Estimaciones, todavía sin una fuente para cada valor.',
-    carbonLabel: 'Huella de Carbono',
+    carbonLabel: 'CO₂ por Persona',
     cddLabel: 'Demanda Refrigeración (CDD)',
     currentClimateTwin: 'Gemela Climática Actual',
     futureClimateAnalogue: 'Ciudad Análoga en 2050',
@@ -1481,7 +1509,6 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     cluesUnlockedBanner: 'Perfiles urbanos curados con indicadores modelados orientativos. No es un dataset para investigación o planificación.',
     makeAnotherGuess: 'Haz otro intento para desbloquear el siguiente grupo de pistas.',
     futureEstimatesDisclaimer: 'Proyecciones para 2041–2070 si las emisiones siguen altas (SSP3-7.0): el valor central de cinco modelos climáticos, con el más bajo y el más alto debajo.',
-    directionalInequality: 'Contexto orientativo de desigualdad',
     footerTagline: 'CITYLE · juego de deducción urbana y climática curado',
     madeByLabel: 'Hecho por',
     methodologySources: 'Metodología y fuentes',
@@ -1643,7 +1670,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     almanacTierMegacity: 'Megaciudad (10M+)',
     almanacTierLarge: 'Grande (3-10M)',
     almanacTierMid: 'Media (1-3M)',
-    almanacTierSmallMid: 'Media-pequeña (250K-1M)',
+    almanacTierSmallMid: 'Media-pequeña (menos de 1M)',
     almanacSearchPlaceholder: 'Busca por ciudad o país...',
     almanacCompareCta: 'Comparar',
     almanacClearFilters: 'Quitar filtros',
@@ -1850,7 +1877,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     glossaryTransit: 'Quota Non Automobilistica: % di spostamenti quotidiani con mezzi pubblici, a piedi o in bici.',
     dataSourcesTitle: 'CITAZIONI SCIENTIFICHE E FONTI DEI DATI',
     sourceKoppen: 'Classi climatiche: calcolate dai valori mensili mostrati, con le regole Köppen-Geiger di Beck et al. (2018), doi:10.1038/sdata.2018.214.',
-    sourceEstimates: 'Qualità dell’aria, popolazione, economia, mobilità, alberi, isola di calore, acqua e rischio di alluvione: stime inserite a mano. Non possiamo ancora indicare una fonte per ogni valore.',
+    sourceAir: 'Qualità dell’aria: media di PM2.5 del 2021–2023 entro 10 km dalla città, dalle mappe satellitari SatPM2.5 V6.GL.02.04 (Shen et al. 2024, doi:10.1021/acsestair.3c00054, CC BY 4.0). È una stima di un modello; i luoghi con molta polvere sono i meno certi.',
+    sourceEstimates: 'Mobilità, alberi, isola di calore, acqua e rischio di alluvione: stime inserite a mano. Non possiamo ancora indicare una fonte per ogni valore.',
     sourceClimateToday: 'Clima attuale: normali climatologiche OMM 1991–2020 (NOAA NCEI, doi:10.25921/800j-vn07); dove mancano, medie di stazioni da NOAA GHCN-Monthly v4; in poche città, la griglia CHELSA V2.1.',
     sourceProjections: 'Clima nel 2050: la variazione tra 1981–2010 e 2041–2070 in cinque modelli climatici (CMIP6, scenario ad alte emissioni SSP3-7.0), da CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), sommata ai valori attuali dopo aver tolto il riscaldamento che già contengono.',
     sourceAnalogues: 'Gemella climatica: la città del gioco, ad almeno 1.500 km, con temperatura e pioggia più simili mese per mese.',
@@ -1875,8 +1903,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     pm25Label: 'PM2.5 Annuale',
     smogSeasonLabel: 'Picco Smog',
     densityLabel: 'Densità Urbana',
-    gdpLabel: 'PIL pro Capite',
-    giniLabel: 'Indice Gini Urbano',
+    gdpLabel: 'PIL per Persona',
+    giniLabel: 'Disuguaglianza (Gini)',
     medianAgeLabel: 'Età Mediana',
     modalShareLabel: 'Quota Mobilità Sostenibile',
     canopyLabel: 'Copertura Arborea',
@@ -1940,15 +1968,24 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     briefingUnlockClimate: 'Apri un indizio quando ti serve. Ognuno costa punti.',
     monthWords: 'gelido,freddo,mite,caldo,torrido',
     rainWords: 'secco,un po’ di pioggia,piovoso',
-    estimateNoSource: 'stima, ancora senza una fonte',
     climateMatchLabel: '{n}% di somiglianza',
     climateSourceNormals: 'Misurato in una stazione meteorologica, {years} (normali ufficiali)',
     climateSourceArchive: 'Misurato in una stazione meteorologica, {years} (archivio NOAA)',
     climateSourceGrid: 'Modellato, {years} (CHELSA): nessuna stazione adatta vicina',
     temperatureLabel: 'Temperatura',
     rainfallLabel: 'Pioggia',
+    pm25Source: 'modellato da satelliti e centraline, 2021–2023 (SatPM2.5)',
+    wholeCountry: 'tutto il paese, {year}',
+    noRecentFigure: 'nessun dato recente',
+    estimateNoSource: 'stima, ancora senza una fonte',
+    populationSourceAgglomeration: 'Nazioni Unite, 2025, l’area metropolitana come la delimita il paese',
+    populationSourceDense: 'Nazioni Unite, 2025, la zona densa e continua',
+    populationSourceNational: 'istituto nazionale di statistica, 2024 o 2025',
+    countrySources: 'Dati del paese: ONU, Banca Mondiale e Global Carbon Budget.',
+    sourcePeople: 'Dimensione della città: World Urbanization Prospects delle Nazioni Unite, per il 2025. Usiamo il maggiore di due conteggi: l’area metropolitana come la delimita ogni paese (edizione 2018, una proiezione) e la zona densa e continua, con una sola regola per tutti i paesi (edizione 2025). La densità è quella della zona densa. CC BY 3.0 IGO. Tre città piccole e poco dense usano il dato del loro istituto nazionale di statistica (Australian Bureau of Statistics, US Census Bureau).',
+    sourceCountries: 'Reddito, disuguaglianza, età e carbonio sono dati di tutto il paese, non della città, con il loro anno: World Population Prospects 2024 dell’ONU, Banca Mondiale e Global Carbon Budget, tramite Our World in Data (CC BY 4.0). Il reddito è in dollari del 2021 a prezzi locali (PPA).',
     estimatesNote: 'Stime, ancora senza una fonte per ogni valore.',
-    carbonLabel: 'Impronta di Carbonio',
+    carbonLabel: 'CO₂ per Persona',
     cddLabel: 'Domanda Raffrescamento (CDD)',
     currentClimateTwin: 'Gemella Climatica Attuale',
     futureClimateAnalogue: 'Città Analoga nel 2050',
@@ -2044,7 +2081,6 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     cluesUnlockedBanner: 'Profili urbani curati con indicatori modellati indicativi. Non è un dataset per ricerca o pianificazione.',
     makeAnotherGuess: 'Fai un altro tentativo per sbloccare il prossimo gruppo di indizi.',
     futureEstimatesDisclaimer: 'Proiezioni per il 2041–2070 se le emissioni restano alte (SSP3-7.0): il valore centrale di cinque modelli climatici, con il più basso e il più alto sotto.',
-    directionalInequality: 'Contesto indicativo di disuguaglianza',
     footerTagline: 'CITYLE · gioco di deduzione urbana e climatica curato',
     madeByLabel: 'Creato da',
     methodologySources: 'Metodologia e fonti',
@@ -2206,7 +2242,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     almanacTierMegacity: 'Megalopoli (10M+)',
     almanacTierLarge: 'Grande (3-10M)',
     almanacTierMid: 'Media (1-3M)',
-    almanacTierSmallMid: 'Medio-piccola (250K-1M)',
+    almanacTierSmallMid: 'Medio-piccola (meno di 1M)',
     almanacSearchPlaceholder: 'Cerca per città o paese...',
     almanacCompareCta: 'Confronta',
     almanacClearFilters: 'Rimuovi filtri',

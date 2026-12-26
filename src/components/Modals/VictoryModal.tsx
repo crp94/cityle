@@ -15,7 +15,7 @@ import { useDialogA11y } from '../../lib/useDialogA11y';
 import { RobinsonMap } from '../RobinsonMap';
 import { TodayAnd2050 } from '../TodayAnd2050';
 import { useCityTexts } from '../../lib/cityTexts';
-import { decimals, labelText } from '../../lib/labels';
+import { decimals, labelText, millions } from '../../lib/labels';
 import { cityName, countryName } from '../../lib/placeNames';
 
 type ShareStatus = 'idle' | 'copied' | 'shared' | 'error';
@@ -291,7 +291,7 @@ export const VictoryModal = ({
         <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
           <div className="result-stat"><span>{t.statClimate}</span><strong>{targetCity.koppen_current.code}</strong></div>
           <div className="result-stat"><span>{t.statMeanTemp}</span><strong>{decimals(targetCity.temp_mean_annual_c.toFixed(1), locale)}°C</strong></div>
-          <div className="result-stat"><span>{t.statMetro}</span><strong>{decimals((targetCity.population_metro / 1_000_000).toFixed(1), locale)}M</strong></div>
+          <div className="result-stat"><span>{t.statMetro}</span><strong>{decimals(millions(targetCity.population_metro), locale)}M</strong></div>
           <div className="result-stat"><span>{t.statElevation}</span><strong>{targetCity.elevation_m}m</strong></div>
         </div>
 

@@ -3,6 +3,7 @@
 // layout, no hooks, no external font/image fetches — Satori-safe so it can
 // be generated at build/request time).
 
+import { millions } from '../../../../lib/labels';
 import { City } from '../../../../lib/types';
 import { getCountryFlag } from '../../../../lib/geo';
 
@@ -13,7 +14,7 @@ interface StatRow {
 
 function statsFor(city: City): StatRow[] {
   return [
-    { label: 'Population', value: `${(city.population_metro / 1_000_000).toFixed(1)}M` },
+    { label: 'Population', value: `${millions(city.population_metro)}M` },
     { label: 'PM2.5', value: `${city.pm25_annual_ugm3} µg/m³` },
     { label: 'Mean Temp', value: `${city.temp_mean_annual_c.toFixed(1)}°C` },
     { label: 'Elevation', value: `${city.elevation_m}m` },

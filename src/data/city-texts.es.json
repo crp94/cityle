@@ -315,7 +315,7 @@
   "riddle": "Fundada como colonia griega con un nombre, refundada y rebautizada siglos más tarde en honor de un emperador romano y rebautizada de nuevo en el siglo XX para la nación moderna que sustituyó a un imperio, esta ciudad ha tenido al menos tres nombres oficiales a lo largo de su historia. El angosto estrecho que la parte en dos es una de las vías marítimas más transitadas del mundo, donde los petroleros se abren paso por curvas apenas más anchas que los propios barcos.",
   "factClue": "El estrecho del Bósforo divide la ciudad entre Europa y Asia, y el Cuerno de Oro esculpe un puerto histórico en la orilla europea.",
   "fact": "El estrecho del Bósforo divide la ciudad entre Europa y Asia, y el Cuerno de Oro esculpe un puerto histórico en la orilla europea.",
-  "debrief": "Estambul es la única gran ciudad construida en dos continentes, partida por el estrecho del Bósforo, que une el mar Negro con el mar de Mármara, mientras la ensenada del Cuerno de Oro excava un puerto natural en su lado europeo. La ciudad se fundó como Bizancio y pasó a llamarse Constantinopla por el emperador romano que la convirtió en su capital; su Santa Sofía ha sido sucesivamente catedral, mezquita, museo y de nuevo mezquita desde que se terminó en el siglo VI. Se prevé que su clima siga siendo mediterráneo, pero que se caliente unos 2 °C de aquí a 2050, lo que añadirá presión a un sistema de agua que ya tiene dificultades para abastecer a una metrópoli de casi dieciséis millones de habitantes.",
+  "debrief": "Estambul es la única gran ciudad construida en dos continentes, partida por el estrecho del Bósforo, que une el mar Negro con el mar de Mármara, mientras la ensenada del Cuerno de Oro excava un puerto natural en su lado europeo. La ciudad se fundó como Bizancio y pasó a llamarse Constantinopla por el emperador romano que la convirtió en su capital; su Santa Sofía ha sido sucesivamente catedral, mezquita, museo y de nuevo mezquita desde que se terminó en el siglo VI. Se prevé que su clima siga siendo mediterráneo, pero que se caliente unos 2 °C de aquí a 2050, lo que añadirá presión a un sistema de agua que ya tiene dificultades para abastecer a una metrópoli de unos dieciséis millones de habitantes.",
   "smog": "Inversión con calefacción de carbón y leña en el valle del Bósforo en invierno",
   "caption": "Vista aérea de la península histórica y el perfil moderno de Estambul, Turquía"
  },
@@ -779,7 +779,7 @@
   "riddle": "Conocido antaño por un nombre colonial completamente distinto, que muchos vecinos mayores todavía usan de manera informal, este núcleo costero llegó a ser uno de los mayores centros de fabricación de automóviles del país y comparte el apodo oficioso de «Detroit» con al menos una ciudad rival. Cuando llega diciembre, sus salas de conciertos se llenan para una temporada de música clásica de un mes que los lugareños viven como un segundo monzón.",
   "factClue": "Las restricciones de altura cerca del radar meteorológico del puerto, levantadas hacia 2009, empujaron a la ciudad a extenderse en horizontal por la costa de Coromandel en lugar de crecer hacia arriba.",
   "fact": "Las restricciones de altura cerca del radar meteorológico del puerto, levantadas hacia 2009, empujaron a la ciudad a extenderse en horizontal por la costa de Coromandel en lugar de crecer hacia arriba.",
-  "debrief": "La crisis del «día cero» de Chennai en 2019, cuando los embalses se quedaron secos a mediados de año, demostró cómo una sola temporada anómala del monzón del nordeste puede amenazar el suministro de agua de una megaciudad costera de casi nueve millones de habitantes.",
+  "debrief": "La crisis del «día cero» de Chennai en 2019, cuando los embalses se quedaron secos a mediados de año, demostró cómo una sola temporada anómala del monzón del nordeste puede amenazar el suministro de agua de una megaciudad costera de unos doce millones de habitantes.",
   "smog": "Estancamiento invernal con vientos en calma tras el monzón y acumulación de gases de escape",
   "caption": "El perfil de Chennai, India"
  },
@@ -1257,8 +1257,8 @@
  },
  "conakry-gn": {
   "riddle": "En 1958, su nación fue la única que respondió a un referéndum francés con un no desafiante, al preferir la independencia inmediata a mantener los lazos coloniales; todavía se cita la frase de un dirigente sobre preferir la libertad a la riqueza. Los pluviómetros de aquí sitúan a menudo a la capital entre las más lluviosas del mundo.",
-  "factClue": "Esta ciudad ocupa la estrecha península de Kaloum, de 36 kilómetros, una limitación física que ha marcado su crecimiento desde unos 50.000 habitantes en 1958 hasta más de 3,4 millones hoy.",
-  "fact": "Conakri ocupa la estrecha península de Kaloum, de 36 kilómetros, una limitación física que ha marcado su crecimiento desde unos 50.000 habitantes en 1958 hasta más de 3,4 millones hoy.",
+  "factClue": "Esta ciudad ocupa la estrecha península de Kaloum, de 36 kilómetros, una limitación física que ha marcado su crecimiento desde unos 50.000 habitantes en 1958 hasta unos 2,7 millones hoy.",
+  "fact": "Conakri ocupa la estrecha península de Kaloum, de 36 kilómetros, una limitación física que ha marcado su crecimiento desde unos 50.000 habitantes en 1958 hasta unos 2,7 millones hoy.",
   "debrief": "Conakri concentra en una sola área metropolitana cerca de una quinta parte de toda la población de Guinea, una primacía urbana inusualmente alta incluso para África occidental.",
   "smog": "Bruma de polvo del harmatán que penetra por la península de Kaloum en la estación seca (dic.–feb.)",
   "caption": "Vista de Conakri, capital y ciudad más grande de Guinea"

@@ -44,7 +44,7 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'the-average-that-hides-the-city',
     title: 'The average that hides the city',
     paragraphs: [
-      "Every city in this game gets one tree-canopy number, one transit share, one median age. Antofagasta's canopy reads 1%; Libreville's reads 55%. Both numbers are true, and both are also, individually, a kind of lie — a metro-wide average can't tell you whether that shade or that transit line reaches the neighborhood that needs it, or stops at the edge of the one that already has everything.",
+      "Every city in this game gets one tree-canopy number, one transit share, one density. Antofagasta's canopy reads 1%; Libreville's reads 55%. Both numbers are true, and both are also, individually, a kind of lie — a metro-wide average can't tell you whether that shade or that transit line reaches the neighborhood that needs it, or stops at the edge of the one that already has everything.",
       "This is the same problem this game's own walkability note already flags, wearing different clothes. An \"average\" improvement — a new tram line, a canopy target, a park — can lift a citywide number while changing almost nothing for the people it was ostensibly for, if it lands where land is already expensive and political attention already flows.",
       "I don't have a neighborhood-level dataset that would let this game score that distinction, and I'm not going to dress up a metro-wide figure as more honest than it is. Read every stat here as \"this city, on average\" — then ask, for whichever city's in front of you, who that average is actually describing.",
     ],
@@ -80,7 +80,7 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'gini-is-a-tier-not-a-decimal',
     title: 'Gini is a tier, not a decimal',
     paragraphs: [
-      "133 of this game's 255 cities land in the \"Moderate (0.30–0.40)\" Gini tier. That's a wide bucket doing a lot of work — a city near the top of it and a city near the bottom of it can have meaningfully different lived inequality, and this game's clue system has no way to tell them apart.",
+      "133 of this game's 255 cities are in countries that land in the \"Moderate (0.30–0.40)\" Gini tier. That's a wide bucket doing a lot of work — a country near the top of it and a country near the bottom of it can have meaningfully different lived inequality, and this game's clue system has no way to tell them apart.",
       "I chose tiers over a raw decimal for the same reason the rest of this game leans on ranges and directional language rather than false precision: inequality estimates vary by source, by year, by whether income or wealth is being measured, and pretending to more precision than the underlying data supports would be worse than admitting the bucket is coarse.",
       "Coarse is still worth showing. Even a wide tier says something about how unevenly a city's climate burdens are likely to land — just not exactly how unevenly, and never who specifically carries it.",
     ],
@@ -89,8 +89,8 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'carbon-per-capita-hides-the-supply-chain',
     title: 'Carbon per capita hides the supply chain',
     paragraphs: [
-      "Bangui and Blantyre sit near 0.2 tonnes of CO2-equivalent per person a year in this dataset. Dubai sits at 18.2. That gap is real — but per-capita territorial carbon accounting counts emissions where they're produced, not where the goods and flights consumed by that population were actually made.",
-      "A low per-capita number can mean genuinely low-carbon daily life. It can also mean a city that outsourced its heaviest industry and now imports the products of somebody else's emissions. This dataset can't tell those two stories apart, and I'd rather say that plainly than let a low figure read as a clean bill of health.",
+      "Bangui's and Blantyre's countries emit about 0.1 tonnes of CO2 per person a year. Dubai's emits 20.7. That gap is real — but per-capita territorial carbon accounting counts emissions where they're produced, not where the goods and flights consumed by that population were actually made.",
+      "A low per-capita number can mean genuinely low-carbon daily life. It can also mean a country that outsourced its heaviest industry and now imports the products of somebody else's emissions. This dataset can't tell those two stories apart, and I'd rather say that plainly than let a low figure read as a clean bill of health.",
       "None of this is an argument for ignoring the number — it's real, it's cited, it's worth knowing. It's an argument for treating \"per capita\" as the start of a harder question, not the end of the accounting.",
     ],
   },
@@ -116,7 +116,7 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'who-gets-planned-for',
     title: 'Median age is a proxy for who gets planned for',
     paragraphs: [
-      "Kampala's median age in this dataset is 16. Sapporo's is 49. That's not a demographic footnote — a city planning heat response, transit, or housing around a median-16 population is solving a genuinely different problem than one planning around a median-49 population, and the budgets, workforce, and political urgency behind climate adaptation follow that split unevenly around the world.",
+      "The median age in Kampala's country, Uganda, is 16.5. In Sapporo's, Japan, it is 49. That's not a demographic footnote — a city planning heat response, transit, or housing around a median-16 population is solving a genuinely different problem than one planning around a median-49 population, and the budgets, workforce, and political urgency behind climate adaptation follow that split unevenly around the world.",
       "The cities skewing youngest here are disproportionately the ones with the least fiscal room to act on the very risks this game's own 2050 fields flag for them. I can't fully explain that pattern with this dataset alone, and a single soapbox paragraph won't either — but it's worth sitting with rather than scrolling past as trivia.",
       "I'm not telling you which city will handle its own future well. I don't know, and no one repeating a number confidently enough to sound certain does either. I'm telling you the starting conditions aren't equally hard everywhere, and the game's numbers alone won't show you that unless you go looking for it.",
     ],
@@ -143,7 +143,7 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'the-score-this-game-refuses-to-compute',
     title: 'The score this game refuses to compute',
     paragraphs: [
-      "Houston's GDP per capita in this dataset is $106,500 (PPP) — nearly double Stockholm's $62,000. Stockholm's transit-and-active-commute share is 55%, more than three times Houston's 15%. Houston's per-capita carbon footprint is 13.5 tonnes CO2-equivalent a year; Stockholm's is 3. Houston's Gini tier reads High (0.40–0.50); Stockholm's reads Low (<0.30). Line those four numbers up and ask which city is \"better,\" and the honest answer is: it depends entirely on which one you decide matters most.",
+      "Houston's country produces $77,000 per person a year (PPP); Stockholm's, $63,000. Stockholm's transit-and-active-commute share is 55%, more than three times Houston's 15%. The United States emits 14.5 tonnes of CO2 per person a year; Sweden, 3.8. Houston's Gini tier reads High (0.40–0.50); Stockholm's reads Low (<0.30). Line those four numbers up and ask which city is \"better,\" and the honest answer is: it depends entirely on which one you decide matters most.",
       "That's the reason this game has never shipped a single overall score. Averaging income, transit share, carbon, and inequality into one number wouldn't remove the judgment call buried in that comparison — it would just hide it inside a weighting scheme nobody gets to see or argue with. Whoever picked the weights would have quietly decided that a dollar of income matters exactly as much as a percentage point of transit share, for every player, in every city, forever. I don't trust myself to make that call on your behalf, and I'd trust an unlabeled dashboard doing it silently even less.",
       "Showing the raw numbers instead doesn't dodge the judgment — it just leaves it where it belongs, with you. You'll form an opinion about Houston and Stockholm regardless. This way you're doing the weighting yourself, in the open, instead of trusting a formula I never showed you.",
     ],
@@ -161,7 +161,7 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'population-is-not-a-shape',
     title: 'Population is not a shape',
     paragraphs: [
-      "Canberra's metro population in this dataset is 484,630. Iquitos, Peru's is 491,000 — a difference of under 7,000 people, comfortably inside 1.5% either way. By population alone, they're near-twins. By nearly everything else in their profiles, they aren't. Canberra's urban density is 206 people per square kilometre; Iquitos's is 3,400 — over sixteen times denser. Canberra's transit-and-active-commute share is 14%; Iquitos's is 82%.",
+      "Canberra's metro population in this dataset is 483,000. Iquitos, Peru's is 505,000 — a difference of 22,000 people, inside 5% either way. By population alone, they're near-twins. By nearly everything else in their profiles, they aren't. Canberra's transit-and-active-commute share is 14%; Iquitos's is 82%.",
       "Canberra was built outward: a planned radial capital ringed around an artificial lake, with room to sprawl and the road network to match. Iquitos was built along a river, hemmed in by Amazon rainforest with nowhere to sprawl to, so it grew dense along a linear corridor instead. Two cities can land on the same population figure for completely unrelated reasons — one had land to spread across and used it, the other didn't and built up and inward instead — and a single population number has no way to signal which story you're looking at.",
       "I don't think population is a useless clue. It correlates with plenty, just not with form, and definitely not on its own. If a guess in this game leans on \"a metro of about half a million probably looks like X,\" that's a bet on a pattern that holds often enough to be worth making — and breaks badly enough that Canberra and Iquitos sit almost exactly on top of each other in this dataset while looking nothing alike.",
     ],
@@ -197,7 +197,7 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'the-smog-season-the-annual-number-cant-show',
     title: "The smog season the annual number can't show",
     paragraphs: [
-      "Vancouver's annual PM2.5 reading in this dataset is 5.6 µg/m³ — a \"Good\" tier, one of the cleanest in the whole pool. Sydney's is 7.5, also \"Good.\" Both profiles carry a second field describing when each city's air actually gets worst: for Vancouver, late-summer Pacific Northwest wildfire smoke; for Sydney, summer bushfire smoke and basin ozone buildup. Neither description sounds like a typical \"Good\" air-quality year, because an annual average was never built to describe one specific week.",
+      "Vancouver's annual PM2.5 reading in this dataset is 6.4 µg/m³ — a \"Good\" tier, one of the cleanest in the whole pool. Sydney's is 5.7, also \"Good.\" Both profiles carry a second field describing when each city's air actually gets worst: for Vancouver, late-summer Pacific Northwest wildfire smoke; for Sydney, summer bushfire smoke and basin ozone buildup. Neither description sounds like a typical \"Good\" air-quality year, because an annual average was never built to describe one specific week.",
       "This game's own notes have already covered what a metro-wide average hides across a city's neighbourhoods. This is the same move in a different direction: an annual average smooths a full year of daily readings — the ordinary weeks and the acute ones alike — down to a single figure, and the acute weeks are exactly what a yearly average is built to erase. The peak-smog-season field exists in this dataset for no other reason than that erasure being worth naming.",
       "None of that makes the annual number wrong. It's still the right answer to \"what's a typical day here like.\" It's the wrong answer to \"what's the worst week here like,\" and this game hands you both fields specifically so you're not left guessing which question the single number in front of you was actually answering.",
     ],

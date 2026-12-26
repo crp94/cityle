@@ -362,17 +362,13 @@ export default function PlaylistPlayPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playlist?.id]);
 
-  // Resolved via the shared getPlaylistCities helper (playlists.ts) rather
-  // than re-deriving city objects from playlistState.targetCityIds by hand
-  // — the two are always the same ordered id list for a matching
-  // playlistId (targetCityIds is seeded straight from playlist.cityIds and
-  // never reordered), so resolving from `playlist` directly is equivalent
-  // and keeps this page from duplicating the id->City lookup/defensive-
-  // filter logic that already lives in that helper.
+  // A saved run keeps the cities it started with: a playlist's own list
+  // changes when the data behind it does.
+  const targetCityIds = playlistState?.targetCityIds;
   const targetCities = useMemo(() => {
     if (!playlist) return [];
-    return getPlaylistCities(playlist, cities);
-  }, [playlist]);
+    return getPlaylistCities({ ...playlist, cityIds: targetCityIds ?? playlist.cityIds }, cities);
+  }, [playlist, targetCityIds]);
   const currentCity = playlistState ? targetCities[playlistState.currentIndex] : undefined;
 
   const shareText = useMemo(() => {

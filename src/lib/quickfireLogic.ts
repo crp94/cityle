@@ -31,7 +31,7 @@ export interface QuickfireField {
 /**
  * Curated whitelist of "fun, at-a-glance" comparative fields — every one of
  * these is legible from a quick glance at 4 city names/flags without needing
- * extra context to interpret (unlike, say, gini_tier or coastal_flood_risk,
+ * extra context to interpret (unlike, say, the Gini index or coastal_flood_risk,
  * which need a labeled scale to mean anything). `equator_distance` is
  * derived (not a raw City field): Math.abs(lat), where a *lower* value means
  * *closer* to the equator.

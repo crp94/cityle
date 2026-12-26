@@ -13,7 +13,7 @@ import { evaluateGuess } from '../../../../lib/gameLogic';
 import { getCountryFlag } from '../../../../lib/geo';
 import { getTranslation, Locale, Translations } from '../../../../lib/i18n';
 import { City } from '../../../../lib/types';
-import { labelText } from '../../../../lib/labels';
+import { labelText, millions } from '../../../../lib/labels';
 import { cityName, countryName } from '../../../../lib/placeNames';
 
 const cities = citiesData as City[];
@@ -39,7 +39,7 @@ function CityColumn({ city, t }: { city: City; t: Translations }) {
         <MetricChip
           locale={t.locale}
           label={t.metroPop}
-          value={(city.population_metro / 1_000_000).toFixed(1)}
+          value={millions(city.population_metro)}
           unit="M"
           icon={<Users className="h-3.5 w-3.5" />}
         />
@@ -48,7 +48,6 @@ function CityColumn({ city, t }: { city: City; t: Translations }) {
           label={t.pm25Label}
           value={city.pm25_annual_ugm3}
           unit="µg/m³"
-          subtext={city.aqi_tier}
           icon={<Wind className="h-3.5 w-3.5" />}
           grade={METRIC_GRADES.pm25(city.pm25_annual_ugm3)}
         />

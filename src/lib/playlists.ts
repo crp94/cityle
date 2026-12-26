@@ -97,21 +97,21 @@ export const PLAYLISTS: Playlist[] = [
     id: 'megacities',
     name: 'Megacities',
     blurb:
-      'Twelve of the largest metro populations in the pool, every one with about 20 million people or more — Tokyo tops it at roughly 37.4 million. Scale like this changes almost everything else about how a city runs.',
+      'Twelve of the largest metro populations in the pool, every one with more than 22 million people — Jakarta tops it at roughly 41.9 million. Scale like this changes almost everything else about how a city runs.',
     cityIds: toIds(megacities),
   },
   {
     id: 'small-but-mighty',
     name: 'Small but Mighty',
     blurb:
-      'The pool’s smallest metro populations, from Hobart at roughly 255,000 up to Nakhon Ratchasima at 466,000 — all still clearing this game’s population floor. A different texture of clue than the megacities: less name recognition to lean on.',
+      'The pool’s smallest metro populations, from Hobart at roughly 234,000 up to Port Moresby at 432,000. A different texture of clue than the megacities: less name recognition to lean on.',
     cityIds: toIds(smallButMighty),
   },
   {
     id: 'cleanest-air',
     name: 'Cleanest Air',
     blurb:
-      'Twelve cities with the lowest annual PM2.5 readings in the pool, from Quito at 2.1 µg/m³ up to Winnipeg at 5.5 µg/m³ — well below where most of this dataset’s 255 cities sit. Wind and geography help as much as policy does.',
+      'The twelve cities in the pool with the lowest annual PM2.5, from Honolulu at 4.2 µg/m³ up to Melbourne at 6.0 µg/m³ — well below where most of this dataset’s 255 cities sit. Wind and geography help as much as policy does.',
     cityIds: toIds(cleanestAir),
   },
   {

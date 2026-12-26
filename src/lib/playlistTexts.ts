@@ -21,17 +21,17 @@ const TEXTS: Record<Exclude<Locale, 'en'>, Record<string, PlaylistText>> = {
     megacities: {
       name: 'Megaciudades',
       blurb:
-        'Doce de las áreas metropolitanas más pobladas del juego, todas con unos 20 millones de habitantes o más. Tokio encabeza la lista, con unos 37,4 millones. Una escala así cambia casi todo lo demás en el funcionamiento de una ciudad.',
+        'Doce de las áreas metropolitanas más pobladas del juego, todas con más de 22 millones de habitantes. Yakarta encabeza la lista, con unos 41,9 millones. Una escala así cambia casi todo lo demás en el funcionamiento de una ciudad.',
     },
     'small-but-mighty': {
       name: 'Pequeñas pero grandes',
       blurb:
-        'Las áreas metropolitanas menos pobladas del juego, desde Hobart, con unos 255 000 habitantes, hasta Nakhon Ratchasima, con 466 000. Son menos conocidas que las megaciudades, así que hay que fiarse más de las pistas.',
+        'Las áreas metropolitanas menos pobladas del juego, desde Hobart, con unos 234 000 habitantes, hasta Port Moresby, con 432 000. Son menos conocidas que las megaciudades, así que hay que fiarse más de las pistas.',
     },
     'cleanest-air': {
       name: 'El aire más limpio',
       blurb:
-        'Las doce ciudades del juego con menos PM2.5 al año, desde Quito, con 2,1 µg/m³, hasta Winnipeg, con 5,5 µg/m³. Es mucho menos que en la mayoría de las 255 ciudades. El viento y la geografía ayudan tanto como las políticas.',
+        'Las doce ciudades del juego con menos PM2.5 al año, desde Honolulú, con 4,2 µg/m³, hasta Melbourne, con 6,0 µg/m³. Es mucho menos que en la mayoría de las 255 ciudades. El viento y la geografía ayudan tanto como las políticas.',
     },
     'fastest-warming': {
       name: 'Las que más se calentarán',
@@ -63,17 +63,17 @@ const TEXTS: Record<Exclude<Locale, 'en'>, Record<string, PlaylistText>> = {
     megacities: {
       name: 'Megalopoli',
       blurb:
-        'Dodici delle aree metropolitane più popolose del gioco, tutte con circa 20 milioni di abitanti o più. In testa c’è Tokyo, con circa 37,4 milioni. Una scala simile cambia quasi tutto il resto nel funzionamento di una città.',
+        'Dodici delle aree metropolitane più popolose del gioco, tutte con più di 22 milioni di abitanti. In testa c’è Giacarta, con circa 41,9 milioni. Una scala simile cambia quasi tutto il resto nel funzionamento di una città.',
     },
     'small-but-mighty': {
       name: 'Piccole ma grandi',
       blurb:
-        'Le aree metropolitane meno popolose del gioco, da Hobart, con circa 255 000 abitanti, a Nakhon Ratchasima, con 466 000. Sono meno note delle megalopoli, quindi bisogna affidarsi di più agli indizi.',
+        'Le aree metropolitane meno popolose del gioco, da Hobart, con circa 234 000 abitanti, a Port Moresby, con 432 000. Sono meno note delle megalopoli, quindi bisogna affidarsi di più agli indizi.',
     },
     'cleanest-air': {
       name: "L'aria più pulita",
       blurb:
-        "Le dodici città del gioco con meno PM2.5 all'anno, da Quito, con 2,1 µg/m³, a Winnipeg, con 5,5 µg/m³. È molto meno che nella maggior parte delle 255 città. Il vento e la geografia aiutano quanto le politiche.",
+        "Le dodici città del gioco con meno PM2.5 all'anno, da Honolulu, con 4,2 µg/m³, a Melbourne, con 6,0 µg/m³. È molto meno che nella maggior parte delle 255 città. Il vento e la geografia aiutano quanto le politiche.",
     },
     'fastest-warming': {
       name: 'Quelle che si scalderanno di più',

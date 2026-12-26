@@ -86,6 +86,9 @@ export const HelpModal = ({ isOpen, onClose, onOpenWelcome, t }: HelpModalProps)
             <ul className="mt-2 space-y-2 text-xs text-[#aeb8c2]">
               <li>{t.sourceClimateToday}</li>
               <li>{t.sourceProjections}</li>
+              <li>{t.sourceAir}</li>
+              <li>{t.sourcePeople}</li>
+              <li>{t.sourceCountries}</li>
               <li>{t.sourceKoppen}</li>
               <li>{t.sourceAnalogues}</li>
               <li>{t.sourceEstimates}</li>
