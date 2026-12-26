@@ -48,14 +48,17 @@ export const HelpModal = ({ isOpen, onClose, onOpenWelcome, t }: HelpModalProps)
           <section>
             <h3 className="text-sm font-semibold text-[#eef1f3]">{t.howToPlay}</h3>
             <p className="mt-1 text-[#aeb8c2]">{t.objectiveText}</p>
-            <ol className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
+            <p className="mt-1 text-[#aeb8c2]">{t.helpTokenIntro}</p>
+            <ul className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
               {clueSteps.map((item, index) => (
                 <li key={item} className="rounded border border-white/8 bg-[#0A0C10] p-2.5">
-                  <span className="font-semibold text-[#9cad84]">#{index === 0 ? 'Start' : `Guess ${index}`}: </span>
+                  <span className="font-semibold text-[#9cad84]">
+                    {index === 0 ? t.helpFreeClue : index === clueSteps.length - 1 ? t.helpLastClue : t.helpTokenClue}:{' '}
+                  </span>
                   {item}
                 </li>
               ))}
-            </ol>
+            </ul>
           </section>
 
           <section className="rounded-md border border-[#FFB238]/25 bg-[#FFB238]/7 p-4">

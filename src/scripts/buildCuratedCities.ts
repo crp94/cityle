@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { City } from '../lib/types';
 import { calculateDistanceKm } from '../lib/geo';
+import { leaksCity, redactCity } from '../lib/clueRedaction';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,7 +31,7 @@ function scaleMonthlySeries(values: number[], targetTotal: number): number[] {
  * sourced ground truth (see the rainfall reconciliation assertion below) rather than being silently
  * recomputed from the monthly series.
  */
-type RawCuratedCity = Omit<City, 'monthly_temps_2050_c' | 'monthly_precip_2050_mm' | 'educational_debrief'> & {
+type RawCuratedCity = Omit<City, 'monthly_temps_2050_c' | 'monthly_precip_2050_mm' | 'educational_debrief' | 'urban_fact_clue'> & {
   educational_debrief?: string;
 };
 
@@ -4772,7 +4773,7 @@ const RAW_CITIES: RawCuratedCity[] = [
     monthly_precip_mm: [35, 60, 65, 70, 25, 1, 6, 2, 2, 4, 20, 20],
     pm25_annual_ugm3: 58.8,
     aqi_tier: 'Unhealthy',
-    peak_smog_season: 'Winter temperature inversion trapped in the Kabul valley, worsened by low-grade coal/wood heating',
+    peak_smog_season: 'Winter temperature inversion trapped in a high mountain valley, worsened by low-grade coal/wood heating',
     population_metro: 5333284,
     density_urban_pop_km2: 22000,
     gdp_per_capita_ppp: 2300,
@@ -5585,7 +5586,7 @@ const RAW_CITIES: RawCuratedCity[] = [
     monthly_precip_mm: [23, 18, 19, 28, 41, 54, 72, 45, 36, 35, 40, 32],
     pm25_annual_ugm3: 16.0,
     aqi_tier: 'Moderate',
-    peak_smog_season: 'Winter heating-season inversion smog over the Ob-Barnaulka confluence',
+    peak_smog_season: 'Winter heating-season inversion smog over a river confluence',
     population_metro: 630877,
     density_urban_pop_km2: 3400,
     gdp_per_capita_ppp: 16000,
@@ -6540,7 +6541,7 @@ const RAW_CITIES: RawCuratedCity[] = [
     monthly_precip_mm: [60.1, 54.3, 59.2, 54.7, 38.2, 11.1, 1.1, 4.9, 22.1, 53.9, 66.1, 62.0],
     pm25_annual_ugm3: 21.0,
     aqi_tier: 'Moderate',
-    peak_smog_season: 'Winter valley temperature inversions trap smoke over the Fez basin',
+    peak_smog_season: 'Winter valley temperature inversions trap smoke over the medina basin',
     population_metro: 1256172,
     density_urban_pop_km2: 3570,
     gdp_per_capita_ppp: 11300,
@@ -11689,6 +11690,9 @@ const curated: City[] = RAW_CITIES.map((city) => {
     ...city,
     monthly_precip_2050_mm: monthlyPrecip2050,
     monthly_temps_2050_c: monthlyTemps2050,
+    urban_fact_clue: redactCity(city.urban_fact, city),
+    cryptic_clue: city.cryptic_clue && redactCity(city.cryptic_clue, city),
+    peak_smog_season: redactCity(city.peak_smog_season, city),
     // Only fall back to the generic sentence when a city doesn't author its own — previously this
     // unconditionally clobbered every city's debrief with one identical sentence.
     educational_debrief: city.educational_debrief ?? GENERIC_EDUCATIONAL_DEBRIEF_FALLBACK,
@@ -11706,6 +11710,13 @@ if (curated.length !== EXPECTED_CITY_COUNT || ids.size !== curated.length) {
 const TEMP_RECONCILE_TOLERANCE_C = 0.3;
 
 for (const city of curated) {
+  // Clue texts are on screen before the city is found, so none may name it.
+  for (const field of ['urban_fact_clue', 'peak_smog_season', 'cryptic_clue'] as const) {
+    const text = city[field];
+    if (text && leaksCity(text, city)) {
+      throw new Error(`${field} gives away the answer for ${city.id}: "${text}"`);
+    }
+  }
   if (!Number.isFinite(city.lat) || city.lat < -90 || city.lat > 90) {
     throw new Error(`Invalid latitude for ${city.id}`);
   }

@@ -48,7 +48,8 @@ export function makeCity(overrides: Partial<City> = {}): City {
     coastal_flood_risk: 'Low',
     water_stress_2050: 'Medium',
 
-    urban_fact: 'A test city used for unit tests.',
+    urban_fact_clue: 'Fixture clue',
+  urban_fact: 'A test city used for unit tests.',
     educational_debrief: 'A test city used for unit tests, in more detail.',
 
     morphology: {

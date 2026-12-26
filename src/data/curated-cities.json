@@ -122,7 +122,8 @@
       18.4,
       12.7,
       9.5
-    ]
+    ],
+    "urban_fact_clue": "A ring-and-radial street system surrounds a dense centre set on █████’s elevated central plateau."
   },
   {
     "id": "barcelona-es",
@@ -247,7 +248,8 @@
       20.2,
       15.6,
       12.8
-    ]
+    ],
+    "urban_fact_clue": "The Eixample’s chamfered grid sits between the Mediterranean coast and the Collserola hills."
   },
   {
     "id": "london-gb",
@@ -372,7 +374,8 @@
       14.4,
       10.5,
       8
-    ]
+    ],
+    "urban_fact_clue": "A polycentric metropolis grew around the Thames, layered rail networks, and former village centres."
   },
   {
     "id": "paris-fr",
@@ -497,7 +500,8 @@
       15.5,
       10.8,
       8
-    ]
+    ],
+    "urban_fact_clue": "A compact core shaped by boulevards is encircled by the périphérique and a much larger regional rail city."
   },
   {
     "id": "berlin-de",
@@ -622,7 +626,8 @@
       12.9,
       8.2,
       5
-    ]
+    ],
+    "urban_fact_clue": "Multiple historic centres, lakes, waterways, and extensive green space give the city a dispersed form."
   },
   {
     "id": "rome-it",
@@ -747,7 +752,8 @@
       19.7,
       14.7,
       10.9
-    ]
+    ],
+    "urban_fact_clue": "Ancient routes and later ring roads structure a low-rise metropolis around the Tiber."
   },
   {
     "id": "tokyo-jp",
@@ -872,7 +878,8 @@
       20.6,
       15.1,
       10
-    ]
+    ],
+    "urban_fact_clue": "An immense rail-oriented urban region wraps around █████ Bay with many strong subcentres."
   },
   {
     "id": "seoul-kr",
@@ -997,7 +1004,8 @@
       17.7,
       10.2,
       2.9
-    ]
+    ],
+    "urban_fact_clue": "Dense districts occupy the Han River basin, constrained and divided by steep wooded mountains."
   },
   {
     "id": "beijing-cn",
@@ -1122,7 +1130,8 @@
       16.3,
       7.8,
       1.6
-    ]
+    ],
+    "urban_fact_clue": "Concentric ring roads extend from an historic north–south axis across a broad inland plain."
   },
   {
     "id": "shanghai-cn",
@@ -1247,7 +1256,8 @@
       21.9,
       15.9,
       9.8
-    ]
+    ],
+    "urban_fact_clue": "A dense river-and-port metropolis spreads across the flat Yangtze delta around the Huangpu River."
   },
   {
     "id": "hong-kong-hk",
@@ -1372,7 +1382,8 @@
       27.6,
       24.1,
       20.1
-    ]
+    ],
+    "urban_fact_clue": "Very dense urban districts are compressed between steep mountains, islands, and Victoria Harbour."
   },
   {
     "id": "singapore-sg",
@@ -1497,7 +1508,8 @@
       29.4,
       28.8,
       28.4
-    ]
+    ],
+    "urban_fact_clue": "A planned island city combines high-density transit corridors, reservoirs, and a major global port."
   },
   {
     "id": "mumbai-in",
@@ -1622,7 +1634,8 @@
       30.7,
       29.7,
       27.4
-    ]
+    ],
+    "urban_fact_clue": "The metropolis occupies a narrow coastal peninsula and islands, creating a strongly linear north–south form."
   },
   {
     "id": "dubai-ae",
@@ -1747,7 +1760,8 @@
       32.4,
       27.9,
       23.8
-    ]
+    ],
+    "urban_fact_clue": "A fast-growing desert metropolis stretches along the Gulf coast and major highway corridors."
   },
   {
     "id": "cairo-eg",
@@ -1872,7 +1886,8 @@
       26.4,
       21.9,
       17.6
-    ]
+    ],
+    "urban_fact_clue": "The urban region is concentrated along the Nile and delta edge, sharply bordered by desert."
   },
   {
     "id": "cape-town-za",
@@ -1997,7 +2012,8 @@
       18,
       20.1,
       21.9
-    ]
+    ],
+    "urban_fact_clue": "Table Mountain, the Atlantic coast, and False Bay divide the city into distinct urban corridors."
   },
   {
     "id": "nairobi-ke",
@@ -2122,7 +2138,8 @@
       21.5,
       20.8,
       20.6
-    ]
+    ],
+    "urban_fact_clue": "A high-elevation inland city has expanded outward from a rail-era centre beside a national park."
   },
   {
     "id": "lagos-ng",
@@ -2247,7 +2264,8 @@
       28.4,
       29.2,
       29.2
-    ]
+    ],
+    "urban_fact_clue": "A low-lying lagoon metropolis spans islands, wetlands, bridges, and a rapidly expanding mainland."
   },
   {
     "id": "johannesburg-za",
@@ -2372,7 +2390,8 @@
       20.2,
       20.7,
       22
-    ]
+    ],
+    "urban_fact_clue": "A high-altitude, inland urban region grew from a mining belt into a dispersed polycentric metropolis."
   },
   {
     "id": "alexandria-eg",
@@ -2497,7 +2516,8 @@
       25.7,
       21.7,
       17.3
-    ]
+    ],
+    "urban_fact_clue": "A long, narrow city follows the Mediterranean shoreline between the sea and inland lakes."
   },
   {
     "id": "new-york-city-us",
@@ -2622,7 +2642,8 @@
       16.9,
       11.3,
       6
-    ]
+    ],
+    "urban_fact_clue": "A harbour metropolis spans islands and peninsulas, linked by an extensive rail and bridge network."
   },
   {
     "id": "los-angeles-us",
@@ -2747,7 +2768,8 @@
       23,
       19.5,
       16.5
-    ]
+    ],
+    "urban_fact_clue": "A broad polycentric basin is bounded by mountains and the Pacific, with development following freeways."
   },
   {
     "id": "chicago-us",
@@ -2872,7 +2894,8 @@
       15,
       7.7,
       1.1
-    ]
+    ],
+    "urban_fact_clue": "A strong orthogonal grid meets Lake Michigan, with radial rail lines converging on the central business district."
   },
   {
     "id": "toronto-ca",
@@ -2997,7 +3020,8 @@
       13.7,
       7.9,
       2.5
-    ]
+    ],
+    "urban_fact_clue": "A lakefront core anchors a larger polycentric region structured by ravines, railways, and highways."
   },
   {
     "id": "mexico-city-mx",
@@ -3122,7 +3146,8 @@
       18.8,
       17.2,
       16.1
-    ]
+    ],
+    "urban_fact_clue": "One of the world’s largest high-altitude urban regions occupies a mountain-ringed former lake basin."
   },
   {
     "id": "vancouver-ca",
@@ -3215,7 +3240,7 @@
     },
     "urban_fact": "Dense centres and suburbs fit between the Pacific, the Fraser River, and steep coastal mountains.",
     "educational_debrief": "Vancouver is boxed into a narrow strip of buildable land between the Pacific, the Fraser River delta, and the steep Coast Mountains, which is part of why its downtown grew densely vertical instead of sprawling outward like most North American cities. That mild, wet setting has also made it one of North America's busiest film and television production hubs, standing in on-screen for dozens of other cities. Climate models project its summers drying and warming toward a Mediterranean-type climate by mid-century, an unusual shift for a city this far north.",
-    "cryptic_clue": "Named for the British naval officer who charted this coastline in the 1790s, this is one of the mildest winter climates anywhere in Canada, rarely dropping below freezing even as much of the rest of the country locks into deep snow. It has also, for years running, ranked among the least affordable housing markets on Earth relative to local incomes.",
+    "cryptic_clue": "Named for the British naval officer who charted this coastline in the 1790s, this is one of the mildest winter climates anywhere in █████, rarely dropping below freezing even as much of the rest of the country locks into deep snow. It has also, for years running, ranked among the least affordable housing markets on Earth relative to local incomes.",
     "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Skyline_of_Vancouver%2C_Canada.jpg/960px-Skyline_of_Vancouver%2C_Canada.jpg",
     "image_caption": "Aerial view of downtown Vancouver, British Columbia, Canada",
     "image_author": "Quintin Soloviev via Wikimedia Commons",
@@ -3247,7 +3272,8 @@
       12.7,
       8.7,
       6.4
-    ]
+    ],
+    "urban_fact_clue": "Dense centres and suburbs fit between the Pacific, the Fraser River, and steep coastal mountains."
   },
   {
     "id": "buenos-aires-ar",
@@ -3372,7 +3398,8 @@
       20.3,
       23.1,
       25.6
-    ]
+    ],
+    "urban_fact_clue": "A vast regular grid spreads from the Río de la Plata, interrupted by rail corridors and suburban centres."
   },
   {
     "id": "s-o-paulo-br",
@@ -3497,7 +3524,8 @@
       22,
       23,
       24.2
-    ]
+    ],
+    "urban_fact_clue": "A huge inland metropolis covers a hilly plateau, with dense corridors following rivers and transport infrastructure."
   },
   {
     "id": "rio-de-janeiro-br",
@@ -3622,7 +3650,8 @@
       25.6,
       26.7,
       28.3
-    ]
+    ],
+    "urban_fact_clue": "Mountains, bays, beaches, and lagoons divide the city into dramatic, discontinuous urban districts."
   },
   {
     "id": "lima-pe",
@@ -3747,7 +3776,8 @@
       19.7,
       21.3,
       23.1
-    ]
+    ],
+    "urban_fact_clue": "A desert coastal metropolis expands across river valleys beneath persistent Pacific marine cloud."
   },
   {
     "id": "bogota-co",
@@ -3872,7 +3902,8 @@
       15.6,
       15.6,
       15.2
-    ]
+    ],
+    "urban_fact_clue": "A dense high-altitude city stretches north–south along a plateau against the eastern Andes."
   },
   {
     "id": "sydney-au",
@@ -3997,7 +4028,8 @@
       20.7,
       22.4,
       24
-    ]
+    ],
+    "urban_fact_clue": "A branching drowned-river harbour, coastal bays, and sandstone terrain fragment the urban footprint."
   },
   {
     "id": "melbourne-au",
@@ -4122,7 +4154,8 @@
       17.4,
       19.5,
       21.2
-    ]
+    ],
+    "urban_fact_clue": "A broad, relatively flat metropolis uses a strong central grid and radial rail corridors around Port Phillip."
   },
   {
     "id": "auckland-nz",
@@ -4247,7 +4280,8 @@
       16.2,
       18,
       19.9
-    ]
+    ],
+    "urban_fact_clue": "A narrow volcanic isthmus between two harbours produces a linear, water-defined urban region."
   },
   {
     "id": "perth-au",
@@ -4372,7 +4406,8 @@
       20,
       23.1,
       25.5
-    ]
+    ],
+    "urban_fact_clue": "A low-density coastal metropolis extends along the Indian Ocean between the Swan River and inland escarpment."
   },
   {
     "id": "adelaide-au",
@@ -4497,7 +4532,8 @@
       18.8,
       21.5,
       23.7
-    ]
+    ],
+    "urban_fact_clue": "A planned central grid is enclosed by a continuous park belt, with suburbs between the coast and Mount Lofty Ranges."
   },
   {
     "id": "stockholm-se",
@@ -4622,7 +4658,8 @@
       10.8,
       6.2,
       3.1
-    ]
+    ],
+    "urban_fact_clue": "This city spans fourteen islands linked by more than fifty bridges where Lake Mälaren meets the Baltic archipelago."
   },
   {
     "id": "moscow-ru",
@@ -4747,7 +4784,8 @@
       8.7,
       2.5,
       -1.6
-    ]
+    ],
+    "urban_fact_clue": "Concentric ring roads — the Boulevard Ring, Garden Ring, and outer MKAD — trace █████’s growth outward from the █████ along the █████ River."
   },
   {
     "id": "bucharest-ro",
@@ -4872,7 +4910,8 @@
       14.8,
       8.6,
       3.7
-    ]
+    ],
+    "urban_fact_clue": "Broad boulevards radiate from a Belle Époque core once nicknamed “Little Paris,” later reshaped by Ceaușescu-era socialist redevelopment."
   },
   {
     "id": "istanbul-tr",
@@ -4997,7 +5036,8 @@
       19.2,
       14.9,
       11.5
-    ]
+    ],
+    "urban_fact_clue": "The Bosphorus strait splits the city between Europe and Asia, with the Golden Horn carving a historic harbour into the European side."
   },
   {
     "id": "lisbon-pt",
@@ -5122,7 +5162,8 @@
       21,
       17.3,
       14.7
-    ]
+    ],
+    "urban_fact_clue": "Seven hills frame █████’s amphitheatre-like waterfront where the wide Tagus estuary opens into the Atlantic."
   },
   {
     "id": "vienna-at",
@@ -5247,7 +5288,8 @@
       13.6,
       8.2,
       4.4
-    ]
+    ],
+    "urban_fact_clue": "The Ringstrasse boulevard traces the line of █████’s medieval walls, encircling the historic core beside the Danube."
   },
   {
     "id": "tehran-ir",
@@ -5372,7 +5414,8 @@
       21.8,
       14.8,
       9.2
-    ]
+    ],
+    "urban_fact_clue": "This city climbs the southern slopes of the Alborz range, its historic qanat channels once carrying mountain meltwater into a dry basin city."
   },
   {
     "id": "almaty-kz",
@@ -5497,7 +5540,8 @@
       12.6,
       5.3,
       -0.1
-    ]
+    ],
+    "urban_fact_clue": "A strict grid of tree-lined avenues climbs the alluvial slopes below the Tian Shan foothills, with mountain streams channelled along many streets."
   },
   {
     "id": "baku-az",
@@ -5622,7 +5666,8 @@
       19.1,
       13.9,
       9.8
-    ]
+    ],
+    "urban_fact_clue": "A crescent-shaped natural harbour on the Caspian Sea shelters █████’s walled Old City beside oil-boom-era boulevards."
   },
   {
     "id": "ulaanbaatar-mn",
@@ -5747,7 +5792,8 @@
       5.4,
       -6.4,
       -13.5
-    ]
+    ],
+    "urban_fact_clue": "This city fills the Tuul River valley between four sacred mountains, its ger districts spreading up the surrounding slopes without formal infrastructure."
   },
   {
     "id": "delhi-in",
@@ -5872,7 +5918,8 @@
       28.2,
       22.2,
       17.8
-    ]
+    ],
+    "urban_fact_clue": "This city layers the walled Mughal city of Shahjahanabad, Lutyens's radial New █████ avenues, and sprawling NCR satellite towns across the Yamuna floodplain."
   },
   {
     "id": "dhaka-bd",
@@ -5997,7 +6044,8 @@
       29.7,
       26.2,
       22.2
-    ]
+    ],
+    "urban_fact_clue": "This city grew along the Buriganga River as a Mughal river port and now packs one of the world's highest urban densities into a low-lying Ganges-Brahmaputra delta floodplain."
   },
   {
     "id": "karachi-pk",
@@ -6122,7 +6170,8 @@
       30.7,
       27.2,
       23.2
-    ]
+    ],
+    "urban_fact_clue": "█████'s largest city sprawls along a natural harbour on the Arabian Sea, its street grid shaped by British-era cantonments layered over older fishing settlements."
   },
   {
     "id": "kathmandu-np",
@@ -6247,7 +6296,8 @@
       21.3,
       17.3,
       13.8
-    ]
+    ],
+    "urban_fact_clue": "This city occupies a bowl-shaped Himalayan valley basin, where a dense historic core of Newar courtyards and temples has been engulfed by rapid unplanned sprawl."
   },
   {
     "id": "bangkok-th",
@@ -6372,7 +6422,8 @@
       30.4,
       29.5,
       28.3
-    ]
+    ],
+    "urban_fact_clue": "This city grew along the meandering Chao Phraya River and a historic network of khlong canals, and keeps subsiding on soft delta clay even as it expands along elevated expressways."
   },
   {
     "id": "manila-ph",
@@ -6497,7 +6548,8 @@
       29.8,
       29.3,
       28.6
-    ]
+    ],
+    "urban_fact_clue": "Metro █████ wraps █████ Bay and the Pasig River, an amalgam of sixteen cities and municipalities built on reclaimed land and river floodplains prone to subsidence."
   },
   {
     "id": "jakarta-id",
@@ -6622,7 +6674,8 @@
       30.1,
       29.7,
       29.2
-    ]
+    ],
+    "urban_fact_clue": "This city spans a low coastal plain crossed by thirteen rivers and canals, and is sinking faster than almost any other major city on Earth from groundwater extraction."
   },
   {
     "id": "taipei-tw",
@@ -6747,7 +6800,8 @@
       26.9,
       23.5,
       20.2
-    ]
+    ],
+    "urban_fact_clue": "This city fills a mountain-ringed river basin along the Tamsui and Keelung Rivers, its dense low-rise neighbourhoods packed against steep forested slopes at the edges."
   },
   {
     "id": "honolulu-us",
@@ -6872,7 +6926,8 @@
       29.2,
       27.5,
       25.7
-    ]
+    ],
+    "urban_fact_clue": "This city occupies a narrow coastal shelf on Oahu between the Koolau Range and the Pacific, its urban core squeezed between Diamond Head, Pearl Harbor, and the sea."
   },
   {
     "id": "port-moresby-pg",
@@ -6997,7 +7052,8 @@
       28.9,
       29.4,
       29.7
-    ]
+    ],
+    "urban_fact_clue": "This city spreads across low hills and bays on the unusually dry, rain-shadowed south coast of █████, its settlements shaped by steep terrain and limited road connections."
   },
   {
     "id": "dakar-sn",
@@ -7122,7 +7178,8 @@
       30.2,
       28.5,
       25.5
-    ]
+    ],
+    "urban_fact_clue": "This city occupies the tip of the Cap-Vert peninsula, mainland Africa's westernmost point, its dense colonial-era plateau grid giving way to sprawling suburbs along the narrowing isthmus toward the interior."
   },
   {
     "id": "accra-gh",
@@ -7247,7 +7304,8 @@
       28.3,
       29.4,
       29.4
-    ]
+    ],
+    "urban_fact_clue": "This city grew outward from the historic trading forts of Jamestown and Osu along the Gulf of Guinea, filling in with dense, largely unplanned low-rise neighbourhoods threaded by tro-tro minibus routes."
   },
   {
     "id": "casablanca-ma",
@@ -7372,7 +7430,8 @@
       22,
       18.6,
       16
-    ]
+    ],
+    "urban_fact_clue": "This city's French-era grid, laid out under architect Henri Prost in the 1910s-20s, radiates from an Art Deco centre toward vast informal peripheries around Africa's busiest Atlantic port."
   },
   {
     "id": "algiers-dz",
@@ -7497,7 +7556,8 @@
       22.9,
       18.4,
       15.1
-    ]
+    ],
+    "urban_fact_clue": "This city rises in a natural amphitheatre around its bay, from the dense whitewashed Casbah at the water's edge to Haussmann-style boulevards terraced up the hillside above."
   },
   {
     "id": "luanda-ao",
@@ -7622,7 +7682,8 @@
       25.6,
       27.1,
       28.3
-    ]
+    ],
+    "urban_fact_clue": "This city wraps around a crescent bay sheltered by the narrow Ilha de █████ sandspit, with the colonial-era baixa giving way to dense hillside musseques built on unplanned land."
   },
   {
     "id": "kinshasa-cd",
@@ -7747,7 +7808,8 @@
       27.6,
       27.6,
       27.8
-    ]
+    ],
+    "urban_fact_clue": "This city sprawls along the south bank of the wide Pool Malebo on the Congo River, facing Brazzaville directly across the water — the closest pair of national capitals anywhere in the world."
   },
   {
     "id": "anchorage-us",
@@ -7872,7 +7934,8 @@
       6.2,
       -0.8,
       -4.3
-    ]
+    ],
+    "urban_fact_clue": "A compact bowl-shaped city fills the coastal plain between Cook Inlet and the Chugach Mountains, built outward from a 1915 Alaska Railroad construction camp and still threaded with moose-inhabited greenbelts."
   },
   {
     "id": "denver-us",
@@ -7997,7 +8060,8 @@
       13.4,
       6.5,
       1.7
-    ]
+    ],
+    "urban_fact_clue": "Downtown’s street grid is rotated roughly 45 degrees to align with the South Platte River and Cherry Creek confluence, meeting the surrounding cardinal-direction suburban grid at a visible seam across the city."
   },
   {
     "id": "miami-us",
@@ -8122,7 +8186,8 @@
       28.7,
       26.1,
       23.4
-    ]
+    ],
+    "urban_fact_clue": "A narrow, low-lying limestone strip between Biscayne Bay and the Everglades, █████’s westward growth is legally capped by the Urban Development Boundary, producing a linear north–south metropolis atop a porous, flood-prone aquifer."
   },
   {
     "id": "havana-cu",
@@ -8247,7 +8312,8 @@
       28.8,
       26.9,
       25.3
-    ]
+    ],
+    "urban_fact_clue": "Habana Vieja’s dense colonial street grid wraps a narrow harbor entrance, linked by the Malecón seawall to mid-century Vedado and the sprawling, car-scarce suburbs built after the 1959 revolution froze much private development."
   },
   {
     "id": "guatemala-city-gt",
@@ -8372,7 +8438,8 @@
       21.7,
       21,
       20.3
-    ]
+    ],
+    "urban_fact_clue": "Built across a dissected highland plateau, █████ is cut by deep ravines (barrancos) that host informal settlements and constrain east–west travel, with the formal city organized into numbered zonas since relocating here in 1776."
   },
   {
     "id": "brasilia-br",
@@ -8497,7 +8564,8 @@
       24.9,
       23.9,
       23.7
-    ]
+    ],
+    "urban_fact_clue": "Lúcio Costa’s 1957 Plano Piloto forms an airplane-like silhouette, with a monumental government axis crossing curved residential ‘wings’ of superquadra blocks, the whole plan wrapped by the artificial Lake Paranoá."
   },
   {
     "id": "caracas-ve",
@@ -8622,7 +8690,8 @@
       23,
       22.5,
       21.7
-    ]
+    ],
+    "urban_fact_clue": "This city fills a narrow, mountain-walled valley separated from the Caribbean coast by the Ávila range, with formal high-rise districts along the valley floor and vast informal barrios climbing the surrounding steep slopes."
   },
   {
     "id": "manaus-br",
@@ -8747,7 +8816,8 @@
       30.9,
       30.4,
       29.5
-    ]
+    ],
+    "urban_fact_clue": "An Amazon River port reachable only by boat or plane, █████ sits where the dark Rio Negro meets the sandy Solimões at the ‘Meeting of Waters,’ its Free Trade Zone economy isolated within the surrounding rainforest."
   },
   {
     "id": "santiago-cl",
@@ -8872,7 +8942,8 @@
       17.5,
       19.9,
       22.3
-    ]
+    ],
+    "urban_fact_clue": "This city fills a broad basin between the high Andes and the lower █████ Coastal Range, split by the Mapocho River, with winter temperature inversions trapping smog against the surrounding mountain walls."
   },
   {
     "id": "la-paz-bo",
@@ -8997,7 +9068,8 @@
       12.7,
       13.1,
       13
-    ]
+    ],
+    "urban_fact_clue": "This city plunges into a dramatic canyon carved by the Choqueyapu River below the Altiplano, with wealth inverted from most cities — the cold, high rim of El Alto is the poorest district, while the warmer canyon floor is the wealthiest."
   },
   {
     "id": "guangzhou-cn",
@@ -9122,7 +9194,8 @@
       26.7,
       22.5,
       17.7
-    ]
+    ],
+    "urban_fact_clue": "This city was for centuries the only Chinese port open to Europeans under the restrictive Canton System, and today anchors the Pearl River Delta megaregion along the historic foreign-trade waterfront."
   },
   {
     "id": "shenzhen-cn",
@@ -9247,7 +9320,8 @@
       27.7,
       23.9,
       19.6
-    ]
+    ],
+    "urban_fact_clue": "A fishing village of roughly 30,000 people in 1979, █████ became █████’s first Special Economic Zone in 1980 and grew into a migrant-driven tech and finance hub headquartering Huawei, Tencent, and DJI."
   },
   {
     "id": "chongqing-cn",
@@ -9372,7 +9446,8 @@
       22,
       17.5,
       12.5
-    ]
+    ],
+    "urban_fact_clue": "A genuinely vertical \"mountain city\" at the confluence of the Yangtze and Jialing rivers, █████ stacks buildings and roads across elevations linked by cable cars and escalators, earning it the nickname \"Fog City.\""
   },
   {
     "id": "chengdu-cn",
@@ -9497,7 +9572,8 @@
       20.6,
       15.9,
       10.5
-    ]
+    ],
+    "urban_fact_clue": "The only major Chinese city to keep an unchanged location and name across imperial, republican, and communist eras, █████ pairs giant-panda conservation fame with a \"park city\" planning push for green, walkable ring roads."
   },
   {
     "id": "wuhan-cn",
@@ -9622,7 +9698,8 @@
       20.8,
       14.5,
       8.7
-    ]
+    ],
+    "urban_fact_clue": "Historically three merged cities — Wuchang, Hankou, and Hanyang — at the confluence of the Han and Yangtze rivers, █████ grew into a major industrial and university hub still legible as distinct historic downtowns."
   },
   {
     "id": "tianjin-cn",
@@ -9747,7 +9824,8 @@
       17.1,
       8.5,
       1.9
-    ]
+    ],
+    "urban_fact_clue": "A treaty port after 1858, █████ hosted nine foreign concessions whose European-style architecture still lines the Hai River, while a second modern core has grown since 1994 at the coastal Binhai New Area."
   },
   {
     "id": "xian-cn",
@@ -9872,7 +9950,8 @@
       16.4,
       9.6,
       3.8
-    ]
+    ],
+    "urban_fact_clue": "Capital of ancient Chang’an for a succession of dynasties and the Silk Road’s eastern terminus, Xi’an keeps its 1370 Ming-dynasty city wall — an 11.9km circuit that still defines the old city’s grid."
   },
   {
     "id": "nanjing-cn",
@@ -9997,7 +10076,8 @@
       20.5,
       14,
       7.9
-    ]
+    ],
+    "urban_fact_clue": "Capital of the early Ming dynasty and later the Republic of █████, █████ preserves the world’s longest surviving city-wall circuit alongside a historic palace and tomb complex on the Yangtze."
   },
   {
     "id": "hangzhou-cn",
@@ -10122,7 +10202,8 @@
       21.7,
       15.7,
       9.8
-    ]
+    ],
+    "urban_fact_clue": "Capital of the Southern Song dynasty when it was reputedly the world’s largest city, █████ has been shaped ever since by UNESCO-listed West Lake, and today headquarters Alibaba and Ant Group."
   },
   {
     "id": "kunming-cn",
@@ -10247,7 +10328,8 @@
       18.2,
       14.5,
       11.5
-    ]
+    ],
+    "urban_fact_clue": "Nicknamed the \"City of Eternal Spring\" for its narrow, mild year-round temperature range beside Dian Lake, █████ has long served as █████’s plateau gateway to Southeast Asia via the historic Tea Horse Road."
   },
   {
     "id": "datong-cn",
@@ -10371,7 +10453,8 @@
       10.6,
       1.9,
       -5.5
-    ]
+    ],
+    "urban_fact_clue": "Capital of the Northern Wei dynasty and home to the UNESCO-listed Yungang Grottoes’ 50,000 carved Buddhist statues, █████ later became a major coal-mining center on the Shanxi loess plateau."
   },
   {
     "id": "changchun-cn",
@@ -10496,7 +10579,8 @@
       10.9,
       0.2,
       -8.8
-    ]
+    ],
+    "urban_fact_clue": "Planned as \"Hsinking,\" capital of Japan’s Manchukuo puppet state (1932-1945), █████ kept wide colonial boulevards and greenery, then became █████’s automotive hub via FAW, the \"Detroit of █████.\""
   },
   {
     "id": "harbin-cn",
@@ -10621,7 +10705,8 @@
       9.9,
       -1.5,
       -11.5
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1898 as a hub of the Russian-built Chinese Eastern Railway, █████ kept a cosmopolitan Russian heritage visible in the Saint Sophia Cathedral, and now turns its extreme cold into the Ice and Snow Sculpture Festival."
   },
   {
     "id": "shenyang-cn",
@@ -10746,7 +10831,8 @@
       12.8,
       3.3,
       -5.4
-    ]
+    ],
+    "urban_fact_clue": "Political center of the rising Manchu state after 1625, when Nurhaci built the Mukden Palace, █████ became a major heavy-industry hub under Japanese occupation and later a symbol of █████’s industrial \"rust belt.\""
   },
   {
     "id": "xiamen-cn",
@@ -10871,7 +10957,8 @@
       25.6,
       21.9,
       17.4
-    ]
+    ],
+    "urban_fact_clue": "A fortified port grown into one of Deng Xiaoping’s original Special Economic Zones, █████ pairs a high-rise SEZ core with the offshore islet Gulangyu, whose dense Victorian-era colonial architecture is UNESCO-listed."
   },
   {
     "id": "qiqihar-cn",
@@ -10996,7 +11083,8 @@
       9.2,
       -2.8,
       -12.6
-    ]
+    ],
+    "urban_fact_clue": "A railway junction after the 1903 Chinese Eastern Railway and a Soviet-aided heavy-equipment manufacturing center from the 1950s, █████ sits beside the Zhalong wetlands, a key breeding ground for the red-crowned crane."
   },
   {
     "id": "osaka-jp",
@@ -11089,7 +11177,7 @@
     },
     "urban_fact": "Japan’s premier Edo-period merchant city, Osaka hosted the Dōjima Rice Exchange — widely cited as the world’s first organized futures market, founded in 1697 — and once had roughly 1,629 canal bridges.",
     "educational_debrief": "Long before Tokyo eclipsed it, Osaka was Edo-period Japan's commercial hub, where regional feudal domains shipped their rice to be sold and priced at the Dōjima exchange — a role that earned it the enduring nickname 'the nation's kitchen' even after political power concentrated in Tokyo. Built low and flat across a river delta opening onto Osaka Bay, the city experienced serious land subsidence through the mid-20th century from unchecked groundwater pumping for industry, a problem later brought under control through regulation. That same flat, reclaimed bay geography later enabled one of modern Japan's largest engineering projects, Kansai International Airport, built entirely on an artificial island offshore so it wouldn't have to disrupt the dense city on land.",
-    "cryptic_clue": "Long before Chicago or Amsterdam formalized the idea, merchants in this Edo-era commercial hub were trading standardized rice futures on an exchange historians credit as one of the world's earliest, centuries before Japan's ports ever opened to the outside world. Its unification-era castle, raised by the general credited with completing the country's reunification, still hides behind a moat wide enough to have swallowed armies.",
+    "cryptic_clue": "Long before Chicago or Amsterdam formalized the idea, merchants in this Edo-era commercial hub were trading standardized rice futures on an exchange historians credit as one of the world's earliest, centuries before █████'s ports ever opened to the outside world. Its unification-era castle, raised by the general credited with completing the country's reunification, still hides behind a moat wide enough to have swallowed armies.",
     "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Osaka_skyline_at_night_from_Umeda_Sky_Building.jpg/960px-Osaka_skyline_at_night_from_Umeda_Sky_Building.jpg",
     "image_caption": "Osaka skyline at night from the Umeda Sky Building observation deck",
     "image_author": "Kaiza96 via Wikimedia Commons",
@@ -11121,7 +11209,8 @@
       21.6,
       15.9,
       10.8
-    ]
+    ],
+    "urban_fact_clue": "█████’s premier Edo-period merchant city, █████ hosted the Dōjima Rice Exchange — widely cited as the world’s first organized futures market, founded in 1697 — and once had roughly 1,629 canal bridges."
   },
   {
     "id": "nagoya-jp",
@@ -11246,7 +11335,8 @@
       20.8,
       14.8,
       9.4
-    ]
+    ],
+    "urban_fact_clue": "Rebuilt on a deliberately orderly grid after WWII around its 1610 castle town, █████ anchors █████’s automotive manufacturing heartland — Toyota is headquartered in greater █████ (Aichi Prefecture)."
   },
   {
     "id": "sapporo-jp",
@@ -11371,7 +11461,8 @@
       14.7,
       7.8,
       1.7
-    ]
+    ],
+    "urban_fact_clue": "Laid out on a strict Western-style grid when █████’s Meiji government founded the Hokkaido Development Commission there in 1869, █████ hosted Asia’s first Winter Olympics in 1972 and draws millions to its Snow Festival."
   },
   {
     "id": "sendai-jp",
@@ -11496,7 +11587,8 @@
       17.9,
       12,
       6.7
-    ]
+    ],
+    "urban_fact_clue": "Founded as a 1600 castle town by daimyo Date Masamune, █████ is nicknamed the \"City of Trees\" for its zelkova-lined boulevards, and its port was closed for weeks after the devastating March 2011 tsunami."
   },
   {
     "id": "naha-jp",
@@ -11621,7 +11713,8 @@
       27.3,
       24.3,
       20.8
-    ]
+    ],
+    "urban_fact_clue": "Former port capital of the independent Ryukyu Kingdom, █████ centers on Shuri Castle, a UNESCO gusuku site almost entirely destroyed in the 1945 Battle of Okinawa and since substantially reconstructed."
   },
   {
     "id": "busan-kr",
@@ -11746,7 +11839,8 @@
       17,
       10.8,
       4.5
-    ]
+    ],
+    "urban_fact_clue": "█████’s busiest port and the world’s sixth-largest container port, █████ is squeezed into narrow valleys between mountains and the sea, and served as the country’s de facto wartime capital in 1950-53."
   },
   {
     "id": "daegu-kr",
@@ -11871,7 +11965,8 @@
       19.1,
       12.3,
       5.9
-    ]
+    ],
+    "urban_fact_clue": "Sitting in a mountain-ringed basin that traps heat, █████ produces █████’s most extreme urban summer heat island — locally nicknamed \"Daefrica\" — after decades as the country’s textile-manufacturing center."
   },
   {
     "id": "lahore-pk",
@@ -11996,7 +12091,8 @@
       28.2,
       21.9,
       16.5
-    ]
+    ],
+    "urban_fact_clue": "The Mughal-era Walled City and █████ Fort anchor a core ringed by colonial cantonment districts that grew along canal and rail lines."
   },
   {
     "id": "bangalore-in",
@@ -12121,7 +12217,8 @@
       26.2,
       24.9,
       23.7
-    ]
+    ],
+    "urban_fact_clue": "Historic market wards (pētes) sit at the core of a tech-driven sprawl across former lakebeds and IT corridors like Whitefield and Electronic City."
   },
   {
     "id": "chennai-in",
@@ -12246,7 +12343,8 @@
       30.6,
       28.8,
       27.6
-    ]
+    ],
+    "urban_fact_clue": "Height restrictions near the port’s weather radar, lifted only around 2009, pushed the city to sprawl horizontally along the Coromandel Coast rather than upward."
   },
   {
     "id": "kolkata-in",
@@ -12339,7 +12437,7 @@
     },
     "urban_fact": "British India’s former capital retains a dense 19th-century colonial core beside the Maidan, still served by one of Asia’s oldest running tram networks.",
     "educational_debrief": "Kolkata’s planned satellite townships east of the historic core, like Salt Lake City and New Town, were built specifically to relieve pressure on one of the world’s most densely populated urban cores.",
-    "cryptic_clue": "Capital of British India until the seat of imperial power shifted inland in 1911, this delta port is also the last city in the country where a human being, rather than a bicycle or an engine, is still legally allowed to pull a passenger through the streets by hand. Its metro, opened in 1984, was the first underground rail system anywhere in South Asia.",
+    "cryptic_clue": "Capital of British █████ until the seat of imperial power shifted inland in 1911, this delta port is also the last city in the country where a human being, rather than a bicycle or an engine, is still legally allowed to pull a passenger through the streets by hand. Its metro, opened in 1984, was the first underground rail system anywhere in South Asia.",
     "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Kolkata_Central_business_district%27s_Skyline.jpg/960px-Kolkata_Central_business_district%27s_Skyline.jpg",
     "image_caption": "Kolkata's central business district skyline, India",
     "image_author": "Innocentbunny via Wikimedia Commons",
@@ -12371,7 +12469,8 @@
       30.3,
       26.7,
       22.4
-    ]
+    ],
+    "urban_fact_clue": "British █████’s former capital retains a dense 19th-century colonial core beside the Maidan, still served by one of Asia’s oldest running tram networks."
   },
   {
     "id": "hyderabad-in",
@@ -12496,7 +12595,8 @@
       28.6,
       26.5,
       24.7
-    ]
+    ],
+    "urban_fact_clue": "The Qutb Shahi-era old city around Charminar and Golconda Fort sits on a granite landscape once dotted with 140-plus artificial lakes, including the large Hussain Sagar."
   },
   {
     "id": "pune-in",
@@ -12621,7 +12721,8 @@
       27.4,
       24.8,
       22.8
-    ]
+    ],
+    "urban_fact_clue": "Eighteenth-century Peshwa-era peths form the old city core, while a separate British cantonment built after 1817 created a bifurcated old-town/cantonment layout."
   },
   {
     "id": "varanasi-in",
@@ -12746,7 +12847,8 @@
       29.7,
       24.9,
       19.7
-    ]
+    ],
+    "urban_fact_clue": "One of the world’s oldest continuously inhabited cities, its roughly 88 stepped riverfront ghats line a crescent bend of the Ganges."
   },
   {
     "id": "thiruvananthapuram-in",
@@ -12871,7 +12973,8 @@
       29.7,
       29.7,
       29.4
-    ]
+    ],
+    "urban_fact_clue": "Built across seven hills near █████’s southern tip, the city pairs Technopark, █████’s first dedicated IT park, with the Vikram Sarabhai Space Centre."
   },
   {
     "id": "mysuru-in",
@@ -12995,7 +13098,8 @@
       26.7,
       25.9,
       24.8
-    ]
+    ],
+    "urban_fact_clue": "One of the first cities in Asia to undergo formal, board-led planned development after 1903, giving █████ a wide-boulevard, heritage-preserved core."
   },
   {
     "id": "kabul-af",
@@ -13050,7 +13154,7 @@
     ],
     "pm25_annual_ugm3": 58.8,
     "aqi_tier": "Unhealthy",
-    "peak_smog_season": "Winter temperature inversion trapped in the Kabul valley, worsened by low-grade coal/wood heating",
+    "peak_smog_season": "Winter temperature inversion trapped in a high mountain valley, worsened by low-grade coal/wood heating",
     "population_metro": 5333284,
     "density_urban_pop_km2": 22000,
     "gdp_per_capita_ppp": 2300,
@@ -13120,7 +13224,8 @@
       18.2,
       11.2,
       6.9
-    ]
+    ],
+    "urban_fact_clue": "Ringed closely by mountains including Koh-e Asamai and Sher Darwaza, the city’s footprint is squeezed into a narrow Hindu Kush valley along the █████ River."
   },
   {
     "id": "rajshahi-bd",
@@ -13245,7 +13350,8 @@
       28.8,
       23.8,
       20.3
-    ]
+    ],
+    "urban_fact_clue": "Known as both the ‘Education City’ and ‘Silk City,’ █████ sits on the north bank of the Padma River, the █████ channel of the Ganges."
   },
   {
     "id": "colombo-lk",
@@ -13370,7 +13476,8 @@
       29.6,
       29.4,
       29.2
-    ]
+    ],
+    "urban_fact_clue": "Portuguese, Dutch, and British colonial periods each left distinct architecture concentrated in the historic Fort district and Pettah market quarter."
   },
   {
     "id": "urumqi-cn",
@@ -13495,7 +13602,8 @@
       13.1,
       2.5,
       -7.7
-    ]
+    ],
+    "urban_fact_clue": "Reputed to be the major city farthest from any ocean on Earth, █████ sits between the Gurbantünggüt and Taklamakan deserts at the foot of the Tianshan mountains."
   },
   {
     "id": "kashgar-cn",
@@ -13620,7 +13728,8 @@
       15.9,
       7.8,
       0.1
-    ]
+    ],
+    "urban_fact_clue": "Among the world’s oldest continuously inhabited cities, this Silk Road oasis centers on the Id Kah Mosque, one of █████’s largest, and its traditional bazaar."
   },
   {
     "id": "bishkek-kg",
@@ -13745,7 +13854,8 @@
       14.6,
       7.5,
       2.3
-    ]
+    ],
+    "urban_fact_clue": "Laid out on a strict Soviet-era grid with wide boulevards, the city is threaded by irrigation channels (‘aryks’) that water dense rows of shade trees."
   },
   {
     "id": "tashkent-uz",
@@ -13870,7 +13980,8 @@
       18,
       11.8,
       7.1
-    ]
+    ],
+    "urban_fact_clue": "Almost entirely rebuilt after a devastating 1966 earthquake into a model Soviet city of wide tree-lined boulevards, fountains, and monuments."
   },
   {
     "id": "astana-kz",
@@ -13995,7 +14106,8 @@
       8.6,
       -2,
       -9
-    ]
+    ],
+    "urban_fact_clue": "A purpose-built capital relocated from Almaty in 1997, its Ishim River divides an older northern quarter from a newer administrative showcase south masterplanned in part by Kisho Kurokawa and Norman Foster."
   },
   {
     "id": "dushanbe-tj",
@@ -14120,7 +14232,8 @@
       18.8,
       12.9,
       8.5
-    ]
+    ],
+    "urban_fact_clue": "Named for the Persian word for ‘Monday,’ reflecting its origin as a weekly bazaar town, roughly 80% of █████’s built-up area is confined to a narrow valley floor."
   },
   {
     "id": "ashgabat-tm",
@@ -14245,7 +14358,8 @@
       20.5,
       13.3,
       8.3
-    ]
+    ],
+    "urban_fact_clue": "Rebuilt after a catastrophic 1948 earthquake, █████ holds a Guinness World Record for the highest concentration of white marble buildings anywhere."
   },
   {
     "id": "karaganda-kz",
@@ -14370,7 +14484,8 @@
       8.4,
       -1.6,
       -8.1
-    ]
+    ],
+    "urban_fact_clue": "This city exists because of coal: the city was built from scratch on open steppe in 1931 purely to mine it, and the water shortage that came with that site was never solved locally — even now, supply is imported over 400 km via the Irtysh–█████ Canal, completed in the 1960s."
   },
   {
     "id": "novosibirsk-ru",
@@ -14495,7 +14610,8 @@
       6.4,
       -3,
       -9.7
-    ]
+    ],
+    "urban_fact_clue": "When the Trans-Siberian Railway needed to cross the Ob River in 1893, the settlement that grew up around that crossing became █████, a city that today is also home to Akademgorodok, a dedicated Soviet-era science-city research complex."
   },
   {
     "id": "yekaterinburg-ru",
@@ -14620,7 +14736,8 @@
       6.5,
       -2.5,
       -7.8
-    ]
+    ],
+    "urban_fact_clue": "Constructivist architecture survives here in unusually large quantities, a Soviet-era layer built on top of a much older industrial foundation: █████ began in 1723 as an iron-making center on the Asian side of the Ural Mountains."
   },
   {
     "id": "ulan-ude-ru",
@@ -14745,7 +14862,8 @@
       3.9,
       -7.2,
       -16.3
-    ]
+    ],
+    "urban_fact_clue": "Sitting at the confluence of the Selenga and Uda rivers near Lake Baikal, the city is █████’s principal center of Tibetan Buddhism and home to a 7.7-metre, 42-tonne Lenin head."
   },
   {
     "id": "vladivostok-ru",
@@ -14870,7 +14988,8 @@
       12,
       2.2,
       -6.4
-    ]
+    ],
+    "urban_fact_clue": "For most of the Soviet era, █████ was closed even to foreign visitors, an unusual fate for a naval port founded in 1860 on Golden Horn Bay and laid out in 1868 around a formal, hillside-terraced street grid."
   },
   {
     "id": "irkutsk-ru",
@@ -14995,7 +15114,8 @@
       5.7,
       -4.2,
       -12
-    ]
+    ],
+    "urban_fact_clue": "A fire in 1879 destroyed much of █████'s original wooden townscape, and what rose in its place was grander: ornate merchant architecture funded by fur-trade and gold-rush wealth that had been accumulating since the city's founding in 1661 on the Angara River, just downstream of Lake Baikal."
   },
   {
     "id": "khabarovsk-ru",
@@ -15120,7 +15240,8 @@
       8.4,
       -4,
       -14.7
-    ]
+    ],
+    "urban_fact_clue": "Perched on a bluff above the wide Amur floodplain, █████'s historic core occupies an obviously strategic site: the confluence of the Amur and Ussuri Rivers, where the city was founded in 1858."
   },
   {
     "id": "chita-ru",
@@ -15245,7 +15366,8 @@
       3.5,
       -9,
       -18.6
-    ]
+    ],
+    "urban_fact_clue": "Cossacks established █████ in 1653, but the settlement stayed minor for more than two centuries — only once the Trans-Siberian Railway reached it in the 1890s did the city grow into the Transbaikal region's rail and industrial hub."
   },
   {
     "id": "barnaul-ru",
@@ -15300,7 +15422,7 @@
     ],
     "pm25_annual_ugm3": 16,
     "aqi_tier": "Moderate",
-    "peak_smog_season": "Winter heating-season inversion smog over the Ob-Barnaulka confluence",
+    "peak_smog_season": "Winter heating-season inversion smog over a river confluence",
     "population_metro": 630877,
     "density_urban_pop_km2": 3400,
     "gdp_per_capita_ppp": 16000,
@@ -15370,7 +15492,8 @@
       7.5,
       -3.3,
       -10.4
-    ]
+    ],
+    "urban_fact_clue": "The █████ Empire's principal silver-processing centre grew up at the confluence of the Ob and █████ Rivers, founded in 1730 by the industrialist Demidov family."
   },
   {
     "id": "tomsk-ru",
@@ -15495,7 +15618,8 @@
       5.3,
       -5.4,
       -12.1
-    ]
+    ],
+    "urban_fact_clue": "Being bypassed can be a preservationist's blessing: when the Trans-Siberian Railway ran through Novosibirsk instead, █████ — founded on the Tom River back in 1604 — missed out on the rapid growth that erased so much historic fabric elsewhere, arguably leaving more of its wooden-lace merchant core intact."
   },
   {
     "id": "riyadh-sa",
@@ -15620,7 +15744,8 @@
       31.1,
       24.3,
       19.3
-    ]
+    ],
+    "urban_fact_clue": "This city dismantled its old defensive walls for a 1953 American-influenced grid, later structured by Doxiadis Associates’ 1972 masterplan of 2×2km superblocks along ring roads."
   },
   {
     "id": "baghdad-iq",
@@ -15745,7 +15870,8 @@
       30.9,
       22.9,
       16.9
-    ]
+    ],
+    "urban_fact_clue": "Founded in 762 CE as the deliberately circular \"Round City,\" █████’s modern form is bisected by the Tigris into the eastern Risafa and western Karkh districts."
   },
   {
     "id": "ankara-tr",
@@ -15870,7 +15996,8 @@
       16.9,
       10.4,
       5.8
-    ]
+    ],
+    "urban_fact_clue": "Designated capital in 1923 and planned for 500,000 people, █████ splits between the historic hilltop citadel quarter of Ulus and the grid-planned republican district of Yenişehir."
   },
   {
     "id": "amman-jo",
@@ -15995,7 +16122,8 @@
       23.8,
       17.7,
       12.8
-    ]
+    ],
+    "urban_fact_clue": "Built across an original seven hills that grew to nineteen, █████’s Roman-era Citadel and amphitheater overlook a downtown repeatedly reshaped by successive refugee waves since 1948."
   },
   {
     "id": "yangon-mm",
@@ -16120,7 +16248,8 @@
       29.7,
       29.4,
       27.4
-    ]
+    ],
+    "urban_fact_clue": "British colonial administrators laid █████ out on a formal grid after 1852, with broad boulevards still legible downtown around the gilded Shwedagon Pagoda."
   },
   {
     "id": "ho-chi-minh-city-vn",
@@ -16245,7 +16374,8 @@
       30.8,
       30.8,
       29.9
-    ]
+    ],
+    "urban_fact_clue": "Originating as the Khmer settlement Prey Nôkôr, the city’s District 1 core still carries a French colonial overlay of grand boulevards atop a dense river-and-canal delta geography."
   },
   {
     "id": "hanoi-vn",
@@ -16370,7 +16500,8 @@
       28.3,
       24.8,
       21.2
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1010 CE as the capital of Đại Việt, █████’s Old Quarter still preserves its historic \"36 Streets\" layout, each once specialised in a single craft or trade."
   },
   {
     "id": "hue-vn",
@@ -16495,7 +16626,8 @@
       27.9,
       25.8,
       23.2
-    ]
+    ],
+    "urban_fact_clue": "Imperial capital of unified █████ from 1802 to 1945, █████’s walled Imperial City (Đại Nội) sits on the Perfume River, a UNESCO World Heritage complex distinct from colonial French-planned Hanoi or Saigon."
   },
   {
     "id": "chiang-mai-th",
@@ -16620,7 +16752,8 @@
       29.3,
       27.6,
       25.3
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1296 as the new capital of the Lan Na kingdom, █████’s historic core remains a nearly perfect 1.6km-square defined by surviving brick walls and a continuous moat."
   },
   {
     "id": "nakhon-ratchasima-th",
@@ -16745,7 +16878,8 @@
       29.6,
       28.4,
       26.8
-    ]
+    ],
+    "urban_fact_clue": "Known as \"Khorat,\" the city was fortified in the 17th century with a French-influenced moat-and-bastion system, guarding Ayutthaya’s northeastern frontier."
   },
   {
     "id": "phnom-penh-kh",
@@ -16870,7 +17004,8 @@
       29.8,
       29.1,
       28.4
-    ]
+    ],
+    "urban_fact_clue": "Sited at the \"Chaktomuk\" triple confluence of the Tonlé Sap, Mekong, and Bassac Rivers, █████’s French colonial-era grid and boulevards once earned it the nickname \"Pearl of Asia.\""
   },
   {
     "id": "vientiane-la",
@@ -16995,7 +17130,8 @@
       29.9,
       28.3,
       26.2
-    ]
+    ],
+    "urban_fact_clue": "Established as capital of the Lan Xang kingdom in 1563, explicitly relocated from Luang Prabang for defence, █████ remains one of the least densely built national capitals in mainland Southeast Asia."
   },
   {
     "id": "surabaya-id",
@@ -17120,7 +17256,8 @@
       31,
       31.3,
       30.6
-    ]
+    ],
+    "urban_fact_clue": "One of Southeast Asia’s earliest major port cities, █████ sits on the Madura Strait at the Brantas River delta, its colonial-era layout still organising the old port district today."
   },
   {
     "id": "semarang-id",
@@ -17245,7 +17382,8 @@
       31.2,
       30.7,
       29.9
-    ]
+    ],
+    "urban_fact_clue": "This city’s well-preserved Dutch colonial old town, \"Kota Lama,\" was built as a pentagonal fortress with five watchtowers protecting the original trading settlement."
   },
   {
     "id": "kota-kinabalu-my",
@@ -17370,7 +17508,8 @@
       29.7,
       29.8,
       29.6
-    ]
+    ],
+    "urban_fact_clue": "Rebuilt after WWII bombing destroyed the earlier settlement of Jesselton, █████ sits on a narrow coastal strip between the Crocker Range and the South China Sea."
   },
   {
     "id": "ipoh-my",
@@ -17495,7 +17634,8 @@
       29.8,
       29.6,
       29.4
-    ]
+    ],
+    "urban_fact_clue": "This city grew explosively after huge tin deposits were discovered in the surrounding Kinta Valley in the 1880s, producing a decentralised, polycentric urban structure amid limestone karst outcrops."
   },
   {
     "id": "kuching-my",
@@ -17620,7 +17760,8 @@
       29.4,
       29.3,
       28.9
-    ]
+    ],
+    "urban_fact_clue": "The Sarawak River splits █████ between the historic Brooke-era \"White Rajah\" south bank and the newer administrative Astana north bank, a governance arrangement unique in colonial history."
   },
   {
     "id": "zamboanga-city-ph",
@@ -17675,7 +17816,7 @@
     ],
     "pm25_annual_ugm3": 14.2,
     "aqi_tier": "Moderate",
-    "peak_smog_season": "Dry-season (March-May) agricultural burning haze across the Zamboanga Peninsula",
+    "peak_smog_season": "Dry-season (March-May) agricultural burning haze across the █████ Peninsula",
     "population_metro": 2100000,
     "density_urban_pop_km2": 7200,
     "gdp_per_capita_ppp": 13600,
@@ -17745,7 +17886,8 @@
       30.2,
       30.4,
       30.3
-    ]
+    ],
+    "urban_fact_clue": "█████'s built-up core hugs a narrow coastal strip facing the Basilan Strait, while most of its 1,453 km² municipal area remains forested hinterland."
   },
   {
     "id": "marrakech-ma",
@@ -17870,7 +18012,8 @@
       24.8,
       19.6,
       16.4
-    ]
+    ],
+    "urban_fact_clue": "This city's 12th-century red clay ramparts still ring the medina, while an Almoravid-era qanat network historically carried Atlas Mountain water to its gardens."
   },
   {
     "id": "fez-ma",
@@ -17925,7 +18068,7 @@
     ],
     "pm25_annual_ugm3": 21,
     "aqi_tier": "Moderate",
-    "peak_smog_season": "Winter valley temperature inversions trap smoke over the Fez basin",
+    "peak_smog_season": "Winter valley temperature inversions trap smoke over the medina basin",
     "population_metro": 1256172,
     "density_urban_pop_km2": 3570,
     "gdp_per_capita_ppp": 11300,
@@ -17995,7 +18138,8 @@
       21.9,
       16.7,
       13.7
-    ]
+    ],
+    "urban_fact_clue": "Fes el-Bali's car-free medina, founded in 789 CE, still follows a street plan laid out for foot and pack-animal traffic over a millennium ago."
   },
   {
     "id": "tunis-tn",
@@ -18120,7 +18264,8 @@
       24.4,
       19.6,
       15.9
-    ]
+    ],
+    "urban_fact_clue": "This city layers three legible eras — the hillside Medina above the Lake of █████, the French-era Ville Nouvelle along Avenue Habib Bourguiba, and later 20th-century suburbs."
   },
   {
     "id": "port-said-eg",
@@ -18245,7 +18390,8 @@
       27.5,
       23.7,
       19.5
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1859 purely to support Suez Canal construction, █████ still straddles the canal's Mediterranean mouth as a single-purpose infrastructure city."
   },
   {
     "id": "suez-eg",
@@ -18370,7 +18516,8 @@
       27.8,
       23,
       18.7
-    ]
+    ],
+    "urban_fact_clue": "This city anchors the canal's southern Red Sea terminus with a refinery-and-pipeline economy, a sharp industrial contrast to Port Said's trade-focused role at the northern end."
   },
   {
     "id": "kano-ng",
@@ -18495,7 +18642,8 @@
       30.3,
       27.6,
       24.5
-    ]
+    ],
+    "urban_fact_clue": "This city's 14th-century Hausa city walls so impressed colonial administrator Frederick Lugard in 1903 that he called them unlike anything else he'd seen in Africa."
   },
   {
     "id": "ibadan-ng",
@@ -18620,7 +18768,8 @@
       28.8,
       29.7,
       30.3
-    ]
+    ],
+    "urban_fact_clue": "█████'s largest city by land area at 3,080 km², █████ grew from an 1829 Yoruba military encampment into a sprawling, comparatively low-density metropolis."
   },
   {
     "id": "abuja-ng",
@@ -18745,7 +18894,8 @@
       28.8,
       29.3,
       28.7
-    ]
+    ],
+    "urban_fact_clue": "Purpose-built through the 1980s to a master plan radiating from Aso Rock, █████ formally replaced Lagos as █████'s capital on 12 December 1991."
   },
   {
     "id": "port-harcourt-ng",
@@ -18870,7 +19020,8 @@
       28.6,
       29.4,
       29.3
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1912 to export coal via a purpose-built railway, █████ shifted decisively to oil after █████'s first crude shipment left its port in 1958."
   },
   {
     "id": "kaduna-ng",
@@ -18995,7 +19146,8 @@
       28.4,
       27.5,
       26
-    ]
+    ],
+    "urban_fact_clue": "Sited by colonial administrator Frederick Lugard specifically along the Lagos-Kano Railway, █████ served as capital of █████'s Northern Region from 1917 to 1967."
   },
   {
     "id": "kumasi-gh",
@@ -19120,7 +19272,8 @@
       28.5,
       29.3,
       29.1
-    ]
+    ],
+    "urban_fact_clue": "Kejetia Market at █████'s core is widely cited as West Africa's largest single market, anchoring a city redesigned in 1945 under Maxwell Fry's 'Garden City' plan."
   },
   {
     "id": "abidjan-ci",
@@ -19245,7 +19398,8 @@
       29.1,
       30.1,
       29.7
-    ]
+    ],
+    "urban_fact_clue": "This city grew from a small Atchan fishing village on the Ébrié Lagoon after French colonists relocated their capital here in 1896 fleeing a yellow fever outbreak."
   },
   {
     "id": "bamako-ml",
@@ -19370,7 +19524,8 @@
       30.5,
       29.3,
       27.8
-    ]
+    ],
+    "urban_fact_clue": "This city grew along the Niger River's floodplain from a 1650s riverside settlement, later expanding across three bridges after becoming French Sudan's capital in 1908."
   },
   {
     "id": "lome-tg",
@@ -19495,7 +19650,8 @@
       29.7,
       30.8,
       30.8
-    ]
+    ],
+    "urban_fact_clue": "An 1880s customs-evasion incentive scheme first drew settlement to █████'s coastline, an unusual founding driver among West African colonial port cities."
   },
   {
     "id": "cotonou-bj",
@@ -19620,7 +19776,8 @@
       29.3,
       30.4,
       30.4
-    ]
+    ],
+    "urban_fact_clue": "This city is bisected by a canal dug by French colonial administrators in 1855, still structuring the city's layout between Lake Nokoué and the Atlantic."
   },
   {
     "id": "conakry-gn",
@@ -19745,7 +19902,8 @@
       28.7,
       29.6,
       29.4
-    ]
+    ],
+    "urban_fact_clue": "This city occupies the narrow 36-kilometer Kaloum Peninsula, a physical constraint that has shaped its growth from roughly 50,000 residents in 1958 to over 3.4 million today."
   },
   {
     "id": "douala-cm",
@@ -19870,7 +20028,8 @@
       28.8,
       29.4,
       29.9
-    ]
+    ],
+    "urban_fact_clue": "Sited on the Wouri River estuary, █████ briefly served as █████'s capital (1940-1946) before developing into the country's economic hub while Yaoundé kept political administration."
   },
   {
     "id": "yaounde-cm",
@@ -19995,7 +20154,8 @@
       25.8,
       26.3,
       26.4
-    ]
+    ],
+    "urban_fact_clue": "Nicknamed 'La Ville aux Sept Collines' (City of Seven Hills) for its markedly hilly topography, █████ has served as █████'s political capital continuously since 1960."
   },
   {
     "id": "libreville-ga",
@@ -20120,7 +20280,8 @@
       28.2,
       28.2,
       28.8
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1849 as a settlement for slaves liberated from the intercepted ship L'Elizia, █████ later served as capital of French Equatorial Africa from 1888 to 1904."
   },
   {
     "id": "bangui-cf",
@@ -20245,7 +20406,8 @@
       28.2,
       28.5,
       28
-    ]
+    ],
+    "urban_fact_clue": "Established in 1889 precisely where Ubangi River rapids blocked further upriver navigation, █████'s location is dictated by a single navigational chokepoint."
   },
   {
     "id": "lubumbashi-cd",
@@ -20370,7 +20532,8 @@
       25,
       24,
       23
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1910 as Élisabethville beside the Étoile du Congo copper mine, █████'s colonial layout still visibly segregates its historic European and African quarters."
   },
   {
     "id": "addis-ababa-et",
@@ -20495,7 +20658,8 @@
       18.4,
       17.7,
       17.2
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1886 as a katama, or royal military camp, █████'s historic sefer neighborhoods still mirror an army's marching-camp organization."
   },
   {
     "id": "kampala-ug",
@@ -20620,7 +20784,8 @@
       24.6,
       24.5,
       24.7
-    ]
+    ],
+    "urban_fact_clue": "This city spreads across a series of low hills once separated by swamp-filled valleys, its precolonial █████-kingdom pattern of hilltop settlements still visible beneath 20th-century expansion."
   },
   {
     "id": "kigali-rw",
@@ -20745,7 +20910,8 @@
       22.2,
       21.8,
       22
-    ]
+    ],
+    "urban_fact_clue": "This city spans a dramatic ridge-and-valley terrain swinging from 1,300m valley floors to 2,071m hilltops within city limits, its CBD still centred on Nyarugenge Hill, the German colonial post founded there in 1907."
   },
   {
     "id": "kisumu-ke",
@@ -20870,7 +21036,8 @@
       29,
       28.8,
       28.6
-    ]
+    ],
+    "urban_fact_clue": "This city grew explicitly as a 1901 colonial rail terminus on Lake Victoria's Winam Gulf, briefly renamed 'Port Florence,' its triple-mode lake-port, rail, and air hub role still visible in its waterfront-oriented layout."
   },
   {
     "id": "mombasa-ke",
@@ -20995,7 +21162,8 @@
       28.1,
       29.1,
       29.6
-    ]
+    ],
+    "urban_fact_clue": "Centred on █████ Island between Port Reitz and Tudor Creek, the city preserves a deep Swahili-coast architectural layer -- the Mnara mosque dates to roughly 1300 CE -- beneath British-era port infrastructure."
   },
   {
     "id": "dar-es-salaam-tz",
@@ -21120,7 +21288,8 @@
       28,
       28.8,
       29.8
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1862 by Sultan Majid bin Said, █████ remained Tanganyika and then █████'s capital until the seat of government moved to Dodoma in 1974, yet it still handles roughly 90% of the country's cargo."
   },
   {
     "id": "khartoum-sd",
@@ -21245,7 +21414,8 @@
       35.8,
       31.6,
       27.9
-    ]
+    ],
+    "urban_fact_clue": "This city sits at the confluence of the Blue and White Nile, its metropolitan area actually three linked cities -- █████, █████ North (Bahri), and Omdurman -- split by the two rivers and rebuilt after 1898 on a plan said to resemble the Union Jack."
   },
   {
     "id": "maputo-mz",
@@ -21370,7 +21540,8 @@
       25.3,
       26.5,
       28.1
-    ]
+    ],
+    "urban_fact_clue": "This city grew from an 1781 Portuguese fort into a major port by the late 19th century, its planned Baixa grid of square colonial blocks sited on █████ Bay near four river estuaries, contrasting sharply with its unplanned periphery."
   },
   {
     "id": "lusaka-zm",
@@ -21495,7 +21666,8 @@
       27.2,
       26.8,
       24.9
-    ]
+    ],
+    "urban_fact_clue": "This city began in 1905 as a railway watering stop, then was deliberately designated Northern Rhodesia's colonial capital in 1929 and laid out with a deliberately oversized footprint intended to allow internal infill growth."
   },
   {
     "id": "ndola-zm",
@@ -21620,7 +21792,8 @@
       26.8,
       26.4,
       25.2
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1904 as a trading post, █████ became the Copperbelt's industrial hub once the Rhodesia Railways line reached it in 1907, its economy centred on copper refining and logistics rather than the mining itself."
   },
   {
     "id": "harare-zw",
@@ -21745,7 +21918,8 @@
       23.1,
       23.5,
       23.2
-    ]
+    ],
+    "urban_fact_clue": "Established in 1890 on a high plateau, █████ retains a low-density, car-oriented character with alternating streets deliberately planted in colonial-era jacaranda and flamboyant trees, blooming lilac and red each October-November."
   },
   {
     "id": "bulawayo-zw",
@@ -21870,7 +22044,8 @@
       24.1,
       24.2,
       23.9
-    ]
+    ],
+    "urban_fact_clue": "This city's CBD streets are unusually wide, deliberately designed to let ox-drawn wagons make a full turn when the town was laid out as █████'s principal industrial and rail-network hub."
   },
   {
     "id": "gaborone-bw",
@@ -21995,7 +22170,8 @@
       27.1,
       27.7,
       28.5
-    ]
+    ],
+    "urban_fact_clue": "A purpose-built post-independence capital planned under Garden City principles with extensive pedestrian walkways, █████ grew from just 3,855 residents in 1964 to over 246,000 by 2022, among the fastest-growing cities in the world over that span."
   },
   {
     "id": "windhoek-na",
@@ -22120,7 +22296,8 @@
       25.2,
       25.9,
       26.7
-    ]
+    ],
+    "urban_fact_clue": "This city grew at a hot spring known to local pastoral communities, refounded by German colonial forces in 1890, and its physical expansion is genuinely constrained by rocky, mountainous terrain on three sides, funnelling growth mainly north toward Brakwater."
   },
   {
     "id": "antananarivo-mg",
@@ -22245,7 +22422,8 @@
       22.3,
       23.6,
       24.2
-    ]
+    ],
+    "urban_fact_clue": "This city is built across three converging ridges topped by the former Merina royal palace, a hierarchical settlement pattern where nobility once occupied the highest ground nearest the palace."
   },
   {
     "id": "durban-za",
@@ -22370,7 +22548,8 @@
       22.6,
       24,
       25.6
-    ]
+    ],
+    "urban_fact_clue": "The busiest port city in sub-Saharan Africa, █████'s metro area -- governed since 1994 as the eThekwini Municipality -- formed by merging over 120 formerly independent towns and suburbs, a direct structural response to apartheid-era spatial fragmentation."
   },
   {
     "id": "bloemfontein-za",
@@ -22495,7 +22674,8 @@
       20.7,
       22.5,
       24.6
-    ]
+    ],
+    "urban_fact_clue": "█████'s judicial capital, █████ hosts the Supreme Court of Appeal as part of a constitutional compromise splitting the country's three capitals -- alongside executive Pretoria and legislative Cape Town."
   },
   {
     "id": "blantyre-mw",
@@ -22620,7 +22800,8 @@
       27,
       27,
       26
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1876 through Church of Scotland missionary work in the Shire Highlands, █████'s topography spans nine distinct watershed catchment areas across numerous hills, a specific hydrological fact that shaped its development pattern."
   },
   {
     "id": "milan-it",
@@ -22745,7 +22926,8 @@
       16.9,
       11.2,
       6.4
-    ]
+    ],
+    "urban_fact_clue": "This city's historic centre still traces a concentric ring layout following the Navigli, an ancient network of navigable canals now mostly covered, itself following an earlier Celtic sanctuary site with an astronomical alignment."
   },
   {
     "id": "hamburg-de",
@@ -22870,7 +23052,8 @@
       12.7,
       8.4,
       5.6
-    ]
+    ],
+    "urban_fact_clue": "This city developed as a medieval Hanseatic League port on the Elbe estuary; its 19th-century Speicherstadt brick-warehouse district still stands as a UNESCO-listed exemplar of that port-city architecture."
   },
   {
     "id": "munich-de",
@@ -22995,7 +23178,8 @@
       12.7,
       7.5,
       4.4
-    ]
+    ],
+    "urban_fact_clue": "This city was founded around 1158 by Henry the Lion specifically to control the regional salt trade via a toll bridge near today's Ludwigsbrücke, a direct economic rather than defensive founding motive."
   },
   {
     "id": "marseille-fr",
@@ -23120,7 +23304,8 @@
       19.6,
       14.3,
       11
-    ]
+    ],
+    "urban_fact_clue": "Founded circa 600 BC by Greek colonists from Phocaea, █████ is █████'s oldest city by a wide margin, its historic Vieux-Port functioning as a working Mediterranean trading harbour continuously since that founding."
   },
   {
     "id": "amsterdam-nl",
@@ -23245,7 +23430,8 @@
       13.6,
       9.7,
       6.9
-    ]
+    ],
+    "urban_fact_clue": "This city began as a literal dam on the Amstel River, with organised land reclamation already underway by the late 10th century -- the city's entire existence is a direct engineering response to sitting below sea level."
   },
   {
     "id": "zurich-ch",
@@ -23370,7 +23556,8 @@
       12.9,
       7.9,
       4.4
-    ]
+    ],
+    "urban_fact_clue": "This city's Old Town straddles both banks of the Limmat where it exits Lake █████, on the site of the Roman settlement of Turicum, and has functioned as █████'s primary financial hub since its Reformation-era civic institution-building."
   },
   {
     "id": "manchester-gb",
@@ -23495,7 +23682,8 @@
       12.5,
       9.4,
       6.7
-    ]
+    ],
+    "urban_fact_clue": "Britain's first industrial city grew around cotton mills, and its 1894 ship canal let a land-locked centre function as a working seaport."
   },
   {
     "id": "athens-gr",
@@ -23620,7 +23808,8 @@
       22.5,
       17.9,
       14.2
-    ]
+    ],
+    "urban_fact_clue": "Ringed by four mountains, the Attica basin traps █████' congested, non-orthogonal streets between the ancient Acropolis and the modern coast."
   },
   {
     "id": "porto-pt",
@@ -23745,7 +23934,8 @@
       18.7,
       15.3,
       13
-    ]
+    ],
+    "urban_fact_clue": "This city's Ribeira district tumbles down steep granite riverbanks to the Douro gorge, its colorful vertical buildings crossed by six dramatic bridges."
   },
   {
     "id": "warsaw-pl",
@@ -23870,7 +24060,8 @@
       11.1,
       6.2,
       2.3
-    ]
+    ],
+    "urban_fact_clue": "This city's UNESCO-listed Old Town is a meticulous post-war reconstruction, rebuilt from paintings and archives after near-total WWII destruction."
   },
   {
     "id": "krakow-pl",
@@ -23995,7 +24186,8 @@
       11.2,
       6.2,
       1.9
-    ]
+    ],
+    "urban_fact_clue": "This city's medieval grid survives intact around the vast Rynek Główny square, ringed by the Planty park where the old city walls once stood."
   },
   {
     "id": "kyiv-ua",
@@ -24120,7 +24312,8 @@
       10.9,
       4.9,
       0.5
-    ]
+    ],
+    "urban_fact_clue": "The Dnieper splits █████ between a hilly, historic right-bank core and a flat, Soviet-built left bank of large residential microdistricts."
   },
   {
     "id": "lviv-ua",
@@ -24244,7 +24437,8 @@
       10.8,
       5.6,
       0.7
-    ]
+    ],
+    "urban_fact_clue": "This city's Old Town is one of the most intact medieval-to-Habsburg streetscapes in Europe, spared the destruction that leveled other regional capitals."
   },
   {
     "id": "budapest-hu",
@@ -24369,7 +24563,8 @@
       13.9,
       8.5,
       3.4
-    ]
+    ],
+    "urban_fact_clue": "This city formed in 1873 by merging hilly Buda and flat, grid-planned Pest across the Danube — a divide still visible in its street pattern today."
   },
   {
     "id": "prague-cz",
@@ -24494,7 +24689,8 @@
       13.3,
       8.6,
       5.1
-    ]
+    ],
+    "urban_fact_clue": "This city's medieval-to-Baroque core survived WWII almost undamaged, filling a deep, winding Vltava valley with one of Europe's most intact cityscapes."
   },
   {
     "id": "bratislava-sk",
@@ -24619,7 +24815,8 @@
       13.2,
       8.2,
       3.6
-    ]
+    ],
+    "urban_fact_clue": "The only capital bordering two other countries, █████ sits just 50 kilometres from Vienna — the closest pair of national capitals in Europe."
   },
   {
     "id": "sofia-bg",
@@ -24743,7 +24940,8 @@
       13.8,
       8.3,
       3.2
-    ]
+    ],
+    "urban_fact_clue": "This city sits in a mountain-ringed valley without a major river, one of few European capitals with no defining waterway running through it."
   },
   {
     "id": "belgrade-rs",
@@ -24868,7 +25066,8 @@
       15.5,
       10.1,
       4.7
-    ]
+    ],
+    "urban_fact_clue": "This city sits directly at the confluence of the Sava and Danube, a strategic chokepoint fought over 115 times across recorded history."
   },
   {
     "id": "chisinau-md",
@@ -24992,7 +25191,8 @@
       13.3,
       7.3,
       2.3
-    ]
+    ],
+    "urban_fact_clue": "This city was almost entirely rebuilt after WWII under a single 1947 master plan, producing wide Soviet boulevards instead of an organic old core."
   },
   {
     "id": "nizhny-novgorod-ru",
@@ -25117,7 +25317,8 @@
       7.6,
       0.5,
       -4.1
-    ]
+    ],
+    "urban_fact_clue": "This city splits at the Oka-Volga confluence into a hilltop 'Upper City' anchored by its Kremlin and a flatter industrial 'Lower City.'"
   },
   {
     "id": "helsinki-fi",
@@ -25242,7 +25443,8 @@
       8.8,
       4.6,
       1.5
-    ]
+    ],
+    "urban_fact_clue": "Built across a peninsula and 315 islands in the Gulf of █████, █████ has an unusually fragmented, water-interleaved form for a national capital."
   },
   {
     "id": "riga-lv",
@@ -25367,7 +25569,8 @@
       9.8,
       5.3,
       2
-    ]
+    ],
+    "urban_fact_clue": "This city sits on the Gulf of █████ at the mouth of the Daugava, its Hanseatic-era Old Town ringed by one of the largest Art Nouveau districts anywhere."
   },
   {
     "id": "vilnius-lt",
@@ -25492,7 +25695,8 @@
       9.1,
       4.2,
       0.3
-    ]
+    ],
+    "urban_fact_clue": "This city's hilly, forested Old Town sits at the confluence of the Vilnia and Neris, one of Northern Europe's largest surviving medieval cores."
   },
   {
     "id": "tallinn-ee",
@@ -25617,7 +25821,8 @@
       8.7,
       4.2,
       1.3
-    ]
+    ],
+    "urban_fact_clue": "This city's Old Town splits between hilltop Toompea, the traditional seat of power, and the lower Hanseatic merchant town below."
   },
   {
     "id": "astrakhan-ru",
@@ -25742,7 +25947,8 @@
       13.7,
       5.9,
       1
-    ]
+    ],
+    "urban_fact_clue": "Built across eleven islands of the Volga Delta near the Caspian Sea, █████ was a former khanate capital and Silk Road-adjacent trade hub."
   },
   {
     "id": "zaragoza-es",
@@ -25867,7 +26073,8 @@
       19.3,
       13.5,
       9.9
-    ]
+    ],
+    "urban_fact_clue": "Founded as the Roman colony Caesaraugusta, █████'s historic core still traces its original rectangular grid beneath later Islamic and Mudéjar layers."
   },
   {
     "id": "san-francisco-us",
@@ -25992,7 +26199,8 @@
       19.4,
       15.6,
       12.8
-    ]
+    ],
+    "urban_fact_clue": "Perched on a hilly peninsula tip, █████'s patchwork of hillside neighborhoods grew around more than 50 named hills rather than one grid."
   },
   {
     "id": "houston-us",
@@ -26117,7 +26325,8 @@
       24.5,
       19.1,
       15.4
-    ]
+    ],
+    "urban_fact_clue": "The largest U.S. city without formal zoning, █████ relies on deed restrictions instead, producing famously sprawling, mixed-use-by-default streets."
   },
   {
     "id": "dallas-us",
@@ -26242,7 +26451,8 @@
       23.2,
       16.9,
       12.3
-    ]
+    ],
+    "urban_fact_clue": "Lacking a natural harbor or navigable river, █████ grew instead as a rail and highway crossroads, with four interstates converging in the city."
   },
   {
     "id": "seattle-us",
@@ -26367,7 +26577,8 @@
       14.4,
       10.4,
       7.9
-    ]
+    ],
+    "urban_fact_clue": "This city sits on a narrow isthmus between Puget Sound and Lake Washington, its early hills literally cut down in 20th-century \"regrading\" projects."
   },
   {
     "id": "minneapolis-us",
@@ -26492,7 +26703,8 @@
       12.6,
       4.5,
       -2.7
-    ]
+    ],
+    "urban_fact_clue": "This city grew up around Saint Anthony Falls, the Mississippi's only natural waterfall, its street grid threaded today by a Chain of Lakes park system."
   },
   {
     "id": "detroit-us",
@@ -26617,7 +26829,8 @@
       13.9,
       7,
       1.4
-    ]
+    ],
+    "urban_fact_clue": "This city's low-density, auto-oriented grid spreads along the █████ River strait linking Lake St. Clair to Lake Erie."
   },
   {
     "id": "boston-us",
@@ -26742,7 +26955,8 @@
       15.2,
       9.6,
       4.6
-    ]
+    ],
+    "urban_fact_clue": "This city's inner core sits largely on 19th-century tidal fill; the leveled Trimount hills became landfill for the Back Bay."
   },
   {
     "id": "phoenix-us",
@@ -26867,7 +27081,8 @@
       28.2,
       21.3,
       16.1
-    ]
+    ],
+    "urban_fact_clue": "This city's modern street grid dates to an 1870 townsite relocation, and ancient Hohokam canals it later reused still underlie parts of the modern irrigation system."
   },
   {
     "id": "las-vegas-us",
@@ -26992,7 +27207,8 @@
       24.2,
       16.9,
       11.9
-    ]
+    ],
+    "urban_fact_clue": "The █████ Strip's casino resorts sit technically outside city limits in unincorporated Clark County, feeding a sprawling desert grid dependent on Colorado River water."
   },
   {
     "id": "albuquerque-us",
@@ -27117,7 +27333,8 @@
       16.9,
       9.9,
       4.9
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1706 astride the Rio Grande, █████ is bisected by the river's cottonwood bosque and bounded east by the pink Sandia Mountains."
   },
   {
     "id": "winnipeg-ca",
@@ -27242,7 +27459,8 @@
       8.1,
       -1.4,
       -9.8
-    ]
+    ],
+    "urban_fact_clue": "This city grew at The Forks, the historic confluence of the Red and Assiniboine Rivers, and was incorporated as a city in 1873."
   },
   {
     "id": "edmonton-ca",
@@ -27367,7 +27585,8 @@
       7.9,
       -0.6,
       -6.1
-    ]
+    ],
+    "urban_fact_clue": "This city's North Saskatchewan River valley forms one of North America's largest connected urban park systems, threading through 375 named neighbourhoods."
   },
   {
     "id": "ottawa-ca",
@@ -27492,7 +27711,8 @@
       11,
       4.5,
       -3
-    ]
+    ],
+    "urban_fact_clue": "The 1950 Gréber Plan created █████'s National Capital Greenbelt ring and laid out the Rideau Canal pathway network still structuring the city today."
   },
   {
     "id": "quebec-city-ca",
@@ -27617,7 +27837,8 @@
       9.4,
       2.1,
       -5.8
-    ]
+    ],
+    "urban_fact_clue": "This city's fortified Upper Town sits atop the Cap-Diamant cliff over the Saint Lawrence, its 1608-founded core the only walled city remaining in the Americas north of Mexico."
   },
   {
     "id": "calgary-ca",
@@ -27742,7 +27963,8 @@
       7.6,
       1,
       -3.6
-    ]
+    ],
+    "urban_fact_clue": "This city sits at the Bow and Elbow Rivers' confluence where foothills meet prairie; the nearby 1914 Turner Valley oil discovery cemented its energy-capital role."
   },
   {
     "id": "montreal-ca",
@@ -27867,7 +28089,8 @@
       11.7,
       5,
       -2.2
-    ]
+    ],
+    "urban_fact_clue": "This city is an island city at the Saint Lawrence and Ottawa Rivers' confluence, organized around Mount Royal, with the RESO underground network linking downtown."
   },
   {
     "id": "san-juan-pr",
@@ -27992,7 +28215,8 @@
       30.1,
       28.8,
       27.9
-    ]
+    ],
+    "urban_fact_clue": "Old █████'s Spanish colonial fortifications, including the seaward bastion of El Morro, once guarded transshipment of colonial-era treasure across the Atlantic."
   },
   {
     "id": "kingston-jm",
@@ -28117,7 +28341,8 @@
       28,
       28,
       27
-    ]
+    ],
+    "urban_fact_clue": "This city's harbour, often cited as the world's seventh-largest natural harbour, is sheltered by the long sand spit of the Palisadoes beneath the Blue Mountains."
   },
   {
     "id": "santo-domingo-do",
@@ -28242,7 +28467,8 @@
       30,
       29,
       28
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1496 at the Ozama River's mouth, █████'s Zona Colonial preserves the Americas' earliest surviving European urban fabric."
   },
   {
     "id": "medellin-co",
@@ -28367,7 +28593,8 @@
       24.3,
       24.3,
       24.4
-    ]
+    ],
+    "urban_fact_clue": "This city fills the narrow Aburrá Valley high in the Andes, its 2004 Metrocable gondola lines pioneering transit access to steep hillside barrios."
   },
   {
     "id": "cali-co",
@@ -28492,7 +28719,8 @@
       25.5,
       25.4,
       25.6
-    ]
+    ],
+    "urban_fact_clue": "This city fills the flat Cauca Valley floor between the Cauca River to its east and the Farallones mountains to its west, hosting the 1971 Pan American Games."
   },
   {
     "id": "barranquilla-co",
@@ -28617,7 +28845,8 @@
       31.1,
       31.1,
       31
-    ]
+    ],
+    "urban_fact_clue": "This city grew from a 1629 colonial settlement on the Magdalena River delta, about 7.5 km from the Caribbean, into █████'s principal river-and-maritime port."
   },
   {
     "id": "guayaquil-ec",
@@ -28742,7 +28971,8 @@
       27.9,
       28.4,
       29.1
-    ]
+    ],
+    "urban_fact_clue": "This city sits on the Guayas River's west bank near its Pacific outlet; the Malecón 2000 project transformed its historic riverfront into a flagship waterfront-renewal example."
   },
   {
     "id": "quito-ec",
@@ -28867,7 +29097,8 @@
       17.4,
       17,
       17.1
-    ]
+    ],
+    "urban_fact_clue": "This city sits in a narrow Andean valley below Pichincha, an active volcano overlooking the city, its historic center among the first UNESCO World Heritage sites inscribed in 1978."
   },
   {
     "id": "arequipa-pe",
@@ -28992,7 +29223,8 @@
       17.9,
       17.7,
       18
-    ]
+    ],
+    "urban_fact_clue": "This city's historic center, built from white sillar volcanic stone since its 1540 founding, sits in the Chili River valley beneath the near-perfect cone of Misti volcano."
   },
   {
     "id": "trujillo-pe",
@@ -29117,7 +29349,8 @@
       20.7,
       21.6,
       23.3
-    ]
+    ],
+    "urban_fact_clue": "This city's oval historic core is ringed by Avenida España, built along a 17th-century defensive wall, near Chan Chan, the largest adobe city ever built in the ancient world."
   },
   {
     "id": "iquitos-pe",
@@ -29242,7 +29475,8 @@
       29.5,
       29.3,
       29.1
-    ]
+    ],
+    "urban_fact_clue": "The largest city in the world with no road connection to the rest of its national network, █████ is reachable only by river or air, a legacy of the 1880s–1914 rubber boom that briefly imported European architecture into the Amazon."
   },
   {
     "id": "juliaca-pe",
@@ -29366,7 +29600,8 @@
       12,
       13.1,
       13.4
-    ]
+    ],
+    "urban_fact_clue": "Nicknamed the \"City of Winds\" for its exposed setting on the Collao Plateau, █████ grew explosively after an 1873 railway link and now serves as the commercial hub supplying the nearby La Rinconada gold-mining settlement."
   },
   {
     "id": "cochabamba-bo",
@@ -29491,7 +29726,8 @@
       21.5,
       22.2,
       21.8
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1571 as Villa de Oropesa to supply Andean mining towns with food, █████ has since 2010 recorded more new construction floor-area than any other █████ city, overtaking both Santa Cruz and La Paz."
   },
   {
     "id": "potosi-bo",
@@ -29615,7 +29851,8 @@
       12.5,
       13.3,
       13.3
-    ]
+    ],
+    "urban_fact_clue": "Founded in 1545 after Diego Huallpa’s discovery of silver at Cerro Rico, █████’s colonial core follows a strict Spanish grid while Indigenous settlements occupy the mountain flank more organically; mining continues today to depths of 1,150 metres."
   },
   {
     "id": "santa-cruz-de-la-sierra-bo",
@@ -29740,7 +29977,8 @@
       28.7,
       29,
       28.7
-    ]
+    ],
+    "urban_fact_clue": "Santa Cruz has an unusually clean textbook ring-road layout for a Latin American city of its size: ten concentric ring roads spaced 1–2km apart, crossed by 27 radial avenues, all built beside the Piraí River."
   },
   {
     "id": "montevideo-uy",
@@ -29865,7 +30103,8 @@
       18.7,
       21.3,
       23.9
-    ]
+    ],
+    "urban_fact_clue": "This city’s walled colonial core, Ciudad Vieja, stood fortified until 1829; the city today carries strong art-deco and European architectural influence and is unusually finely subdivided into 8 municipalities and 62 barrios."
   },
   {
     "id": "asuncion-py",
@@ -29990,7 +30229,8 @@
       27,
       27.9,
       29.7
-    ]
+    ],
+    "urban_fact_clue": "Built across seven hills in classic colonial-town fashion, █████’s oldest quarter preserves its original street grid; founded in 1537, it launched more than 67 expeditions that went on to found other South American colonial cities."
   },
   {
     "id": "antofagasta-cl",
@@ -30115,7 +30355,8 @@
       18.8,
       20.2,
       21.6
-    ]
+    ],
+    "urban_fact_clue": "Built on 19th-century saltpeter mining, █████ has since become a strategic copper-export port and, since the 2010s, a hub for lithium extraction from the Atacama’s brine deposits — a three-act mining economy in one city."
   },
   {
     "id": "curitiba-br",
@@ -30240,7 +30481,8 @@
       21.1,
       22.3,
       24
-    ]
+    ],
+    "urban_fact_clue": "This city is the internationally recognized birthplace of modern Bus Rapid Transit, developed under architect-mayor Jaime Lerner’s 1960s–70s master plan; the city still maintains 51.5 square metres of green space per resident."
   },
   {
     "id": "recife-br",
@@ -30365,7 +30607,8 @@
       27.9,
       28.5,
       28.8
-    ]
+    ],
+    "urban_fact_clue": "Called the \"Venice of █████,\" █████ is cut into three islands by the Beberibe and Capibaribe rivers and linked by more than 50 bridges; it briefly served as the capital of 17th-century Dutch colonial █████, Mauritsstad, from 1630 to 1654."
   },
   {
     "id": "fortaleza-br",
@@ -30490,7 +30733,8 @@
       29.9,
       30.2,
       30.3
-    ]
+    ],
+    "urban_fact_clue": "State capital of Ceará, █████ was renamed from the Dutch-built Fort Schoonenborch (1649) after the Portuguese took it in 1726; its Cocó Park, preserving mangrove ecosystems within the metro area, is one of the largest urban parks in Latin America."
   },
   {
     "id": "belem-br",
@@ -30615,7 +30859,8 @@
       29.8,
       29.9,
       29.6
-    ]
+    ],
+    "urban_fact_clue": "A major Amazon River port roughly 100km upriver from the Atlantic, █████ was founded by the Portuguese in 1616 and today handles aluminum, iron ore, and █████-nut exports drawn from across the Amazon basin."
   },
   {
     "id": "maracaibo-ve",
@@ -30740,7 +30985,8 @@
       31.5,
       31.1,
       30.9
-    ]
+    ],
+    "urban_fact_clue": "Sitting on the strait linking Lake █████ to the Gulf of █████, █████ is the country’s oil-economic center; the General Rafael Urdaneta Bridge, opened in 1962, ended nearly 380 years of the city’s road isolation from the rest of █████."
   },
   {
     "id": "merida-ve",
@@ -30865,7 +31111,8 @@
       23.5,
       23.1,
       22.7
-    ]
+    ],
+    "urban_fact_clue": "█████’s highest city, █████ sits in a Chama River valley below Pico Bolívar, the country’s tallest peak, and hosts what sources describe as the highest and among the longest cable-car systems in the world, climbing toward Pico Espejo."
   },
   {
     "id": "brisbane-au",
@@ -30990,7 +31237,8 @@
       24.1,
       25.9,
       27.4
-    ]
+    ],
+    "urban_fact_clue": "This city’s CBD sits on a peninsula of the █████ River about 15km from Moreton Bay, with the built-up metro sprawling roughly 100km along the floodplain from Caboolture to Beenleigh; it served as General MacArthur’s Pacific command headquarters in WWII."
   },
   {
     "id": "canberra-au",
@@ -31115,7 +31363,8 @@
       15.9,
       19,
       21.8
-    ]
+    ],
+    "urban_fact_clue": "An entirely planned capital designed by Walter Burley Griffin and Marion Mahony Griffin, █████’s land axis runs from Capital Hill through a central basin to the █████ War Memorial — a rare, fully intentional geometric city plan chosen as a compromise between rival Sydney and Melbourne."
   },
   {
     "id": "gold-coast-au",
@@ -31240,7 +31489,8 @@
       23.3,
       25.1,
       26.4
-    ]
+    ],
+    "urban_fact_clue": "A 60–70km coastal high-rise strip built almost entirely for tourism, the █████ draws nearly 10 million visitors a year accounting for roughly 1 in 4 local jobs, with more than 260km of artificial canals replacing former coastal wetlands."
   },
   {
     "id": "newcastle-au",
@@ -31365,7 +31615,8 @@
       21,
       22.3,
       23.9
-    ]
+    ],
+    "urban_fact_clue": "The world’s largest coal-export port, moving 143 million tonnes in 2022, █████ built a 200-year history as an industrial shipping hub at the mouth of the Hunter River before its steelworks closed in 1999 after 84 years and roughly 50,000 workers."
   },
   {
     "id": "geelong-au",
@@ -31490,7 +31741,8 @@
       15.6,
       17.5,
       19.3
-    ]
+    ],
+    "urban_fact_clue": "Historically █████’s major wool-processing and manufacturing port on Corio Bay’s western shore, █████ earned the nickname \"The Pivot\" as an 1860s-era shipping and rail hub serving regional Victoria."
   },
   {
     "id": "hobart-au",
@@ -31615,7 +31867,8 @@
       14.9,
       16.6,
       18.3
-    ]
+    ],
+    "urban_fact_clue": "This city’s harbour, built largely on reclaimed land, is described as the world’s second-deepest natural port; founded in 1804 as a British penal colony, its well-preserved Georgian and Victorian convict-built architecture is now a major tourism draw."
   },
   {
     "id": "wellington-nz",
@@ -31740,7 +31993,8 @@
       14.1,
       15.3,
       17.4
-    ]
+    ],
+    "urban_fact_clue": "Frequently cited as the world’s windiest city by average wind speed, \"Windy █████\" expands along valleys and hillside slopes rather than a single planned grid; the 1855 earthquake permanently raised parts of the waterfront by 2–3 metres."
   },
   {
     "id": "christchurch-nz",
@@ -31865,6 +32119,7 @@
       14.3,
       16.1,
       18.3
-    ]
+    ],
+    "urban_fact_clue": "This city’s central-city grid of streets, squares, and parkland was laid out by 1850, one of the most explicitly planned colonial-era grids in this batch, sitting on flat alluvial-gravel Canterbury Plains fed by an artesian aquifer system."
   }
 ]

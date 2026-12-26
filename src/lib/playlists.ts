@@ -16,6 +16,7 @@
 // Not day-locked, freely repeatable — mirrors Unlimited mode's cadence, not
 // compared across players like the daily Marathon.
 
+import { SITE_URL } from './siteUrl';
 import citiesData from '../data/curated-cities.json';
 import { computeMarathonScore, MARATHON_MAX_GUESSES_PER_ROUND, MARATHON_UNSOLVED_PENALTY } from './marathonLogic';
 import { City, GuessResult, PlaylistState } from './types';
@@ -201,5 +202,5 @@ export function generatePlaylistShareText(
 
   const rows = roundResults.map(formatPlaylistRoundRow);
 
-  return `${title}\n\n${rows.join('\n')}\n\nhttps://cityle.app`;
+  return `${title}\n\n${rows.join('\n')}\n\n${SITE_URL}`;
 }

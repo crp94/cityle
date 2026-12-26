@@ -103,6 +103,8 @@ export interface City {
 
   // Educational Context
   urban_fact: string;
+  /** `urban_fact` with the city, country and demonyms hidden; the only version shown during play. */
+  urban_fact_clue: string;
   educational_debrief: string;
 
   // Free bonus flavor text (Phase 7, Workstream KK) — a short riddle
@@ -231,6 +233,14 @@ export interface GameState {
 // (mirrors Archive/Challenge's existing exclusion from those stats), but
 // each round's win still flows into evaluateAchievements like every other
 // mode.
+/** The unfinished round of a marathon or playlist, saved so that a reload resumes it. */
+export interface RoundProgress {
+  targetCityId: string;
+  guesses: GuessResult[];
+  unlockedClueCategories?: string[];
+  bankedTokenCount?: number;
+}
+
 export interface MarathonState {
   marathonNumber: number;
   targetCityIds: string[];
@@ -242,6 +252,7 @@ export interface MarathonState {
     won: boolean;
   }[];
   status: 'playing' | 'complete';
+  inProgress?: RoundProgress;
 }
 
 // Curated Playlists (Phase 5, Workstream AA): same round-by-round shape as
@@ -264,6 +275,7 @@ export interface PlaylistState {
     won: boolean;
   }[];
   status: 'playing' | 'complete';
+  inProgress?: RoundProgress;
 }
 
 // Unlimited mode has no daily cadence, so instead of a streak it tracks a

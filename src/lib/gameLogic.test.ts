@@ -194,3 +194,13 @@ describe('shouldLoseLife', () => {
     expect(shouldLoseLife(LIVES_MODE_CLOSENESS_THRESHOLD + 1)).toBe(false);
   });
 });
+
+describe('the pool order that decides every daily', () => {
+  // Reordering, adding or removing cities would change past and future dailies.
+  it('has not changed', async () => {
+    const { createHash } = await import('node:crypto');
+    const { default: pool } = await import('../data/curated-cities.json');
+    const ids = pool.map((city) => city.id).join(',');
+    expect(createHash('sha256').update(ids).digest('hex').slice(0, 16)).toBe('4485f0290049b4f4');
+  });
+});

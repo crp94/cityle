@@ -13,6 +13,7 @@ import {
   calculateClosenessPct,
 } from './geo';
 import { assertNever } from './exhaustive';
+import { SITE_URL } from './siteUrl';
 
 /**
  * Returns the day number since project epoch (e.g. Aug 1, 2026).
@@ -385,12 +386,12 @@ export function generateShareText(
     const koppenBox =
       g.koppenComp.status === 'exact'
         ? '🟩'
-        : g.koppenComp.status === 'same-group'
+        : g.koppenComp.status === 'same-subtype' || g.koppenComp.status === 'same-group'
         ? '🟨'
         : '⬛';
 
     return `${continentBox}${popBox}${pmBox}${koppenBox} 🧭 ${g.distanceKm.toLocaleString()}km ${g.bearingArrow}`;
   });
 
-  return `${title}\n\n${rows.join('\n')}\n\nhttps://cityle.app`;
+  return `${title}\n\n${rows.join('\n')}\n\n${SITE_URL}`;
 }

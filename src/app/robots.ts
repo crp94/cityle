@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '../lib/siteUrl';
 
 // Robots file convention (node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/01-metadata/robots.md):
 // a robots.ts under app/ that default-exports a function returning
 // MetadataRoute.Robots is served by Next as /robots.txt automatically.
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+const BASE_URL = SITE_URL;
 
 export default function robots(): MetadataRoute.Robots {
   return {

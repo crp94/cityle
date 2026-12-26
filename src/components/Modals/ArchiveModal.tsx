@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { getCycleInfo, getDailyGameNumber } from '../../lib/gameLogic';
-import { Translations } from '../../lib/i18n';
+import { getCycleInfo, getDailyGameNumber, getDateForDailyNumber } from '../../lib/gameLogic';
+import { Locale, Translations } from '../../lib/i18n';
 import { getArchiveCompletionMap, getArchiveState } from '../../lib/storage';
 import { City, GameStatus } from '../../lib/types';
 import { useDialogA11y } from '../../lib/useDialogA11y';
@@ -14,15 +14,17 @@ interface ArchiveModalProps {
   cities: City[];
   currentDailyNumber: number;
   onSelectDay: (day: number) => void;
+  locale: Locale;
   t: Translations;
 }
 
+// Puzzle days are UTC days, so the whole calendar is built and labelled in UTC.
 function startOfMonth(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), 1);
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1));
 }
 
 function addMonths(date: Date, delta: number): Date {
-  return new Date(date.getFullYear(), date.getMonth() + delta, 1);
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + delta, 1));
 }
 
 const STATUS_BADGE_CLASS: Record<GameStatus | 'unplayed', string> = {
@@ -38,10 +40,11 @@ export const ArchiveModal = ({
   cities,
   currentDailyNumber,
   onSelectDay,
+  locale,
   t,
 }: ArchiveModalProps) => {
   const dialogRef = useDialogA11y<HTMLDivElement>(isOpen, onClose);
-  const today = useMemo(() => new Date(), []);
+  const today = useMemo(() => getDateForDailyNumber(currentDailyNumber), [currentDailyNumber]);
   const [visibleMonth, setVisibleMonth] = useState(() => startOfMonth(today));
 
   if (!isOpen) return null;
@@ -55,19 +58,21 @@ export const ArchiveModal = ({
   const cycleStart = (cycleInfo.cycle - 1) * cycleInfo.poolSize + 1;
   const cycleEnd = cycleInfo.cycle * cycleInfo.poolSize;
 
-  const firstWeekday = visibleMonth.getDay();
-  const daysInMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 0).getDate();
+  const firstWeekday = visibleMonth.getUTCDay();
+  const daysInMonth = new Date(
+    Date.UTC(visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth() + 1, 0)
+  ).getUTCDate();
 
   const leadingPad: null[] = new Array(firstWeekday).fill(null);
   const monthDates: Date[] = [];
   for (let d = 1; d <= daysInMonth; d += 1) {
-    monthDates.push(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), d));
+    monthDates.push(new Date(Date.UTC(visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth(), d)));
   }
 
-  const monthLabel = visibleMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-  const weekdayFormatter = new Intl.DateTimeFormat(undefined, { weekday: 'narrow' });
+  const monthLabel = visibleMonth.toLocaleDateString(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const weekdayFormatter = new Intl.DateTimeFormat(locale, { weekday: 'narrow', timeZone: 'UTC' });
   const weekdayLabels = [0, 1, 2, 3, 4, 5, 6].map((offset) =>
-    weekdayFormatter.format(new Date(2026, 7, 2 + offset)) // 2026-08-02 is a Sunday
+    weekdayFormatter.format(new Date(Date.UTC(2026, 7, 2 + offset))) // 2026-08-02 is a Sunday
   );
 
   return (
@@ -130,7 +135,7 @@ export const ArchiveModal = ({
                   key={date.toISOString()}
                   className="flex aspect-square items-center justify-center rounded text-xs text-[#3a4552]"
                 >
-                  {date.getDate()}
+                  {date.getUTCDate()}
                 </span>
               );
             }
@@ -156,7 +161,7 @@ export const ArchiveModal = ({
                 aria-label={`${t.archiveDayLabel.replace('{n}', String(dailyNum))} · ${statusLabel}${isToday ? ` · ${t.archiveTodayLabel}` : ''}`}
                 className={`relative aspect-square rounded text-xs font-semibold transition-colors ${STATUS_BADGE_CLASS[badgeKey]} ${isToday ? 'ring-2 ring-[#FFB238]' : ''}`}
               >
-                <span>{date.getDate()}</span>
+                <span>{date.getUTCDate()}</span>
                 {typeof guessCount === 'number' && (
                   <span className="absolute bottom-0.5 right-0.5 text-[0.55rem] font-bold leading-none">
                     {guessCount}

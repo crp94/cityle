@@ -130,12 +130,12 @@ export const StatsModal: React.FC<StatsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="stats-title" className="relative w-full max-w-md rounded-lg border border-[rgba(232,236,240,0.18)] bg-[#10141C] text-[#F4F6F8] shadow-2xl p-5 sm:p-6 flex flex-col gap-4">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="stats-title" className="relative w-full max-w-md rounded-lg border border-[rgba(232,236,240,0.18)] bg-[#10141C] text-[#F4F6F8] shadow-2xl p-5 sm:p-6 flex max-h-[92dvh] flex-col gap-4 overflow-y-auto">
         {/* Close Button */}
         <button
           onClick={onClose}
           aria-label={t.closeLabel}
-          className="absolute top-4 right-4 p-1.5 rounded text-[#7d8b99] hover:text-[#F4F6F8] hover:bg-[#18212e] transition-colors"
+          className="absolute top-4 right-4 z-10 p-1.5 rounded text-[#7d8b99] hover:text-[#F4F6F8] hover:bg-[#18212e] transition-colors"
         >
           <X className="w-5 h-5" />
         </button>

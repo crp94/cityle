@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { ArrowRight, Award, Check, Frame, HeartHandshake, ImageIcon, MapPin, RotateCw, Share2, Swords, Trophy, X } from 'lucide-react';
 import Link from 'next/link';
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react';
+import { SITE_URL } from '../../lib/siteUrl';
 import { encodeChallenge } from '../../lib/challengeCode';
 import { generateShareText } from '../../lib/gameLogic';
 import { getCountryFlag } from '../../lib/geo';
@@ -143,7 +144,8 @@ export const VictoryModal = ({
 
   function handleShareResult() {
     const url = `${window.location.origin}/result/${resultEncoded}`;
-    void shareOrCopyLink(url, 'Cityle', shareText, setResultShareStatus);
+    // The share sheet adds `url` itself, so drop the text's own link.
+    void shareOrCopyLink(url, 'Cityle', shareText.replace(`\n\n${SITE_URL}`, ''), setResultShareStatus);
   }
 
   function handleChallengeFriend() {
@@ -151,7 +153,7 @@ export const VictoryModal = ({
     void shareOrCopyLink(
       url,
       'Cityle Challenge',
-      `Think you can find this city faster than me? ${url}`,
+      'Think you can find this city faster than me?',
       setChallengeShareStatus
     );
   }
