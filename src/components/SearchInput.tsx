@@ -122,7 +122,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
           aria-controls={listboxId}
           aria-activedescendant={activeOptionId}
           autoComplete="off"
-          className="w-full bg-transparent py-2.5 pr-3 text-sm text-[#F4F6F8] placeholder-[#7d8b99] focus:outline-hidden disabled:opacity-50"
+          className="w-full bg-transparent py-2.5 pr-3 text-base text-[#F4F6F8] sm:text-sm placeholder-[#7d8b99] focus:outline-hidden disabled:opacity-50"
         />
         <div className="pr-3 hidden sm:flex items-center gap-1 text-[0.65rem] mono text-[#7d8b99]">
           <span className="p-1 rounded bg-[#0A0C10] border border-[#2a3340]">

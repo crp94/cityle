@@ -43,7 +43,7 @@ export function ClimateGuesses({ guesses, targetCity, maxGuesses, locale, t }: C
       </div>
 
       {guesses.length === 0 ? (
-        <p className="rounded-md border border-dashed border-white/10 bg-[#10141C]/55 px-4 py-5 text-center text-sm text-[#8f9dac]">
+        <p className="rounded-md border border-dashed border-white/10 bg-[#10141C]/55 px-4 py-3 text-center sm:py-5 text-sm text-[#8f9dac]">
           {t.climateEmptyState}
         </p>
       ) : (
