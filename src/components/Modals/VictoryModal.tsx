@@ -2,9 +2,9 @@
 
 import confetti from 'canvas-confetti';
 import { ArrowRight, Award, Check, Frame, HeartHandshake, ImageIcon, MapPin, RotateCw, Share2, Swords, Trophy, X } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/components/Link';
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react';
-import { SITE_URL } from '../../lib/siteUrl';
+import { localePath, localeUrl } from '../../lib/locales';
 import { encodeChallenge } from '../../lib/challengeCode';
 import { generateShareText } from '../../lib/gameLogic';
 import { getCountryFlag } from '../../lib/geo';
@@ -88,9 +88,10 @@ export const VictoryModal = ({
         won,
         mode,
         undefined,
-        rules === 'climate' ? { target: targetCity, points } : undefined
+        rules === 'climate' ? { target: targetCity, points } : undefined,
+        locale
       ),
-    [dailyNumber, guesses, won, mode, rules, targetCity, points]
+    [locale, dailyNumber, guesses, won, mode, rules, targetCity, points]
   );
 
   // `guesses[].city.id` and `targetCity.id` are already real, ordered city
@@ -170,17 +171,17 @@ export const VictoryModal = ({
   }
 
   function handleShareResult() {
-    const url = `${window.location.origin}/result/${resultEncoded}`;
+    const url = window.location.origin + localePath(locale, `/result/${resultEncoded}`);
     // The share sheet adds `url` itself, so drop the text's own link.
-    void shareOrCopyLink(url, 'Cityle', shareText.replace(`\n\n${SITE_URL}`, ''), setResultShareStatus);
+    void shareOrCopyLink(url, 'Cityle', shareText.replace(`\n\n${localeUrl(locale)}`, ''), setResultShareStatus);
   }
 
   function handleChallengeFriend() {
-    const url = `${window.location.origin}/challenge/${challengeCode}`;
+    const url = window.location.origin + localePath(locale, `/challenge/${challengeCode}`);
     void shareOrCopyLink(
       url,
       'Cityle Challenge',
-      'Think you can find this city faster than me?',
+      t.challengeShareText,
       setChallengeShareStatus
     );
   }

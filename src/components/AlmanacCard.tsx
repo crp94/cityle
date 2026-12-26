@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/components/Link';
 import { GitCompare } from 'lucide-react';
 import { getCountryFlag } from '../lib/geo';
 import { Translations } from '../lib/i18n';

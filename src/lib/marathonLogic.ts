@@ -1,4 +1,5 @@
-import { SITE_URL } from './siteUrl';
+import { localeUrl } from './locales';
+import type { Locale } from './i18n';
 import { DAILY_POOL, findPoolCity, getCycleInfo, poolForCycle, seededShuffle, type DailyPoolGroup } from './dailyPool';
 import { getDailyGameNumber } from './gameLogic';
 import { City, GuessResult, MarathonState } from './types';
@@ -101,7 +102,8 @@ function formatRoundRow(round: MarathonState['roundResults'][number]): string {
  */
 export function generateMarathonShareText(
   marathonNumber: number,
-  roundResults: MarathonState['roundResults']
+  roundResults: MarathonState['roundResults'],
+  locale: Locale = 'en'
 ): string {
   const score = computeMarathonScore(roundResults);
   // Worst-case per round is MARATHON_UNSOLVED_PENALTY (7), not
@@ -113,5 +115,5 @@ export function generateMarathonShareText(
 
   const rows = roundResults.map(formatRoundRow);
 
-  return `${title}\n\n${rows.join('\n')}\n\n${SITE_URL}`;
+  return `${title}\n\n${rows.join('\n')}\n\n${localeUrl(locale)}`;
 }

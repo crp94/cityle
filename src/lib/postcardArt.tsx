@@ -54,6 +54,8 @@
 // Deliberately a different visual language from `UrbanSprawlMap.tsx`'s
 // functional radial tile map: this is a poster, not a diagram.
 
+import type { Locale } from './i18n';
+import { cityName, countryName } from './placeNames';
 import type { ReactNode } from 'react';
 import { getCountryFlag } from './geo';
 import { City, MorphologyProfile } from './types';
@@ -611,12 +613,12 @@ const LAYER_SPECS: Record<'back' | 'mid' | 'front', LayerSpec> = {
  */
 const postcardLayoutCache = new Map<string, ReturnType<typeof computePostcardLayout>>();
 
-function postcardLayoutCacheKey(city: City, options?: { showCaption?: boolean }): string {
+function postcardLayoutCacheKey(city: City, options?: { showCaption?: boolean; locale?: Locale }): string {
   return `${city.id}:${options?.showCaption ?? false}`;
 }
 
 /** Cached entry point — see `computePostcardLayout` for the actual build. */
-export function buildPostcardLayout(city: City, options?: { showCaption?: boolean }) {
+export function buildPostcardLayout(city: City, options?: { showCaption?: boolean; locale?: Locale }) {
   const key = postcardLayoutCacheKey(city, options);
   const cached = postcardLayoutCache.get(key);
   if (cached !== undefined) return cached;
@@ -638,7 +640,7 @@ export function buildPostcardLayout(city: City, options?: { showCaption?: boolea
  * from the single `rng` closure seeded from it, pulled in a fixed order, so
  * the same city always renders pixel-identical art.
  */
-function computePostcardLayout(city: City, options?: { showCaption?: boolean }) {
+function computePostcardLayout(city: City, options?: { showCaption?: boolean; locale?: Locale }) {
   const { seed, type, sprawlScaleKm, ringsCount, waterOrientation, primaryWater } = city.morphology;
   const rng = createRng(seed);
 
@@ -1167,10 +1169,10 @@ function computePostcardLayout(city: City, options?: { showCaption?: boolean }) 
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 40, fontWeight: 700, color: INK }}>
             <span>{getCountryFlag(city.countryCode)}</span>
-            <span>{city.name}</span>
+            <span>{cityName(city, options.locale ?? 'en')}</span>
           </div>
           <div style={{ display: 'flex', fontSize: 22, color: 'rgba(244,246,248,0.75)' }}>
-            {city.country}
+            {countryName(city, options.locale ?? 'en')}
           </div>
         </div>
       )}

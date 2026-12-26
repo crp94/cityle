@@ -38,6 +38,10 @@ The curation step is typed against the game's own `City` type, so every enum fie
 
 The daily and the marathon do not draw from the catalogue but from `src/data/daily-pool.json`, so changing the catalogue never moves a puzzle. To let new cities in, append a group there with a `fromCycle` that has not started yet; the rules are in `src/lib/dailyPool.ts`.
 
+## Languages
+
+Every page has an address per language: `/atlas`, `/es/atlas`, `/it/atlas`. The files live under `src/app/[lang]`, and `next.config.ts` maps the unprefixed addresses to English. The address decides the language; a language chosen in the menu is remembered and takes the player from English pages to theirs, except on links somebody shared. Use `Link` from `src/components/Link.tsx` for links inside the game. Texts of the interface are in `src/lib/i18n.ts`; titles, shared pages and preview images take theirs from `src/lib/pageTexts.ts`.
+
 ## Data status
 
 Cityle is a game, not a scientific dataset. Coordinates and broad profiles are curated for play. Climate, air quality, city size and country figures have named sources, listed in the game's Help. Mobility, tree cover, heat island, water stress and flood risk are still estimates typed by hand, and the game says so.

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { localePath, LOCALES } from '../lib/locales';
 import { SITE_URL } from '../lib/siteUrl';
 
 // Robots file convention (node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/01-metadata/robots.md):
@@ -15,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
       // specific completed game's guess trail / a specific challenge
       // invite) — no canonical SEO value, and no reason for a search
       // engine to index someone's specific completed game result.
-      disallow: ['/result/*', '/challenge/*'],
+      disallow: LOCALES.flatMap((locale) => [localePath(locale, '/result/*'), localePath(locale, '/challenge/*')]),
     },
     sitemap: `${BASE_URL}/sitemap.xml`,
   };

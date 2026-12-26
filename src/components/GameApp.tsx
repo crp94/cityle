@@ -32,6 +32,8 @@ import {
 } from '../lib/gameLogic';
 import { climateMatch, CLUE_COSTS, LIVES_MODE_MATCH_THRESHOLD, pointsLeft, type PaidClue } from '../lib/climateRules';
 import { getTranslation, Locale } from '../lib/i18n';
+import { localePath, saveLocale } from '../lib/locales';
+import { useLocale } from '../lib/useLocale';
 import {
   archiveFinishedDaily,
   createDefaultStats,
@@ -112,7 +114,7 @@ function rulesFor(
 export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }: GameAppProps = {}) {
   const isChallenge = forcedMode === 'challenge' && !!challengeTargetCity;
 
-  const [locale, setLocale] = useState<Locale>('en');
+  const locale = useLocale();
   const [mode, setMode] = useState<GameMode>(() => (isChallenge ? 'challenge' : 'daily'));
   const [dailyNumber, setDailyNumber] = useState<number>(() => initialDailyNumber ?? getDailyGameNumber());
   const [archiveDayNumber, setArchiveDayNumber] = useState<number | null>(null);
@@ -221,27 +223,15 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
 
   useEffect(() => {
     // dailyNumber/targetCity are already correct from lazy initial state (no flash to fix here) —
-    // this effect restores what genuinely requires localStorage: locale, stats, achievements,
+    // this effect restores what genuinely requires localStorage: stats, achievements,
     // difficulty (see the safe-default comment on its useState above), and any in-progress daily
     // (or, in challenge mode, challenge) save (which may carry its own difficulty, set when that
     // game's first guess was made — see the branches below). Deferred one frame (matching the
     // app's existing localStorage-restore timing) so the batch of setState calls below doesn't
     // fire synchronously within the effect body.
     const frame = requestAnimationFrame(() => {
-      let savedLocale: Locale | null = null;
-      try {
-        savedLocale = localStorage.getItem('cityle_locale') as Locale | null;
-      } catch {
-        // Storage may be unavailable in strict privacy modes.
-      }
-
       setStats(getPlayerStats());
       setAchievements(getAchievementsState());
-
-      if (savedLocale && ['en', 'es', 'it'].includes(savedLocale)) {
-        setLocale(savedLocale);
-        document.documentElement.lang = savedLocale;
-      }
 
       if (isChallenge) {
         // Challenge mode (Workstream J) skips getDailyTargetCity/daily localStorage entirely and
@@ -523,13 +513,10 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
   }
 
   function handleChangeLocale(nextLocale: Locale) {
-    setLocale(nextLocale);
-    document.documentElement.lang = nextLocale;
-    try {
-      localStorage.setItem('cityle_locale', nextLocale);
-    } catch {
-      // The selected language still applies for this session.
-    }
+    saveLocale(nextLocale);
+    // Changes the address without loading the page again, so the game on screen goes on as it was.
+    const { pathname, search, hash } = window.location;
+    window.history.replaceState(null, '', localePath(nextLocale, pathname) + search + hash);
   }
 
   /** The single-slot/keyed save function for whichever mode is currently active — used by both

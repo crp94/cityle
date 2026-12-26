@@ -16,7 +16,9 @@
 // Not day-locked, freely repeatable — mirrors Unlimited mode's cadence, not
 // compared across players like the daily Marathon.
 
-import { SITE_URL } from './siteUrl';
+import { localeUrl } from './locales';
+import type { Locale } from './i18n';
+import { playlistText } from './playlistTexts';
 import citiesData from '../data/curated-cities.json';
 import { computeMarathonScore, MARATHON_MAX_GUESSES_PER_ROUND, MARATHON_UNSOLVED_PENALTY } from './marathonLogic';
 import { City, GuessResult, PlaylistState } from './types';
@@ -194,13 +196,14 @@ function formatPlaylistRoundRow(round: PlaylistState['roundResults'][number]): s
  */
 export function generatePlaylistShareText(
   playlist: Playlist,
-  roundResults: PlaylistState['roundResults']
+  roundResults: PlaylistState['roundResults'],
+  locale: Locale = 'en'
 ): string {
   const score = computeMarathonScore(roundResults);
   const maxScore = roundResults.length * MARATHON_UNSOLVED_PENALTY;
-  const title = `🏙️ Cityle Playlist — ${playlist.name} — ${score}/${maxScore}`;
+  const title = `🏙️ Cityle Playlist — ${playlistText(playlist, locale).name} — ${score}/${maxScore}`;
 
   const rows = roundResults.map(formatPlaylistRoundRow);
 
-  return `${title}\n\n${rows.join('\n')}\n\n${SITE_URL}`;
+  return `${title}\n\n${rows.join('\n')}\n\n${localeUrl(locale)}`;
 }
