@@ -97,7 +97,7 @@ function TimeMachineReveal({
       </p>
       <p className="mt-1 text-sm text-[#9aa7b3]">
         {realTarget.country} · {realTarget.continent} ·{' '}
-        {won ? t.solvedInGuesses.replace('{n}', String(guesses.length)) : t.completedAttempts}
+        {won ? t.solvedInGuesses.replace('{n}', String(guesses.length)) : t.completedAttempts.replace('{n}', String(guesses.length))}
       </p>
 
       <button
