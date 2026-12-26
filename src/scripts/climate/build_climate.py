@@ -6,13 +6,14 @@ CACHE_DIR holds the CHELSA samples written by sample_chelsa.py; the station file
 
 Today, in this order, from the nearest station within 40 km and 200 m of elevation:
   1. "normals": WMO Climatological Standard Normals 1991-2020 (NCEI accession 0253808, doi:10.25921/800j-vn07)
-  2. "archive": means from GHCN-Monthly v4, with at least 10 years for every calendar month: of 1981-2020,
-     or where no station has that, of 1951-2020 (the years really covered are kept with the value)
+  2. "archive": means from GHCN-Monthly v4, with at least 10 years of 1981-2020 for every calendar month. Rain falls back
+     to 1951-2020 where no station has that. The years really covered are kept with the value.
   3. "grid":    CHELSA V2.1, 1981-2010 (CC0, doi:10.16904/envidat.228)
 A station is skipped when it disagrees with the CHELSA grid far beyond the grid's usual error, which catches
 wrong coordinates and typing errors in the station tables.
 
-2041-2070: the change from 1981-2010 that CHELSA V2.1 gives for each of five CMIP6 models, added to today's values.
+2041-2070: the change from 1981-2010 that CHELSA V2.1 gives for each of five CMIP6 models, less the
+warming between 1981-2010 and the years of today's value (from GHCN-Monthly), added to today's values.
 """
 import csv, io, json, math, os, statistics, sys, tarfile, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -94,6 +95,31 @@ def archive_temps():
     return [(*places[i], r) for i, r in readings.items()]
 
 
+def warming_since_grid(city, stations, years):
+    """How much warmer the region was in `years` than in 1981-2010, the period the projections start from.
+
+    Median of the stations around the city that cover both periods, in degrees C.
+    """
+    first, last = years.split('-')
+    if years == '1981-2010':
+        return 0
+
+    def mean(readings, a, b):
+        values = [v for y, v in readings.items() if a <= y <= b]
+        return statistics.fmean(values) if len(values) >= 0.7 * (int(b) - int(a) + 1) else None
+
+    def shift(readings):
+        pairs = [(mean(readings.get(m, {}), first, last), mean(readings.get(m, {}), '1981', '2010')) for m in MONTHS]
+        return None if any(None in p for p in pairs) else statistics.fmean(a - b for a, b in pairs)
+
+    for radius in (1500, 3000, 6000):
+        shifts = [shift(s[4]) for s in stations if distance_km(city['lat'], city['lng'], s[0], s[1]) <= radius]
+        shifts = [s for s in shifts if s is not None]
+        if len(shifts) >= 5:
+            return statistics.median(shifts)
+    raise ValueError(f'no stations to compare {years} with 1981-2010 around {city["id"]}')
+
+
 def rain_stations():
     out = []
     for line in open(fetch(f'{RAIN}/doc/ghcn-m_v4_prcp_inventory.txt', 'prcp_inv.txt'), errors='replace'):
@@ -146,22 +172,23 @@ def main():
             # The grid is far too wet in dry valleys below high mountains, so the lower limit is loose.
             return abs(sum(months) - sum(grid_p)) < 80 or 1 / 3.5 < sum(months) / sum(grid_p) < 2.2
 
-        def from_archive(stations, readings_of, ok):
-            for since in ('1981', '1951'):
+        def from_archive(stations, readings_of, ok, starts):
+            for since in starts:
                 for km, s in stations:
                     means = monthly_means(readings_of(s), since)
                     if means and ok(means[0]):
                         return means[0], source('archive', (km, s), means[1])
             return None
 
-        def today(official, archive, readings_of, ok, fallback):
+        def today(official, archive, readings_of, ok, fallback, starts):
             hit = next((x for x in nearby(official, city) if ok(x[1][4])), None)
             if hit:
                 return hit[1][4], source('normals', hit, '1991-2020')
-            return from_archive(nearby(archive, city)[:40], readings_of, ok) or (fallback, grid)
+            return from_archive(nearby(archive, city)[:40], readings_of, ok, starts) or (fallback, grid)
 
-        temps, temp_source = today(norm_t, arch_t, lambda s: s[4], temp_ok, grid_t)
-        rain, rain_source = today(norm_p, arch_p, lambda s: archive_rain(s[4]), rain_ok, grid_p)
+        # Older temperatures would miss warming that has already happened. Rain has no such steady trend.
+        temps, temp_source = today(norm_t, arch_t, lambda s: s[4], temp_ok, grid_t, ['1981'])
+        rain, rain_source = today(norm_p, arch_p, lambda s: archive_rain(s[4]), rain_ok, grid_p, ['1981', '1951'])
 
         # Mean daily high of the hottest month. Without a station, the grid's day-to-mean gap goes on the local mean.
         hit = next((x for x in nearby(norm_x, city) if -4 <= max(x[1][4]) - now_high[i] <= 7), None)
@@ -171,12 +198,16 @@ def main():
             high = max(temps) + now_high[i] - max(grid_t)
             high_source = {**grid, **({} if temp_source is grid else {'adjusted': True})}
 
+        # The projected change starts from 1981-2010. Take off what today's values already contain.
+        done = warming_since_grid(city, arch_t, temp_source['years'])
+        done_high = warming_since_grid(city, arch_t, high_source['years']) if hit else done
+
         def change(scenario):
             runs = []
             for g in MODELS:
                 t, p, x = future[scenario, g]
-                monthly = [t[m][i] - grid_t[m] for m in range(12)]
-                runs.append((monthly, statistics.fmean(monthly), (p[i] / now_rain[i] - 1) * 100, x[i] - now_high[i]))
+                monthly = [t[m][i] - grid_t[m] - done for m in range(12)]
+                runs.append((monthly, statistics.fmean(monthly), (p[i] / now_rain[i] - 1) * 100, x[i] - now_high[i] - done_high))
             return runs
 
         def spread(values, digits):

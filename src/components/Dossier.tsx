@@ -422,6 +422,7 @@ function ClimateSources({ city, showStation, t }: { city: City; showStation: boo
           {showStation && source.station && ` · ${source.station}, ${source.km} km`}
         </li>
       ))}
+      <li>{t.pm25Label}: {t.estimateNoSource}</li>
     </ul>
   );
 }
@@ -659,6 +660,7 @@ const DossierGame = ({
       <p className="text-xs leading-relaxed text-[#8f9dac]">{t.futureEstimatesDisclaimer}
         {city.temp_2050_anomaly_low_emissions_c != null &&
           ` ${t.lowEmissionsNote.replace('{n}', city.temp_2050_anomaly_low_emissions_c.toFixed(1))}`}
+        {(city.temp_2050_anomaly_low_emissions_c ?? 0) > city.temp_2050_anomaly_c && ` ${t.lowEmissionsWarmerNote}`}
       </p>
     </Section>
   );

@@ -118,6 +118,8 @@ export interface Translations {
   rangeLabel: string;
   todayValueLabel: string;
   lowEmissionsNote: string;
+  lowEmissionsWarmerNote: string;
+  estimateNoSource: string;
   climateMatchLabel: string;
   climateSourceNormals: string;
   climateSourceArchive: string;
@@ -629,7 +631,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     sourceKoppen: 'Climate classes: computed from the monthly values shown, with the Köppen-Geiger rules in Beck et al. (2018), doi:10.1038/sdata.2018.214.',
     sourceEstimates: 'Air quality, people, economy, mobility, tree cover, heat island, water and flood risk: estimates typed in by hand. We cannot yet point to a source for each value.',
     sourceClimateToday: 'Climate today: WMO Climatological Standard Normals 1991–2020 (NOAA NCEI, doi:10.25921/800j-vn07); where a city has none, station means from NOAA GHCN-Monthly v4; in a few cities, the CHELSA V2.1 grid.',
-    sourceProjections: '2050 climate: the change from 1981–2010 to 2041–2070 in five climate models (CMIP6, high-emissions scenario SSP3-7.0), from CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), added to today’s values.',
+    sourceProjections: '2050 climate: the change from 1981–2010 to 2041–2070 in five climate models (CMIP6, high-emissions scenario SSP3-7.0), from CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), added to today’s values after taking off the warming they already contain.',
     sourceAnalogues: 'Climate twin: the city in the game, at least 1,500 km away, with the most similar temperature and rain month by month.',
     panel1Title: '1. Climate Baseline & Air Quality',
     panel2Title: '2. People, Inequality & Shared Resources',
@@ -667,6 +669,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     rangeLabel: '{low} to {high}',
     todayValueLabel: 'today {n}',
     lowEmissionsNote: 'If emissions fall fast (SSP1-2.6), the middle value is +{n} °C.',
+    lowEmissionsWarmerNote: 'It is higher here because that scenario also clears the haze that now blocks some sunlight.',
+    estimateNoSource: 'estimate, without a source yet',
     climateMatchLabel: '{n}% match',
     climateSourceNormals: 'Measured at a weather station, {years} (official normals)',
     climateSourceArchive: 'Measured at a weather station, {years} (NOAA archive)',
@@ -1118,7 +1122,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     sourceKoppen: 'Clases climáticas: calculadas a partir de los valores mensuales mostrados, con las reglas Köppen-Geiger de Beck et al. (2018), doi:10.1038/sdata.2018.214.',
     sourceEstimates: 'Calidad del aire, población, economía, movilidad, arbolado, isla de calor, agua y riesgo de inundación: estimaciones introducidas a mano. Todavía no podemos citar una fuente para cada valor.',
     sourceClimateToday: 'Clima actual: normales climatológicas 1991–2020 de la OMM (NOAA NCEI, doi:10.25921/800j-vn07); donde no hay, medias de estaciones de NOAA GHCN-Monthly v4; en unas pocas ciudades, la malla CHELSA V2.1.',
-    sourceProjections: 'Clima en 2050: el cambio entre 1981–2010 y 2041–2070 en cinco modelos climáticos (CMIP6, escenario de altas emisiones SSP3-7.0), de CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), sumado a los valores actuales.',
+    sourceProjections: 'Clima en 2050: el cambio entre 1981–2010 y 2041–2070 en cinco modelos climáticos (CMIP6, escenario de altas emisiones SSP3-7.0), de CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), sumado a los valores actuales tras descontar el calentamiento que ya contienen.',
     sourceAnalogues: 'Gemela climática: la ciudad del juego, a 1.500 km o más, con la temperatura y la lluvia más parecidas mes a mes.',
     panel1Title: '1. Clima Base y Calidad del Aire',
     panel2Title: '2. Personas, Desigualdad y Recursos Compartidos',
@@ -1156,6 +1160,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     rangeLabel: 'de {low} a {high}',
     todayValueLabel: 'hoy {n}',
     lowEmissionsNote: 'Si las emisiones bajan rápido (SSP1-2.6), el valor central es +{n} °C.',
+    lowEmissionsWarmerNote: 'Aquí es más alto porque ese escenario también limpia la bruma contaminante que hoy frena parte del sol.',
+    estimateNoSource: 'estimación, todavía sin fuente',
     climateMatchLabel: '{n} % de parecido',
     climateSourceNormals: 'Medido en una estación meteorológica, {years} (normales oficiales)',
     climateSourceArchive: 'Medido en una estación meteorológica, {years} (archivo de NOAA)',
@@ -1607,7 +1613,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     sourceKoppen: 'Classi climatiche: calcolate dai valori mensili mostrati, con le regole Köppen-Geiger di Beck et al. (2018), doi:10.1038/sdata.2018.214.',
     sourceEstimates: 'Qualità dell’aria, popolazione, economia, mobilità, alberi, isola di calore, acqua e rischio di alluvione: stime inserite a mano. Non possiamo ancora indicare una fonte per ogni valore.',
     sourceClimateToday: 'Clima attuale: normali climatologiche OMM 1991–2020 (NOAA NCEI, doi:10.25921/800j-vn07); dove mancano, medie di stazioni da NOAA GHCN-Monthly v4; in poche città, la griglia CHELSA V2.1.',
-    sourceProjections: 'Clima nel 2050: la variazione tra 1981–2010 e 2041–2070 in cinque modelli climatici (CMIP6, scenario ad alte emissioni SSP3-7.0), da CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), sommata ai valori attuali.',
+    sourceProjections: 'Clima nel 2050: la variazione tra 1981–2010 e 2041–2070 in cinque modelli climatici (CMIP6, scenario ad alte emissioni SSP3-7.0), da CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), sommata ai valori attuali dopo aver tolto il riscaldamento che già contengono.',
     sourceAnalogues: 'Gemella climatica: la città del gioco, ad almeno 1.500 km, con temperatura e pioggia più simili mese per mese.',
     panel1Title: '1. Clima di Base e Qualità dell\'Aria',
     panel2Title: '2. Persone, Disuguaglianza e Risorse Condivise',
@@ -1645,6 +1651,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     rangeLabel: 'da {low} a {high}',
     todayValueLabel: 'oggi {n}',
     lowEmissionsNote: 'Se le emissioni calano in fretta (SSP1-2.6), il valore centrale è +{n} °C.',
+    lowEmissionsWarmerNote: 'Qui è più alto perché quello scenario elimina anche la foschia inquinante che oggi blocca parte del sole.',
+    estimateNoSource: 'stima, ancora senza una fonte',
     climateMatchLabel: '{n}% di somiglianza',
     climateSourceNormals: 'Misurato in una stazione meteorologica, {years} (normali ufficiali)',
     climateSourceArchive: 'Misurato in una stazione meteorologica, {years} (archivio NOAA)',

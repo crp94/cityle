@@ -179,7 +179,7 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'an-analogue-city-is-a-match-not-a-fate',
     title: 'An analogue city is a match, not a fate',
     paragraphs: [
-      "Every city in this game's 2050 profile gets a climate analogue: a real place today whose climate resembles what the model projects for that city by mid-century. The tightest match anywhere in this 255-city pool belongs to Las Vegas, at 89% similarity to today's Baghdad. The loosest belongs to Hue, at 27% similarity to Recife. Neither hits 100 — not even the single closest match this entire dataset can produce.",
+      "Every city in this game's 2050 profile gets a climate analogue: a real place today whose climate resembles what the model projects for that city by mid-century. The tightest match anywhere in this 255-city pool belongs to Las Vegas, at 90% similarity to today's Baghdad. The loosest belongs to Hue, at 27% similarity to Recife. Neither hits 100 — not even the single closest match this entire dataset can produce.",
       "That percentage measures one thing: how close the monthly temperature and rain projected for one city are to those of another today. It isn't measuring economy, governance, culture, or cost of living — nothing that would make \"Las Vegas in 2050 will basically be Baghdad\" a claim I'd actually stand behind. Every analogue is at least 1,500 km away, so a neighbour never counts as an answer.",
       "Read the analogue as exactly what it's built to be: the closest available real-world reference point for a projected climate signature, capped at whatever the model's own confidence actually supports. Never a claim about the city itself — and, even at its tightest match in this entire pool, never a perfect one either.",
     ],
