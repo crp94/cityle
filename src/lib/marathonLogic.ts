@@ -1,4 +1,5 @@
 import { SITE_URL } from './siteUrl';
+import { DAILY_POOL, findPoolCity, getCycleInfo, poolForCycle, seededShuffle, type DailyPoolGroup } from './dailyPool';
 import { getDailyGameNumber } from './gameLogic';
 import { City, GuessResult, MarathonState } from './types';
 
@@ -11,17 +12,6 @@ export function getMarathonNumber(date: Date = new Date()): number {
   return getDailyGameNumber(date);
 }
 
-/**
- * Mulberry32-style PRNG, duplicated from the (unexported) `seededRandom` in
- * gameLogic.ts — kept local since gameLogic.ts doesn't export it.
- */
-function seededRandom(seed: number): number {
-  let t = (seed += 0x6d2b79f5);
-  t = Math.imul(t ^ (t >>> 15), t | 1);
-  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-}
-
 // Distinct multiplier/offset from getDailyTargetCity's seed formula
 // (`cycle * 7919 + 42`) in gameLogic.ts, so a given day's Marathon sequence
 // isn't just a prefix of that same day's Daily rotation. Both large,
@@ -29,30 +19,18 @@ function seededRandom(seed: number): number {
 const MARATHON_SEED_MULTIPLIER = 1_000_003;
 const MARATHON_SEED_OFFSET = 424_242;
 
-/**
- * Deterministic seeded shuffle picking `count` distinct cities for a given
- * marathon number — every player sees the same sequence on the same day.
- * Mirrors getDailyTargetCity's Fisher-Yates + mulberry32 pattern, but with
- * an independent seed (see MARATHON_SEED_* above) so it doesn't just
- * reproduce a prefix of that day's Daily shuffle.
- */
+/** The cities of a day's marathon: the same for every player, drawn from the daily pool of that day's cycle. */
 export function getMarathonCities(
   marathonNumber: number,
   cities: City[],
-  count: number = 5
+  count: number = 5,
+  pool: DailyPoolGroup[] = DAILY_POOL
 ): City[] {
-  if (!cities.length) throw new Error('City dataset is empty');
-  const safeCount = Math.min(Math.max(1, Math.floor(count)), cities.length);
-  const shuffled = [...cities];
-  let seed = Math.floor(marathonNumber) * MARATHON_SEED_MULTIPLIER + MARATHON_SEED_OFFSET;
-
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    seed += 1;
-    const swapIndex = Math.floor(seededRandom(seed) * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-  }
-
-  return shuffled.slice(0, safeCount);
+  const { cycle } = getCycleInfo(marathonNumber, pool);
+  const seed = Math.floor(marathonNumber) * MARATHON_SEED_MULTIPLIER + MARATHON_SEED_OFFSET;
+  return seededShuffle(poolForCycle(cycle, pool), seed)
+    .slice(0, Math.max(1, Math.floor(count)))
+    .map((id) => findPoolCity(cities, id));
 }
 
 /** Max guesses per round (mirrors GameState.maxGuesses' default of 6). */

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
   evaluateGuess,
-  getDailyTargetCity,
   generateShareText,
   shouldLoseLife,
   LIVES_MODE_CLOSENESS_THRESHOLD,
@@ -139,25 +138,6 @@ describe('evaluateGuess', () => {
   });
 });
 
-describe('getDailyTargetCity', () => {
-  const cities = makeCities(6);
-
-  it('is deterministic: the same dailyNumber always returns the same city', () => {
-    const first = getDailyTargetCity(cities, 3);
-    const second = getDailyTargetCity(cities, 3);
-    expect(second.id).toBe(first.id);
-  });
-
-  it('every city appears exactly once across one full cycle', () => {
-    const seenIds = new Set<string>();
-    for (let dailyNumber = 1; dailyNumber <= cities.length; dailyNumber += 1) {
-      seenIds.add(getDailyTargetCity(cities, dailyNumber).id);
-    }
-    expect(seenIds.size).toBe(cities.length);
-    expect([...seenIds].sort()).toEqual(cities.map((c) => c.id).sort());
-  });
-});
-
 describe('generateShareText', () => {
   const modes: { mode: GameMode; expectedTitle: string }[] = [
     { mode: 'daily', expectedTitle: '🏙️ Cityle #5 0/6' },
@@ -201,15 +181,5 @@ describe('shouldLoseLife', () => {
 
   it('is false just above the threshold', () => {
     expect(shouldLoseLife(LIVES_MODE_CLOSENESS_THRESHOLD + 1)).toBe(false);
-  });
-});
-
-describe('the pool order that decides every daily', () => {
-  // Reordering, adding or removing cities would change past and future dailies.
-  it('has not changed', async () => {
-    const { createHash } = await import('node:crypto');
-    const { default: pool } = await import('../data/curated-cities.json');
-    const ids = pool.map((city) => city.id).join(',');
-    expect(createHash('sha256').update(ids).digest('hex').slice(0, 16)).toBe('4485f0290049b4f4');
   });
 });

@@ -2,16 +2,16 @@
 
 import { useMemo, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { getCycleInfo, getDailyGameNumber, getDateForDailyNumber } from '../../lib/gameLogic';
+import { getCycleInfo } from '../../lib/dailyPool';
+import { getDailyGameNumber, getDateForDailyNumber } from '../../lib/gameLogic';
 import { Locale, Translations } from '../../lib/i18n';
 import { getArchiveCompletionMap, getArchiveState } from '../../lib/storage';
-import { City, GameStatus } from '../../lib/types';
+import { GameStatus } from '../../lib/types';
 import { useDialogA11y } from '../../lib/useDialogA11y';
 
 interface ArchiveModalProps {
   isOpen: boolean;
   onClose: () => void;
-  cities: City[];
   currentDailyNumber: number;
   onSelectDay: (day: number) => void;
   locale: Locale;
@@ -37,7 +37,6 @@ const STATUS_BADGE_CLASS: Record<GameStatus | 'unplayed', string> = {
 export const ArchiveModal = ({
   isOpen,
   onClose,
-  cities,
   currentDailyNumber,
   onSelectDay,
   locale,
@@ -53,10 +52,7 @@ export const ArchiveModal = ({
   const canGoNext = visibleMonth.getTime() < currentMonthStart.getTime();
 
   const completionMap = getArchiveCompletionMap();
-  const poolSize = cities.length || 1;
-  const cycleInfo = getCycleInfo(currentDailyNumber, poolSize);
-  const cycleStart = (cycleInfo.cycle - 1) * cycleInfo.poolSize + 1;
-  const cycleEnd = cycleInfo.cycle * cycleInfo.poolSize;
+  const cycleInfo = getCycleInfo(currentDailyNumber);
 
   const firstWeekday = visibleMonth.getUTCDay();
   const daysInMonth = new Date(
@@ -88,8 +84,8 @@ export const ArchiveModal = ({
         <p className="mt-1 text-xs text-[#8f9dac]">
           {t.archiveCycleLabel
             .replace('{cycle}', String(cycleInfo.cycle))
-            .replace('{start}', String(cycleStart))
-            .replace('{end}', String(cycleEnd))}
+            .replace('{start}', String(cycleInfo.firstDay))
+            .replace('{end}', String(cycleInfo.lastDay))}
         </p>
 
         <div className="mt-4 flex items-center justify-between">
