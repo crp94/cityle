@@ -48,6 +48,9 @@ export interface Translations {
   guessDistribution: string;
   helpTitle: string;
   howToPlay: string;
+  menuLabel: string;
+  languageLabel: string;
+  challengeModeLabel: string;
   objectiveText: string;
   clueUnlocks: string;
   clueStart: string;
@@ -648,6 +651,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     guessDistribution: 'GUESS DISTRIBUTION',
     helpTitle: 'HOW TO PLAY & DATA SOURCES',
     howToPlay: 'How to Play',
+    menuLabel: 'Menu',
+    languageLabel: 'Language',
+    challengeModeLabel: 'Challenge',
     objectiveText: 'Identify the mystery global city in 6 attempts using its climate trajectories, air quality telemetry, economics, demographics, and urban form.',
     clueUnlocks: 'PROGRESSIVE CLUE UNLOCKS',
     searchNoMatch: "No cities match “{query}”.",
@@ -1188,6 +1194,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     guessDistribution: 'DISTRIBUCIÓN DE INTENTOS',
     helpTitle: 'CÓMO JUGAR Y FUENTES DE DATOS',
     howToPlay: 'Cómo Jugar',
+    menuLabel: 'Menú',
+    languageLabel: 'Idioma',
+    challengeModeLabel: 'Desafío',
     objectiveText: 'Adivina la ciudad global misteriosa en 6 intentos usando sus trayectorias climáticas, calidad del aire, economía, demografía y forma urbana.',
     clueUnlocks: 'DESBLOQUEO PROGRESIVO DE PISTAS',
     searchNoMatch: "Ninguna ciudad coincide con «{query}».",
@@ -1728,6 +1737,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     guessDistribution: 'DISTRIBUZIONE TENTATIVI',
     helpTitle: 'COME GIOCARE E FONTI DEI DATI',
     howToPlay: 'Come Giocare',
+    menuLabel: 'Menu',
+    languageLabel: 'Lingua',
+    challengeModeLabel: 'Sfida',
     objectiveText: 'Indovina la città misteriosa in 6 tentativi utilizzando traiettorie climatiche, qualità dell\'aria, economia, demografia e forma urbana.',
     clueUnlocks: 'SBLOCCO PROGRESSIVO DEGLI INDIZI',
     searchNoMatch: "Nessuna città corrisponde a «{query}».",

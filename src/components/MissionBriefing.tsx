@@ -5,7 +5,7 @@ import { Translations } from '../lib/i18n';
 import type { Rules } from '../lib/types';
 
 export const MissionBriefing = ({ rules, isPhotoMode, t }: { rules: Rules; isPhotoMode: boolean; t: Translations }) => (
-  <details className="nothing-widget group border-[#3FD17C]/30 bg-[#10141C]/92 p-3">
+  <details className="nothing-widget group order-last sm:order-none border-[#3FD17C]/30 bg-[#10141C]/92 p-3">
     <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-2.5">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#3FD17C]/12 text-[#3FD17C]">

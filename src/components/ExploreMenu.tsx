@@ -31,6 +31,33 @@ const MENU_WIDTH_PX = 224;
 // panels in this codebase.
 const MENU_MAX_HEIGHT_CLASS = 'max-h-72 overflow-y-auto';
 
+/** Where the menu leads, for this menu and the phone's. */
+export const exploreGroups = (t: Translations): ExploreLinkGroup[] => [
+  {
+    id: 'reference',
+    caption: t.exploreGroupReferenceLabel,
+    links: [
+      { href: '/atlas', label: t.openAtlasLabel },
+      { href: '/almanac', label: t.openAlmanacLabel },
+    ],
+  },
+  {
+    id: 'play',
+    caption: t.exploreGroupPlayLabel,
+    links: [
+      { href: '/marathon', label: t.openMarathonLabel },
+      { href: '/playlists', label: t.openPlaylistsLabel },
+      { href: '/time-machine', label: t.openTimeMachineLabel },
+      { href: '/quickfire', label: t.openQuickfireLabel },
+    ],
+  },
+  {
+    id: 'read',
+    caption: t.exploreGroupReadLabel,
+    links: [{ href: '/notes', label: t.openNotesLabel }],
+  },
+];
+
 /**
  * Consolidates Atlas/Almanac/Marathon behind a single header icon (Phase 4,
  * Workstream Y) — replaces the old standalone Atlas `<Link>` icon so the
@@ -59,36 +86,7 @@ export const ExploreMenu = ({ t }: ExploreMenuProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
-  // Same 7 destinations as before, just clustered under quiet dividers so
-  // the flat list gets some visual hierarchy. Grouping is purely visual —
-  // hrefs, labels, and the order within each group are unchanged, and
-  // group wrapper elements don't affect [role="menuitem"] traversal below
-  // (querySelectorAll walks DOM order regardless of nesting).
-  const groups: ExploreLinkGroup[] = [
-    {
-      id: 'reference',
-      caption: t.exploreGroupReferenceLabel,
-      links: [
-        { href: '/atlas', label: t.openAtlasLabel },
-        { href: '/almanac', label: t.openAlmanacLabel },
-      ],
-    },
-    {
-      id: 'play',
-      caption: t.exploreGroupPlayLabel,
-      links: [
-        { href: '/marathon', label: t.openMarathonLabel },
-        { href: '/playlists', label: t.openPlaylistsLabel },
-        { href: '/time-machine', label: t.openTimeMachineLabel },
-        { href: '/quickfire', label: t.openQuickfireLabel },
-      ],
-    },
-    {
-      id: 'read',
-      caption: t.exploreGroupReadLabel,
-      links: [{ href: '/notes', label: t.openNotesLabel }],
-    },
-  ];
+  const groups = exploreGroups(t);
 
   const openMenu = () => {
     const rect = triggerRef.current?.getBoundingClientRect();

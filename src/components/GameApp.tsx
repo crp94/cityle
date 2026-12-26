@@ -739,6 +739,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       <Header
         mode={mode}
         dailyNumber={dailyNumber}
+        archiveDayNumber={archiveDayNumber}
         onToggleMode={handleToggleMode}
         onOpenStats={() => setIsStatsModalOpen(true)}
         onOpenHelp={() => setIsHelpModalOpen(true)}
