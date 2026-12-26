@@ -704,6 +704,7 @@ const DossierGame = ({
           />
         )}
       </div>
+      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.estimatesNote}</p>
       {(city.analogue_current || city.analogue_2050) && (
         <div className="flex flex-col gap-1.5">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -727,7 +728,7 @@ const DossierGame = ({
           <p className="text-[0.62rem] leading-relaxed text-[#6b7684]">{t.sourceAnalogues}</p>
         </div>
       )}
-      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.bonusInsightDisclaimer} {t.estimatesNote}</p>
+      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.bonusInsightDisclaimer}</p>
     </Section>
   );
 
