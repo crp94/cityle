@@ -77,13 +77,11 @@ export interface Translations {
   glossaryUhi: string;
   glossaryTransit: string;
   dataSourcesTitle: string;
-  dataSourcesDesc: string;
   sourceKoppen: string;
-  sourceAir: string;
-  sourceSocio: string;
-  sourceWater: string;
+  sourceEstimates: string;
+  sourceClimateToday: string;
+  sourceProjections: string;
   sourceAnalogues: string;
-  sourceClim: string;
   panel1Title: string;
   panel2Title: string;
   panel3Title: string;
@@ -116,16 +114,23 @@ export interface Translations {
   rainShiftLabel: string;
   coastalRiskLabel: string;
   waterStressLabel: string;
-  heatwaveLabel: string;
-  warmingRateLabel: string;
-  aridityLabel: string;
+  hottestMonthLabel: string;
+  rangeLabel: string;
+  todayValueLabel: string;
+  lowEmissionsNote: string;
+  climateMatchLabel: string;
+  climateSourceNormals: string;
+  climateSourceArchive: string;
+  climateSourceGrid: string;
+  temperatureLabel: string;
+  rainfallLabel: string;
+  estimatesNote: string;
   carbonLabel: string;
   cddLabel: string;
   currentClimateTwin: string;
   futureClimateAnalogue: string;
   unlockPromptDemo: string;
   unlockPromptMobility: string;
-  unlockPromptRisk: string;
   unlockPromptMap: string;
   mapLockedTitle: string;
   mapLockedDesc: string;
@@ -621,17 +626,15 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     glossaryUhi: 'UHI (Urban Heat Island): Excess temperature in the city core vs surrounding countryside due to asphalt/concrete.',
     glossaryTransit: 'Non-Car Modal Share: % of daily commuter trips made by public transit, walking, or cycling.',
     dataSourcesTitle: 'SCIENTIFIC CITATIONS & DATA SOURCES',
-    dataSourcesDesc: 'Cityle uses curated city profiles and directional modelled estimates for gameplay. References inform the schema, not every individual value:',
-    sourceKoppen: 'Climate & Köppen Projections: Beck et al. (2018) "Present and future Köppen-Geiger climate classification maps at 1-km resolution", Scientific Data (CMIP6 / IPCC SSP2-4.5).',
-    sourceAir: 'Air Quality & PM2.5: World Health Organization (WHO) Global Air Quality Database (2021) & Copernicus Atmosphere Monitoring Service (CAMS).',
-    sourceSocio: 'Urban Demographics & Mobility: European Commission Joint Research Centre (GHSL-FUA), UN-Habitat World Cities Report (2022), and Brookings Global Metro Monitor.',
-    sourceWater: 'Water Stress & Coastal Flooding: World Resources Institute (WRI Aqueduct 4.0, 2023) and NOAA / Climate Central Coastal Risk Screening.',
-    sourceAnalogues: 'City Climate Analogues: Bastin, J. F., et al. (2019) "Understanding climate change from a global analysis of city analogues", PLOS ONE / Crowther Lab ETH Zurich.',
-    sourceClim: 'Climate Extremes & Warming Rates: ECMWF ERA5 Climate Reanalysis & IPCC Sixth Assessment Report (AR6 Working Group I).',
+    sourceKoppen: 'Climate classes: computed from the monthly values shown, with the Köppen-Geiger rules in Beck et al. (2018), doi:10.1038/sdata.2018.214.',
+    sourceEstimates: 'Air quality, people, economy, mobility, tree cover, heat island, water and flood risk: estimates typed in by hand. We cannot yet point to a source for each value.',
+    sourceClimateToday: 'Climate today: WMO Climatological Standard Normals 1991–2020 (NOAA NCEI, doi:10.25921/800j-vn07); where a city has none, station means from NOAA GHCN-Monthly v4; in a few cities, the CHELSA V2.1 grid.',
+    sourceProjections: '2050 climate: the change from 1981–2010 to 2041–2070 in five climate models (CMIP6, high-emissions scenario SSP3-7.0), from CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), added to today’s values.',
+    sourceAnalogues: 'Climate twin: the city in the game, at least 1,500 km away, with the most similar temperature and rain month by month.',
     panel1Title: '1. Climate Baseline & Air Quality',
     panel2Title: '2. People, Inequality & Shared Resources',
     panel3Title: '3. Mobility, Care & Shared Infrastructure',
-    panel4Title: '4. 2050 Climate Shifts, Heatwaves & Future Analogue',
+    panel4Title: '4. Climate in 2050',
     mapTitle: 'ROBINSON PROJECTION GUESS RADAR',
     panel6Title: 'URBAN PLANNING & GEOGRAPHY CLUE',
     visualClueTitle: 'LABEL-FREE URBAN MAP',
@@ -656,20 +659,27 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     canopyLabel: 'Tree Canopy Cover',
     uhiLabel: 'Heat Island (UHI)',
     koppen2050Label: '2050 Projected Köppen',
-    tempAnomalyLabel: '2050 Temp Anomaly',
+    tempAnomalyLabel: 'Warming by 2050',
     rainShiftLabel: '2050 Rainfall Shift',
     coastalRiskLabel: 'Coastal Flood Risk',
     waterStressLabel: '2050 Water Stress',
-    heatwaveLabel: 'Days >35°C / Year',
-    warmingRateLabel: 'Warming Velocity',
-    aridityLabel: 'UNEP Aridity Index',
+    hottestMonthLabel: 'Hottest month, daily high',
+    rangeLabel: '{low} to {high}',
+    todayValueLabel: 'today {n}',
+    lowEmissionsNote: 'If emissions fall fast (SSP1-2.6), the middle value is +{n} °C.',
+    climateMatchLabel: '{n}% match',
+    climateSourceNormals: 'Measured at a weather station, {years} (official normals)',
+    climateSourceArchive: 'Measured at a weather station, {years} (NOAA archive)',
+    climateSourceGrid: 'Modelled, {years} (CHELSA): no suitable station nearby',
+    temperatureLabel: 'Temperature',
+    rainfallLabel: 'Rain',
+    estimatesNote: 'Estimates, without a source for each value yet.',
     carbonLabel: 'Carbon Footprint',
     cddLabel: 'Cooling Demand (CDD)',
     currentClimateTwin: 'Current Climate Twin',
     futureClimateAnalogue: '2050 Climate Analogue',
     unlockPromptDemo: 'Submit 1 guess to unlock demographics & economic output',
     unlockPromptMobility: 'Submit 2 guesses to unlock modal split, carbon footprint & green infrastructure',
-    unlockPromptRisk: 'Submit 3 guesses to unlock 2050 Köppen projections, heatwave trends & future climate analogue city',
     unlockPromptMap: 'Unlocks on Guess 4',
     mapLockedTitle: 'Robinson Radar Locked',
     mapLockedDesc: 'Visualizes the spatial positions and trajectory of all player guesses on the world Robinson projection.',
@@ -727,7 +737,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     // Victory Modal & Debrief
     theSharedCity: 'The shared city',
     sharedCityDesc: 'Urban outcomes reflect public budgets, land rules, ownership and collective power — not individual choices alone. Improvement should expand access without pricing people out.',
-    gameplayDisclaimer: 'Values are directional game estimates. See Methodology & sources for limitations.',
+    gameplayDisclaimer: 'Climate values have a source; the other numbers are estimates. See How to play.',
     statClimate: 'Climate',
     statMeanTemp: 'Mean temp',
     statMetro: 'Metro',
@@ -749,9 +759,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     readCityPoint5Title: 'Avoid green displacement.',
     readCityPoint5Desc: 'Climate upgrades that help residents without pricing them out.',
     dataStatusTitle: 'Data status',
-    dataStatusP1: "Cityle is a game, not a database — profiles are curated for play. Climate, air quality, mobility, economy, heat-risk and 2050 figures are directional estimates, not verified point data.",
-    dataStatusP2: 'Population figures use metropolitan or functional urban-area definitions, not a single harmonized census series.',
-    dataStatusP3: "Scientific citations shaped the schema and plausible ranges but certify no single figure — don't use Cityle for research, policy, health, investment or planning.",
+    dataStatusP1: 'Temperature and rain are measured at weather stations in almost every city. 2050 values are projections from climate models, shown with their range.',
+    dataStatusP2: 'The numbers on people, economy, air, mobility and risk are estimates, without a source for each value yet.',
+    dataStatusP3: 'Cityle is a game: please don’t use it for research, policy, health, investment or planning.',
     referencesAndAttribution: 'References and map attribution',
     osmCartoAttribution: 'The street map uses OpenFreeMap tiles (© OpenMapTiles, data from OpenStreetMap). It is a label-free street map, not satellite imagery.',
     whoTransportGuidance: 'WHO urban transport guidance',
@@ -759,7 +769,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     // Dossier & Page Layout
     cluesUnlockedBanner: 'Curated city profiles with directional modelled indicators. Not a research or planning dataset.',
     makeAnotherGuess: 'Make another guess to unlock the next clue group.',
-    futureEstimatesDisclaimer: '2050 fields are scenario-based, directional estimates used to create clues; they are not city forecasts.',
+    futureEstimatesDisclaimer: 'Projections for 2041–2070 if emissions stay high (SSP3-7.0): the middle of five climate models, with the lowest and highest below.',
     directionalInequality: 'Directional inequality context',
     footerTagline: 'CITYLE · a curated urban-climate deduction game',
     madeByLabel: 'Made by',
@@ -1105,17 +1115,15 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     glossaryUhi: 'Isla de Calor Urbana (UHI): Exceso de temperatura en el centro urbano respecto al entorno rural.',
     glossaryTransit: 'Cuota No Motorizada: % de desplazamientos diarios en transporte público, a pie o en bicicleta.',
     dataSourcesTitle: 'CITAS CIENTÍFICAS Y FUENTES DE DATOS',
-    dataSourcesDesc: 'Cityle agrega datos de literatura científica revisada por pares, agencias meteorológicas internacionales y observatorios urbanos globales:',
-    sourceKoppen: 'Clima y Proyecciones Köppen: Beck et al. (2018) "Present and future Köppen-Geiger climate classification maps at 1-km resolution", Scientific Data (CMIP6 / IPCC SSP2-4.5).',
-    sourceAir: 'Calidad del Aire y PM2.5: Organización Mundial de la Salud (OMS) Global Air Quality Database (2021) y Servicio de Vigilancia Atmosférica Copernicus (CAMS).',
-    sourceSocio: 'Demografía Urbana y Movilidad: Centro Común de Investigación de la Comisión Europea (GHSL-FUA), ONU-Hábitat World Cities Report (2022) y Brookings Global Metro Monitor.',
-    sourceWater: 'Estrés Hídrico e Inundaciones: Instituto de Recursos Mundiales (WRI Aqueduct 4.0, 2023) y NOAA / Climate Central Coastal Risk Screening Tool.',
-    sourceAnalogues: 'Ciudades Análogas Climáticas: Bastin et al. (2019) "Understanding climate change from a global analysis of city analogues", PLOS ONE / Crowther Lab ETH Zurich.',
-    sourceClim: 'Extremos Climáticos y Calentamiento: Reanálisis Climático ERA5 de ECMWF e IPCC AR6 Grupo de Trabajo I.',
+    sourceKoppen: 'Clases climáticas: calculadas a partir de los valores mensuales mostrados, con las reglas Köppen-Geiger de Beck et al. (2018), doi:10.1038/sdata.2018.214.',
+    sourceEstimates: 'Calidad del aire, población, economía, movilidad, arbolado, isla de calor, agua y riesgo de inundación: estimaciones introducidas a mano. Todavía no podemos citar una fuente para cada valor.',
+    sourceClimateToday: 'Clima actual: normales climatológicas 1991–2020 de la OMM (NOAA NCEI, doi:10.25921/800j-vn07); donde no hay, medias de estaciones de NOAA GHCN-Monthly v4; en unas pocas ciudades, la malla CHELSA V2.1.',
+    sourceProjections: 'Clima en 2050: el cambio entre 1981–2010 y 2041–2070 en cinco modelos climáticos (CMIP6, escenario de altas emisiones SSP3-7.0), de CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), sumado a los valores actuales.',
+    sourceAnalogues: 'Gemela climática: la ciudad del juego, a 1.500 km o más, con la temperatura y la lluvia más parecidas mes a mes.',
     panel1Title: '1. Clima Base y Calidad del Aire',
     panel2Title: '2. Personas, Desigualdad y Recursos Compartidos',
     panel3Title: '3. Movilidad, Cuidados e Infraestructura Compartida',
-    panel4Title: '4. Cambios Climáticos 2050, Olas de Calor y Ciudad Análoga',
+    panel4Title: '4. El clima en 2050',
     mapTitle: 'RADAR DE INTENTOS EN PROYECCIÓN ROBINSON',
     panel6Title: 'PISTA DE URBANISMO Y GEOGRAFÍA',
     visualClueTitle: 'MAPA URBANO SIN ETIQUETAS',
@@ -1140,20 +1148,27 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     canopyLabel: 'Cobertura Arbórea',
     uhiLabel: 'Isla de Calor (UHI)',
     koppen2050Label: 'Köppen Proyectado 2050',
-    tempAnomalyLabel: 'Anomalía Térmica 2050',
+    tempAnomalyLabel: 'Calentamiento a 2050',
     rainShiftLabel: 'Variación Lluvia 2050',
     coastalRiskLabel: 'Riesgo Inundación Costera',
     waterStressLabel: 'Estrés Hídrico 2050',
-    heatwaveLabel: 'Días >35°C / Año',
-    warmingRateLabel: 'Velocidad de Calentamiento',
-    aridityLabel: 'Índice de Aridez P/PET',
+    hottestMonthLabel: 'Mes más cálido, máxima diaria',
+    rangeLabel: 'de {low} a {high}',
+    todayValueLabel: 'hoy {n}',
+    lowEmissionsNote: 'Si las emisiones bajan rápido (SSP1-2.6), el valor central es +{n} °C.',
+    climateMatchLabel: '{n} % de parecido',
+    climateSourceNormals: 'Medido en una estación meteorológica, {years} (normales oficiales)',
+    climateSourceArchive: 'Medido en una estación meteorológica, {years} (archivo de NOAA)',
+    climateSourceGrid: 'Modelizado, {years} (CHELSA): sin una estación adecuada cerca',
+    temperatureLabel: 'Temperatura',
+    rainfallLabel: 'Lluvia',
+    estimatesNote: 'Estimaciones, todavía sin una fuente para cada valor.',
     carbonLabel: 'Huella de Carbono',
     cddLabel: 'Demanda Refrigeración (CDD)',
     currentClimateTwin: 'Gemela Climática Actual',
     futureClimateAnalogue: 'Ciudad Análoga en 2050',
     unlockPromptDemo: 'Envía 1 intento para desbloquear demografía y economía',
     unlockPromptMobility: 'Envía 2 intentos para desbloquear movilidad, huella de carbono e infraestructura verde',
-    unlockPromptRisk: 'Envía 3 intentos para desbloquear proyecciones Köppen 2050, olas de calor y la ciudad análoga futura',
     unlockPromptMap: 'Se desbloquea en el Intento 4',
     mapLockedTitle: 'Radar Robinson Bloqueado',
     mapLockedDesc: 'Visualiza las posiciones espaciales de todos los intentos del jugador.',
@@ -1211,7 +1226,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     // Victory Modal & Debrief
     theSharedCity: 'La ciudad compartida',
     sharedCityDesc: 'Los resultados urbanos son fruto de presupuestos públicos, régimen del suelo y poder colectivo—no solo de decisiones individuales. La mejora debe ensanchar el acceso sin expulsar a la población.',
-    gameplayDisclaimer: 'Los valores son estimaciones orientativas para el juego. Consulta metodología y fuentes.',
+    gameplayDisclaimer: 'Los datos de clima tienen fuente; las demás cifras son estimaciones. Mira Cómo jugar.',
     statClimate: 'Clima',
     statMeanTemp: 'Temp. media',
     statMetro: 'Población',
@@ -1233,9 +1248,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     readCityPoint5Title: 'Evita el desplazamiento verde.',
     readCityPoint5Desc: 'Mejoras climáticas que benefician a quien ya vive ahí, sin encarecer sus casas.',
     dataStatusTitle: 'Estado de los datos',
-    dataStatusP1: 'Cityle es un juego, no una base de datos — cada perfil está curado para jugar. Clima, calidad del aire, movilidad, economía, riesgo de calor y cifras de 2050 son estimaciones orientativas, no datos verificados al detalle.',
-    dataStatusP2: 'Las cifras de población usan definiciones de área metropolitana o funcional, con años de referencia variables: son comparaciones orientativas.',
-    dataStatusP3: 'Las citas científicas dieron forma al esquema y sus rangos plausibles, pero no certifican ninguna cifra—no uses Cityle para investigación, políticas públicas, salud, inversión ni planificación.',
+    dataStatusP1: 'La temperatura y la lluvia se miden en estaciones meteorológicas en casi todas las ciudades. Los valores de 2050 son proyecciones de modelos climáticos y se muestran con su rango.',
+    dataStatusP2: 'Las cifras de población, economía, aire, movilidad y riesgo son estimaciones, todavía sin una fuente para cada valor.',
+    dataStatusP3: 'Cityle es un juego: no lo uses para investigación, políticas públicas, salud, inversión ni planificación.',
     referencesAndAttribution: 'Referencias y atribución cartográfica',
     osmCartoAttribution: 'El mapa de calles usa teselas de OpenFreeMap (© OpenMapTiles, datos de OpenStreetMap). Es un mapa viario mudo, no fotografía satelital.',
     whoTransportGuidance: 'Guía de transporte urbano saludable de la OMS',
@@ -1243,7 +1258,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     // Dossier & Page Layout
     cluesUnlockedBanner: 'Perfiles urbanos curados con indicadores modelados orientativos. No es un dataset para investigación o planificación.',
     makeAnotherGuess: 'Haz otro intento para desbloquear el siguiente grupo de pistas.',
-    futureEstimatesDisclaimer: 'Los campos de 2050 son estimaciones orientativas basadas en escenarios; no son previsiones puntuales.',
+    futureEstimatesDisclaimer: 'Proyecciones para 2041–2070 si las emisiones siguen altas (SSP3-7.0): el valor central de cinco modelos climáticos, con el más bajo y el más alto debajo.',
     directionalInequality: 'Contexto orientativo de desigualdad',
     footerTagline: 'CITYLE · juego de deducción urbana y climática curado',
     madeByLabel: 'Hecho por',
@@ -1589,17 +1604,15 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     glossaryUhi: 'Isola di Calore Urbana (UHI): Differenza termica tra centro urbano compatto e aree rurali.',
     glossaryTransit: 'Quota Non Automobilistica: % di spostamenti quotidiani con mezzi pubblici, a piedi o in bici.',
     dataSourcesTitle: 'CITAZIONI SCIENTIFICHE E FONTI DEI DATI',
-    dataSourcesDesc: 'Cityle usa profili urbani curati e stime modellate indicative per il gioco. Le fonti informano lo schema, non ogni singolo valore:',
-    sourceKoppen: 'Clima e Proiezioni Köppen: Beck et al. (2018) "Present and future Köppen-Geiger climate classification maps at 1-km resolution", Scientific Data (CMIP6 / IPCC SSP2-4.5).',
-    sourceAir: 'Qualità dell\'Aria e PM2.5: Organizzazione Mondiale della Sanità (OMS) Global Air Quality Database (2021) e Copernicus Atmosphere Monitoring Service (CAMS).',
-    sourceSocio: 'Demografia Urbana e Mobilità: Centro Comune di Ricerca della Commissione Europea (GHSL-FUA), UN-Habitat World Cities Report (2022) e Brookings Global Metro Monitor.',
-    sourceWater: 'Stress Idrico e Rischio Costiero: World Resources Institute (WRI Aqueduct 4.0, 2023) e NOAA / Climate Central Coastal Risk Screening Tool.',
-    sourceAnalogues: 'Città Analoghe Climatiche: Bastin et al. (2019) "Understanding climate change from a global analysis of city analogues", PLOS ONE / Crowther Lab ETH Zurich.',
-    sourceClim: 'Estremi Climatici e Velocità di Riscaldamento: Rianalisi Climatica ECMWF ERA5 e Report IPCC AR6 Gruppo di Lavoro I.',
+    sourceKoppen: 'Classi climatiche: calcolate dai valori mensili mostrati, con le regole Köppen-Geiger di Beck et al. (2018), doi:10.1038/sdata.2018.214.',
+    sourceEstimates: 'Qualità dell’aria, popolazione, economia, mobilità, alberi, isola di calore, acqua e rischio di alluvione: stime inserite a mano. Non possiamo ancora indicare una fonte per ogni valore.',
+    sourceClimateToday: 'Clima attuale: normali climatologiche OMM 1991–2020 (NOAA NCEI, doi:10.25921/800j-vn07); dove mancano, medie di stazioni da NOAA GHCN-Monthly v4; in poche città, la griglia CHELSA V2.1.',
+    sourceProjections: 'Clima nel 2050: la variazione tra 1981–2010 e 2041–2070 in cinque modelli climatici (CMIP6, scenario ad alte emissioni SSP3-7.0), da CHELSA V2.1 (Karger et al., doi:10.16904/envidat.228), sommata ai valori attuali.',
+    sourceAnalogues: 'Gemella climatica: la città del gioco, ad almeno 1.500 km, con temperatura e pioggia più simili mese per mese.',
     panel1Title: '1. Clima di Base e Qualità dell\'Aria',
     panel2Title: '2. Persone, Disuguaglianza e Risorse Condivise',
     panel3Title: '3. Mobilità, Cura e Infrastrutture Condivise',
-    panel4Title: '4. Cambiamenti Climatici 2050, Ondate di Calore e Città Analoga',
+    panel4Title: '4. Il clima nel 2050',
     mapTitle: 'RADAR TENTATIVI IN PROIEZIONE ROBINSON',
     panel6Title: 'INDIZIO URBANISTICO E GEOGRAFICO',
     visualClueTitle: 'MAPPA URBANA SENZA ETICHETTE',
@@ -1624,20 +1637,27 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     canopyLabel: 'Copertura Arborea',
     uhiLabel: 'Isola di Calore (UHI)',
     koppen2050Label: 'Köppen Proiettato 2050',
-    tempAnomalyLabel: 'Anomalia Termica 2050',
+    tempAnomalyLabel: 'Riscaldamento al 2050',
     rainShiftLabel: 'Variazione Piogge 2050',
     coastalRiskLabel: 'Rischio Alluvione Costiera',
     waterStressLabel: 'Stress Idrico 2050',
-    heatwaveLabel: 'Giorni >35°C / Anno',
-    warmingRateLabel: 'Velocità di Riscaldamento',
-    aridityLabel: 'Indice di Aridità P/PET',
+    hottestMonthLabel: 'Mese più caldo, massima diaria',
+    rangeLabel: 'da {low} a {high}',
+    todayValueLabel: 'oggi {n}',
+    lowEmissionsNote: 'Se le emissioni calano in fretta (SSP1-2.6), il valore centrale è +{n} °C.',
+    climateMatchLabel: '{n}% di somiglianza',
+    climateSourceNormals: 'Misurato in una stazione meteorologica, {years} (normali ufficiali)',
+    climateSourceArchive: 'Misurato in una stazione meteorologica, {years} (archivio NOAA)',
+    climateSourceGrid: 'Modellato, {years} (CHELSA): nessuna stazione adatta vicina',
+    temperatureLabel: 'Temperatura',
+    rainfallLabel: 'Pioggia',
+    estimatesNote: 'Stime, ancora senza una fonte per ogni valore.',
     carbonLabel: 'Impronta di Carbonio',
     cddLabel: 'Domanda Raffrescamento (CDD)',
     currentClimateTwin: 'Gemella Climatica Attuale',
     futureClimateAnalogue: 'Città Analoga nel 2050',
     unlockPromptDemo: 'Invia 1 tentativo per sbloccare demografia ed economia',
     unlockPromptMobility: 'Invia 2 tentativi per sbloccare mobilità, impronta di carbonio e verde urbano',
-    unlockPromptRisk: 'Invia 3 tentativi per sbloccare proiezioni Köppen 2050, ondate di calore e la città analoga futura',
     unlockPromptMap: 'Si sblocca al Tentativo 4',
     mapLockedTitle: 'Radar Robinson Bloccato',
     mapLockedDesc: 'Visualizza le posizioni spaziali dei tentativi del giocatore sulla proiezione Robinson.',
@@ -1695,7 +1715,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     // Victory Modal & Debrief
     theSharedCity: 'La città condivisa',
     sharedCityDesc: 'I risultati urbani riflettono bilanci pubblici, regole sul suolo e potere collettivo—non solo scelte individuali. Il miglioramento deve ampliare l\'accesso senza espellere le persone.',
-    gameplayDisclaimer: 'I valori sono stime indicative per il gioco. Vedi metodologia e fonti.',
+    gameplayDisclaimer: 'I dati climatici hanno una fonte; gli altri numeri sono stime. Vedi Come giocare.',
     statClimate: 'Clima',
     statMeanTemp: 'Temp. media',
     statMetro: 'Popolazione',
@@ -1717,9 +1737,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     readCityPoint5Title: 'Evita lo spiazzamento verde.',
     readCityPoint5Desc: 'Miglioramenti climatici a beneficio di chi già vive lì, senza rendere le case inaccessibili.',
     dataStatusTitle: 'Stato dei dati',
-    dataStatusP1: "Cityle è un gioco, non un database — ogni profilo è curato per il gioco. Clima, qualità dell'aria, mobilità, economia, rischio di calore e cifre 2050 sono stime indicative, non dati verificati punto per punto.",
-    dataStatusP2: 'I dati sulla popolazione usano definizioni di area metropolitana o funzionale, con anni di riferimento variabili.',
-    dataStatusP3: "Le citazioni scientifiche hanno dato forma allo schema e agli intervalli plausibili, ma non certificano nessuna cifra—non usare Cityle per ricerca, politiche pubbliche, salute, investimenti o pianificazione.",
+    dataStatusP1: 'Temperatura e pioggia sono misurate da stazioni meteorologiche in quasi tutte le città. I valori del 2050 sono proiezioni di modelli climatici, mostrate con il loro intervallo.',
+    dataStatusP2: 'I numeri su popolazione, economia, aria, mobilità e rischio sono stime, ancora senza una fonte per ogni valore.',
+    dataStatusP3: 'Cityle è un gioco: non usarlo per ricerca, politiche pubbliche, salute, investimenti o pianificazione.',
     referencesAndAttribution: 'Riferimenti e attribuzione cartografica',
     osmCartoAttribution: 'La mappa stradale usa tasselli OpenFreeMap (© OpenMapTiles, dati OpenStreetMap). È una mappa stradale senza etichette, non una foto satellitare.',
     whoTransportGuidance: 'Linee guida OMS sui trasporti urbani salutari',
@@ -1727,7 +1747,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     // Dossier & Page Layout
     cluesUnlockedBanner: 'Profili urbani curati con indicatori modellati indicativi. Non è un dataset per ricerca o pianificazione.',
     makeAnotherGuess: 'Fai un altro tentativo per sbloccare il prossimo gruppo di indizi.',
-    futureEstimatesDisclaimer: 'I campi del 2050 sono stime indicative basate su scenari; non sono previsioni puntuali.',
+    futureEstimatesDisclaimer: 'Proiezioni per il 2041–2070 se le emissioni restano alte (SSP3-7.0): il valore centrale di cinque modelli climatici, con il più basso e il più alto sotto.',
     directionalInequality: 'Contesto indicativo di disuguaglianza',
     footerTagline: 'CITYLE · gioco di deduzione urbana e climatica curato',
     madeByLabel: 'Creato da',

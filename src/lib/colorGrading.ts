@@ -83,47 +83,6 @@ export const METRIC_GRADES = {
     return { rating: 'critical', label: 'Severe (>+2.6°C)', badgeBg: 'bg-red-500/20', badgeText: 'text-red-400', badgeBorder: 'border-red-500/50', dotColor: '#ef4444' };
   },
 
-  // 6. Heatwave Days >35°C / year
-  heatwaveDays(val: number): MetricGrade {
-    if (val === 0) {
-      return { rating: 'optimal', label: 'No Extreme Heat', badgeBg: 'bg-emerald-500/15', badgeText: 'text-emerald-400', badgeBorder: 'border-emerald-500/40', dotColor: '#10b981' };
-    }
-    if (val <= 10) {
-      return { rating: 'good', label: 'Low (<10d)', badgeBg: 'bg-[#6f8452]/20', badgeText: 'text-[#a3c482]', badgeBorder: 'border-[#6f8452]/50', dotColor: '#6f8452' };
-    }
-    if (val <= 30) {
-      return { rating: 'moderate', label: 'Moderate (10-30d)', badgeBg: 'bg-[#b08d57]/20', badgeText: 'text-[#dfba7d]', badgeBorder: 'border-[#b08d57]/50', dotColor: '#b08d57' };
-    }
-    return { rating: 'critical', label: 'Chronic (>30d)', badgeBg: 'bg-red-500/20', badgeText: 'text-red-400', badgeBorder: 'border-red-500/50', dotColor: '#ef4444' };
-  },
-
-  // 7. Warming Rate (°C / decade)
-  warmingRate(val: number): MetricGrade {
-    if (val <= 0.30) {
-      return { rating: 'good', label: 'Moderate (≤+0.30°/dec)', badgeBg: 'bg-[#6f8452]/20', badgeText: 'text-[#a3c482]', badgeBorder: 'border-[#6f8452]/50', dotColor: '#6f8452' };
-    }
-    if (val <= 0.45) {
-      return { rating: 'warning', label: 'Accelerated', badgeBg: 'bg-[#b08d57]/20', badgeText: 'text-[#dfba7d]', badgeBorder: 'border-[#b08d57]/50', dotColor: '#b08d57' };
-    }
-    return { rating: 'critical', label: 'Hotspot (>+0.45°)', badgeBg: 'bg-red-500/20', badgeText: 'text-red-400', badgeBorder: 'border-red-500/50', dotColor: '#ef4444' };
-  },
-
-  // 8. Aridity Index
-  aridity(val: string): MetricGrade {
-    switch (val) {
-      case 'Humid':
-        return { rating: 'optimal', label: 'Humid Biome', badgeBg: 'bg-emerald-500/15', badgeText: 'text-emerald-400', badgeBorder: 'border-emerald-500/40', dotColor: '#10b981' };
-      case 'Dry Sub-Humid':
-        return { rating: 'good', label: 'Dry Sub-Humid', badgeBg: 'bg-[#6f8452]/20', badgeText: 'text-[#a3c482]', badgeBorder: 'border-[#6f8452]/50', dotColor: '#6f8452' };
-      case 'Semi-Arid':
-        return { rating: 'moderate', label: 'Semi-Arid Steppe', badgeBg: 'bg-[#b08d57]/20', badgeText: 'text-[#dfba7d]', badgeBorder: 'border-[#b08d57]/50', dotColor: '#b08d57' };
-      case 'Arid':
-      case 'Hyper-Arid':
-      default:
-        return { rating: 'critical', label: 'Extreme Aridity', badgeBg: 'bg-red-500/20', badgeText: 'text-red-400', badgeBorder: 'border-red-500/50', dotColor: '#ef4444' };
-    }
-  },
-
   // 9. Carbon Footprint (tCO2e/capita/year)
   carbonFootprint(val: number): MetricGrade {
     if (val <= 4.0) {

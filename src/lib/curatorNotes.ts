@@ -62,8 +62,8 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'a-2050-number-is-not-a-forecast',
     title: 'A 2050 number is not a forecast',
     paragraphs: [
-      "Every city here carries a 2050 Köppen class, a temperature anomaly, a precipitation shift. They're the backbone of half this game's clues, and I want to be direct about what they are: scenario-based, directional estimates, built to be plausible and internally consistent — not a prediction of what will actually happen to any one named city in 2050.",
-      "The distinction matters more than it sounds like it should. \"Directional estimate\" means the shape of the change — warmer, drier, a Köppen boundary crossed — is worth taking seriously. It does not mean the specific decimal is a number you should ever repeat as settled fact about a real place.",
+      "Every city here carries a 2050 Köppen class, a temperature anomaly, a precipitation shift. They're the backbone of half this game's clues, and I want to be direct about what they are: the middle of five climate models under one emissions scenario, shown with their lowest and highest — not a prediction of what will actually happen to any one named city in 2050.",
+      "The distinction matters more than it sounds like it should. A projection means the shape of the change — warmer, drier, a Köppen boundary crossed — is worth taking seriously. It does not mean the specific decimal is a number you should ever repeat as settled fact about a real place.",
       'The Climate Time Machine mode leans on these numbers harder than anywhere else in the game, and if there is one place I\'d most want a player to have read this note first, it\'s there.',
     ],
   },
@@ -152,8 +152,8 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'one-letter-cant-hold-a-climate',
     title: "One letter can't hold a climate",
     paragraphs: [
-      "Bratislava and Asunción share a Köppen code in this dataset: Cfa, Humid Subtropical. Bratislava's mean annual temperature is 11.1°C, with 750 cooling degree days a year. Asunción's is 23.7°C, with 2,500 cooling degree days — more than three times Bratislava's. Two cities, one four-character code, and a gap in day-to-day thermal experience wide enough to swallow most of this game's other clues.",
-      "Köppen classification was built to draw defensible boundaries between broad climate types, not to rank how those types feel to live in. A \"Cfa\" city can be a Central European one where winter coats are standard gear, or a South American one where they mostly aren't. The letters are doing real, useful classificatory work — they're just not doing the work a player might assume a single code is doing when a game clue hands it over on its own.",
+      "Budapest and Naha share a Köppen code in this dataset: Cfa, Humid Subtropical. Budapest averages 12.5°C over the year, and 1.3°C in January. Naha averages 23.3°C, and its coldest month is still 17.3°C. Two cities, one four-character code, and a gap in day-to-day thermal experience wide enough to swallow most of this game's other clues.",
+      "Köppen classification was built to draw defensible boundaries between broad climate types, not to rank how those types feel to live in. A \"Cfa\" city can be a Central European one where winter coats are standard gear, or a subtropical island one where they mostly aren't. The letters are doing real, useful classificatory work — they're just not doing the work a player might assume a single code is doing when a game clue hands it over on its own.",
       "I kept the code in this game's clue set anyway, because a coarse signal is still a signal, and it's paired everywhere with the raw temperature and precipitation numbers specifically to correct for this. But guess off the letter alone, without reading the numbers next to it, and you're guessing off less than you think you are.",
     ],
   },
@@ -179,8 +179,8 @@ export const CURATOR_NOTES: CuratorNote[] = [
     id: 'an-analogue-city-is-a-match-not-a-fate',
     title: 'An analogue city is a match, not a fate',
     paragraphs: [
-      "Every city in this game's 2050 profile gets a climate analogue: a real place today whose climate resembles what the model projects for that city by mid-century. The tightest match anywhere in this 255-city pool belongs to Johannesburg, at 95% similarity to Pretoria. The loosest belongs to Kashgar, at 84% similarity to Mary, Turkmenistan. Neither hits 100 — not even the single closest match this entire dataset can produce.",
-      "That percentage measures one thing: a projected temperature-and-precipitation profile against a real one, on the same kind of climate-classification terms this game already flags as coarse elsewhere in these notes. It isn't measuring economy, governance, culture, or cost of living — nothing that would make \"Johannesburg in 2050 will basically be Pretoria\" a claim I'd actually stand behind. Pretoria sits close enough to Johannesburg that the two are sometimes described as one stretched-out metropolitan region, sharing plenty for reasons that have nothing to do with a climate model. A city on the other side of the planet with an 85% match shares almost none of that.",
+      "Every city in this game's 2050 profile gets a climate analogue: a real place today whose climate resembles what the model projects for that city by mid-century. The tightest match anywhere in this 255-city pool belongs to Las Vegas, at 89% similarity to today's Baghdad. The loosest belongs to Hue, at 27% similarity to Recife. Neither hits 100 — not even the single closest match this entire dataset can produce.",
+      "That percentage measures one thing: how close the monthly temperature and rain projected for one city are to those of another today. It isn't measuring economy, governance, culture, or cost of living — nothing that would make \"Las Vegas in 2050 will basically be Baghdad\" a claim I'd actually stand behind. Every analogue is at least 1,500 km away, so a neighbour never counts as an answer.",
       "Read the analogue as exactly what it's built to be: the closest available real-world reference point for a projected climate signature, capped at whatever the model's own confidence actually supports. Never a claim about the city itself — and, even at its tightest match in this entire pool, never a perfect one either.",
     ],
   },

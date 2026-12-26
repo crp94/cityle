@@ -29,6 +29,18 @@ export interface KoppenClass {
   description?: string;
 }
 
+/** Where a city's climate values come from. */
+export interface ClimateSource {
+  /** Official station normals, means of archived station readings, or a modelled grid. */
+  kind: 'normals' | 'archive' | 'grid';
+  years: string;
+  /** The station often names the city, so show it only once the city is known. */
+  station?: string;
+  km?: number;
+  /** The grid's gap between daily high and mean, added to the station's mean. */
+  adjusted?: boolean;
+}
+
 export interface ClimateAnalogue {
   cityName: string;
   country: string;
@@ -68,13 +80,19 @@ export interface City {
   monthly_temps_2050_c?: number[]; // Projected 12 months in 2050
   monthly_precip_2050_mm?: number[]; // Projected 12 months in 2050
 
-  // Climate Extremes & Decarbonization
-  heatwave_days_above_35c_current?: number; // Days/yr >35°C
-  heatwave_days_above_35c_2050?: number; // Projected Days/yr >35°C in 2050
-  cooling_degree_days?: number; // CDD cooling energy demand
+  /** Lowest and highest of the five climate models. */
+  temp_2050_anomaly_range_c?: [number, number];
+  /** Median warming if emissions fall fast (SSP1-2.6). The other 2050 fields follow SSP3-7.0. */
+  temp_2050_anomaly_low_emissions_c?: number;
+  precip_2050_shift_range_pct?: [number, number];
+  /** Mean daily high of the hottest month. */
+  hottest_month_high_c?: number;
+  hottest_month_high_2050_c?: number;
+  hottest_month_high_2050_range_c?: [number, number];
+  climate_sources?: { temp: ClimateSource; rain: ClimateSource; high: ClimateSource };
+
+  // Decarbonization
   carbon_footprint_tco2e_capita?: number; // tCO2e/capita/year
-  warming_rate_c_per_decade?: number; // Observed warming rate °C/decade
-  aridity_index?: string; // e.g. "Semi-Arid", "Dry Sub-Humid", "Humid"
 
   // 2. Climate Analogues (Current Twin & 2050 Future Analogue)
   analogue_current?: ClimateAnalogue;
