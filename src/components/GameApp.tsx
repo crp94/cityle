@@ -678,7 +678,6 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       // guess-loss-ends-game logic yet, per Workstream D's analytics spec.
       track('game_completed', {
         mode,
-        rules,
         difficulty,
         livesMode: getSettings().livesMode,
         won: result.isCorrect,
