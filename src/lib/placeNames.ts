@@ -117,7 +117,8 @@ export function analogueName(twin: Pick<ClimateAnalogue, 'cityName' | 'countryCo
 }
 
 export function searchableCountryNames(city: Pick<City, 'country' | 'countryCode'>): string[] {
-  return [city.country, ...LOCALES.map((locale) => countryName(city, locale))];
+  const standard = LOCALES.map((locale) => countryNames[locale].of(city.countryCode) ?? '');
+  return [city.country, ...standard, ...LOCALES.map((locale) => countryName(city, locale))];
 }
 
 /** Ids used above, so that a test can catch a misspelt one. */

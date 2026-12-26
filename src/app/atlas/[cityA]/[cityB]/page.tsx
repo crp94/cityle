@@ -162,7 +162,7 @@ export default function AtlasComparePage({
           <div>
             <span className="stamp text-[#3FD17C]">{t.atlasTitle}</span>
             <h1 className="text-xl font-bold text-[#F4F6F8] sm:text-2xl">
-              {cityA.name} vs {cityB.name}
+              {cityName(cityA, locale)} vs {cityName(cityB, locale)}
             </h1>
           </div>
           <div className="flex items-center gap-3 text-xs font-semibold">
@@ -184,10 +184,10 @@ export default function AtlasComparePage({
           <RobinsonMap guesses={guesses} isGameOver t={t} />
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-[0.68rem] text-[#8f9dac]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="mono font-bold text-[#F4F6F8]">#1</span> {cityA.name}
+              <span className="mono font-bold text-[#F4F6F8]">#1</span> {cityName(cityA, locale)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="mono font-bold text-[#F4F6F8]">#2</span> {cityB.name}
+              <span className="mono font-bold text-[#F4F6F8]">#2</span> {cityName(cityB, locale)}
             </span>
           </p>
         </div>

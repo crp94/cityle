@@ -5,7 +5,7 @@ import italian from '../data/city-texts.it.json';
 import citiesData from '../data/curated-cities.json';
 import type { CityTexts } from './cityTexts';
 import { hasLabel, labelText } from './labels';
-import { analogueName, cityName, countryName } from './placeNames';
+import { analogueName, cityName, countryName, searchableNames } from './placeNames';
 import { PLAYLISTS } from './playlists';
 import { playlistText } from './playlistTexts';
 import type { City } from './types';
@@ -15,6 +15,13 @@ const TEXTS = { es: spanish, it: italian } as Record<'es' | 'it', Record<string,
 
 /** Clues that say which country it is in English too ("U.S. city", "Chinese Eastern Railway"). */
 const COUNTRY_IS_GIVEN = new Set(['houston-us', 'chengdu-cn', 'tianjin-cn', 'harbin-cn', 'qiqihar-cn']);
+
+/** Pieces of a name that give it away on their own. */
+const GIVEAWAY_PARTS: Record<string, string[]> = {
+  'munich-de': ['monaco', 'monaci'],
+  'havana-cu': ['habana', 'avana'],
+  'bangui-cf': ['bangui'],
+};
 
 const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const hasWord = (text: string, word: string) =>
@@ -37,11 +44,16 @@ describe.each(['es', 'it'] as const)('city texts in %s', (locale) => {
 
   it('never name the answer in a clue', () => {
     const leaks = cities.flatMap((city) => {
-      const names = [city.name, cityName(city, locale)];
+      // "LA" is also an article.
+      const names = searchableNames(city).filter((name) => name !== 'LA');
       if (!COUNTRY_IS_GIVEN.has(city.id)) names.push(city.country, countryName(city, locale));
+      const clues = (['riddle', 'factClue', 'smog'] as const).map((key) => texts[city.id]?.[key] ?? '');
+      // Inside a word counts too: the Spanish for the river Ubangi holds "Bangui".
+      const parts = GIVEAWAY_PARTS[city.id] ?? [];
+      const hidden = parts.filter((part) => clues.some((clue) => fold(clue).includes(part)));
       return (['riddle', 'factClue', 'smog'] as const).flatMap((key) =>
         names.filter((name) => hasWord(texts[city.id]?.[key] ?? '', name)).map((name) => `${city.id} ${key}: ${name}`)
-      );
+      ).concat(hidden.map((part) => `${city.id}: ${part}`));
     });
     expect(leaks.join('\n')).toBe('');
   });

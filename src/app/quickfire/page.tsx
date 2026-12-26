@@ -261,7 +261,7 @@ export default function QuickfirePage() {
         // name just the first tied city, matching how the tap feedback only
         // highlights one "the correct answer was X" example.
         const correctCity = question.cities.find((city) => question.correctCityIds.includes(city.id));
-        setAnnouncement(t.quickfireIncorrectAnnounce.replace('{city}', correctCity?.name ?? ''));
+        setAnnouncement(t.quickfireIncorrectAnnounce.replace('{city}', correctCity ? cityName(correctCity, t.locale) : ''));
       }
 
       feedbackTimeoutRef.current = window.setTimeout(() => {

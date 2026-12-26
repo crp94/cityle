@@ -35,7 +35,7 @@ const englishTexts = (city: City): CityTexts => ({
 export function useCityTexts(city: City, locale: Locale): CityTexts {
   const [, setLoadedLocale] = useState<Locale>('en');
   useEffect(() => {
-    if (locale === 'en' || loaded[locale]) return;
+    if (locale === 'en') return;
     let isCurrent = true;
     loaders[locale]()
       .then((module) => {

@@ -28,6 +28,7 @@ import {
 } from '../../../lib/storage';
 import { City, Difficulty, GameStats, GuessResult, PlaylistState, RoundProgress } from '../../../lib/types';
 import { playlistText } from '../../../lib/playlistTexts';
+import { cityName } from '../../../lib/placeNames';
 
 const cities = citiesData as City[];
 
@@ -172,7 +173,7 @@ function PlaylistSummary({
                   <td className="py-2 pr-2">
                     <span className="inline-flex items-center gap-1.5">
                       {city && <span aria-hidden>{getCountryFlag(city.countryCode)}</span>}
-                      <span className="font-semibold text-[#F4F6F8]">{city?.name ?? round.targetCityId}</span>
+                      <span className="font-semibold text-[#F4F6F8]">{city ? cityName(city, t.locale) : round.targetCityId}</span>
                     </span>
                   </td>
                   <td className="py-2 pr-2 text-[#c5ced7]">
