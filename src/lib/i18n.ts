@@ -119,6 +119,54 @@ export interface Translations {
   todayValueLabel: string;
   lowEmissionsNote: string;
   lowEmissionsWarmerNote: string;
+  rulesLabel: string;
+  rulesClimate: string;
+  rulesClassic: string;
+  rulesClimateHint: string;
+  rulesClassicHint: string;
+  rulesLockedHint: string;
+  hardModeClimateHint: string;
+  mysteryYear: string;
+  stripesCold: string;
+  stripesHot: string;
+  stripesRainLegend: string;
+  pointsCount: string;
+  pointsLabel: string;
+  clueShopTitle: string;
+  clueShopHint: string;
+  clueShopOver: string;
+  clueClimateNumbers: string;
+  clueBuiltUpMap: string;
+  cluePlace: string;
+  cluePhotoModePlace: string;
+  climateMatchTitle: string;
+  arrowsHint: string;
+  warmerLabel: string;
+  colderLabel: string;
+  similarTempLabel: string;
+  wetterLabel: string;
+  drierLabel: string;
+  similarRainLabel: string;
+  biggerLabel: string;
+  smallerLabel: string;
+  similarSizeLabel: string;
+  bandUnder: string;
+  bandBetween: string;
+  bandOver: string;
+  climateEmptyState: string;
+  todayAnd2050: string;
+  todayLabel: string;
+  annualRainShort: string;
+  twin2050: string;
+  welcomeStripes: string;
+  welcomePoints: string;
+  welcomeClassic: string;
+  missionSubtitleClimate: string;
+  briefingReadClimate: string;
+  briefingGuessClimate: string;
+  briefingUnlockClimate: string;
+  monthWords: string;
+  rainWords: string;
   estimateNoSource: string;
   climateMatchLabel: string;
   climateSourceNormals: string;
@@ -670,6 +718,54 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     todayValueLabel: 'today {n}',
     lowEmissionsNote: 'If emissions fall fast (SSP1-2.6), the middle value is +{n} °C.',
     lowEmissionsWarmerNote: 'It is higher here because that scenario also clears the haze that now blocks some sunlight.',
+    rulesLabel: 'Rules',
+    rulesClimate: 'Climate',
+    rulesClassic: 'Classic',
+    rulesClimateHint: 'Match the city’s climate. Clues cost points.',
+    rulesClassicHint: 'Exact distance and direction. Each guess earns a clue.',
+    rulesLockedHint: 'The rules are fixed once the game has started.',
+    hardModeClimateHint: 'Hard Mode: clues cost double',
+    mysteryYear: 'The mystery city’s year',
+    stripesCold: 'cold',
+    stripesHot: 'hot',
+    stripesRainLegend: 'bars: rain',
+    pointsCount: '{n} points',
+    pointsLabel: 'Points',
+    clueShopTitle: 'Clues',
+    clueShopHint: 'A clue takes points off your score. So does a wrong guess (−10).',
+    clueShopOver: 'The game is over: every clue is open.',
+    clueClimateNumbers: 'Climate in numbers',
+    clueBuiltUpMap: 'Built-up map',
+    cluePlace: 'Photo and fact',
+    cluePhotoModePlace: 'City fact',
+    climateMatchTitle: 'Climate match',
+    arrowsHint: 'The arrows describe the mystery city.',
+    warmerLabel: 'Warmer',
+    colderLabel: 'Colder',
+    similarTempLabel: 'Similar temperature',
+    wetterLabel: 'Wetter',
+    drierLabel: 'Drier',
+    similarRainLabel: 'Similar rain',
+    biggerLabel: 'Bigger',
+    smallerLabel: 'Smaller',
+    similarSizeLabel: 'Similar size',
+    bandUnder: 'Under {b} km away',
+    bandBetween: '{a}–{b} km away',
+    bandOver: 'Over {a} km away',
+    climateEmptyState: 'Look at the stripes, then guess a city with a similar year.',
+    todayAnd2050: 'This city today and in 2050',
+    todayLabel: 'Today',
+    annualRainShort: 'rain a year',
+    twin2050: 'Among the cities in the game, its 2050 climate is most like today’s in {city}.',
+    welcomeStripes: 'The stripes show its year: colour is temperature, bars are rain. Each guess tells you how alike the two climates are, and whether the mystery city is warmer, wetter or bigger.',
+    welcomePoints: 'You start with 100 points. Each wrong guess takes off 10, and each clue you open costs some too.',
+    welcomeClassic: 'Prefer exact distances and directions? Choose the Classic rules under the search box before your first guess.',
+    missionSubtitleClimate: 'Read its year in the stripes, and match its climate.',
+    briefingReadClimate: 'Colour is temperature, bars are rain, January first.',
+    briefingGuessClimate: 'See how alike the climates are, and if the mystery city is warmer, wetter or bigger.',
+    briefingUnlockClimate: 'Open a clue when you need it. Each one costs points.',
+    monthWords: 'freezing,cold,mild,warm,hot',
+    rainWords: 'dry,some rain,wet',
     estimateNoSource: 'estimate, without a source yet',
     climateMatchLabel: '{n}% match',
     climateSourceNormals: 'Measured at a weather station, {years} (official normals)',
@@ -1161,6 +1257,54 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     todayValueLabel: 'hoy {n}',
     lowEmissionsNote: 'Si las emisiones bajan rápido (SSP1-2.6), el valor central es +{n} °C.',
     lowEmissionsWarmerNote: 'Aquí es más alto porque ese escenario también limpia la bruma contaminante que hoy frena parte del sol.',
+    rulesLabel: 'Reglas',
+    rulesClimate: 'Clima',
+    rulesClassic: 'Clásicas',
+    rulesClimateHint: 'Acierta por el clima. Las pistas cuestan puntos.',
+    rulesClassicHint: 'Distancia y dirección exactas. Cada intento da una pista.',
+    rulesLockedHint: 'Las reglas no cambian una vez empezada la partida.',
+    hardModeClimateHint: 'Modo Difícil: las pistas cuestan el doble',
+    mysteryYear: 'El año de la ciudad misteriosa',
+    stripesCold: 'frío',
+    stripesHot: 'calor',
+    stripesRainLegend: 'barras: lluvia',
+    pointsCount: '{n} puntos',
+    pointsLabel: 'Puntos',
+    clueShopTitle: 'Pistas',
+    clueShopHint: 'Cada pista resta puntos. Cada fallo también (−10).',
+    clueShopOver: 'Fin de la partida: todas las pistas están abiertas.',
+    clueClimateNumbers: 'El clima en cifras',
+    clueBuiltUpMap: 'Mapa urbano',
+    cluePlace: 'Foto y dato',
+    cluePhotoModePlace: 'Dato de la ciudad',
+    climateMatchTitle: 'Parecido climático',
+    arrowsHint: 'Las flechas describen la ciudad misteriosa.',
+    warmerLabel: 'Más cálida',
+    colderLabel: 'Más fría',
+    similarTempLabel: 'Temperatura parecida',
+    wetterLabel: 'Más lluviosa',
+    drierLabel: 'Más seca',
+    similarRainLabel: 'Lluvia parecida',
+    biggerLabel: 'Más grande',
+    smallerLabel: 'Más pequeña',
+    similarSizeLabel: 'Tamaño parecido',
+    bandUnder: 'A menos de {b} km',
+    bandBetween: 'A {a}–{b} km',
+    bandOver: 'A más de {a} km',
+    climateEmptyState: 'Mira las franjas y prueba con una ciudad de año parecido.',
+    todayAnd2050: 'La ciudad hoy y en 2050',
+    todayLabel: 'Hoy',
+    annualRainShort: 'de lluvia al año',
+    twin2050: 'De las ciudades del juego, su clima de 2050 se parece sobre todo al de {city} hoy.',
+    welcomeStripes: 'Las franjas muestran su año: el color es la temperatura y las barras, la lluvia. Cada intento te dice cuánto se parecen los dos climas y si la ciudad misteriosa es más cálida, lluviosa o grande.',
+    welcomePoints: 'Empiezas con 100 puntos. Cada fallo resta 10, y cada pista que abras también cuesta.',
+    welcomeClassic: '¿Prefieres distancias y direcciones exactas? Elige las reglas clásicas bajo el buscador antes del primer intento.',
+    missionSubtitleClimate: 'Lee su año en las franjas y acierta su clima.',
+    briefingReadClimate: 'El color es la temperatura y las barras, la lluvia, desde enero.',
+    briefingGuessClimate: 'Mira cuánto se parecen los climas y si la ciudad es más cálida, lluviosa o grande.',
+    briefingUnlockClimate: 'Abre una pista cuando la necesites. Cada una cuesta puntos.',
+    monthWords: 'helado,frío,templado,cálido,caluroso',
+    rainWords: 'seco,algo de lluvia,lluvioso',
     estimateNoSource: 'estimación, todavía sin fuente',
     climateMatchLabel: '{n} % de parecido',
     climateSourceNormals: 'Medido en una estación meteorológica, {years} (normales oficiales)',
@@ -1652,6 +1796,54 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     todayValueLabel: 'oggi {n}',
     lowEmissionsNote: 'Se le emissioni calano in fretta (SSP1-2.6), il valore centrale è +{n} °C.',
     lowEmissionsWarmerNote: 'Qui è più alto perché quello scenario elimina anche la foschia inquinante che oggi blocca parte del sole.',
+    rulesLabel: 'Regole',
+    rulesClimate: 'Clima',
+    rulesClassic: 'Classiche',
+    rulesClimateHint: 'Indovina dal clima. Gli indizi costano punti.',
+    rulesClassicHint: 'Distanza e direzione esatte. Ogni tentativo dà un indizio.',
+    rulesLockedHint: 'Le regole non cambiano a partita iniziata.',
+    hardModeClimateHint: 'Modalità Difficile: gli indizi costano il doppio',
+    mysteryYear: 'L’anno della città misteriosa',
+    stripesCold: 'freddo',
+    stripesHot: 'caldo',
+    stripesRainLegend: 'barre: pioggia',
+    pointsCount: '{n} punti',
+    pointsLabel: 'Punti',
+    clueShopTitle: 'Indizi',
+    clueShopHint: 'Ogni indizio toglie punti. Anche ogni errore (−10).',
+    clueShopOver: 'Partita finita: tutti gli indizi sono aperti.',
+    clueClimateNumbers: 'Il clima in cifre',
+    clueBuiltUpMap: 'Mappa urbana',
+    cluePlace: 'Foto e curiosità',
+    cluePhotoModePlace: 'Curiosità',
+    climateMatchTitle: 'Somiglianza climatica',
+    arrowsHint: 'Le frecce descrivono la città misteriosa.',
+    warmerLabel: 'Più calda',
+    colderLabel: 'Più fredda',
+    similarTempLabel: 'Temperatura simile',
+    wetterLabel: 'Più piovosa',
+    drierLabel: 'Più secca',
+    similarRainLabel: 'Pioggia simile',
+    biggerLabel: 'Più grande',
+    smallerLabel: 'Più piccola',
+    similarSizeLabel: 'Dimensioni simili',
+    bandUnder: 'A meno di {b} km',
+    bandBetween: 'A {a}–{b} km',
+    bandOver: 'A più di {a} km',
+    climateEmptyState: 'Guarda le strisce e prova con una città dall’anno simile.',
+    todayAnd2050: 'La città oggi e nel 2050',
+    todayLabel: 'Oggi',
+    annualRainShort: 'di pioggia all’anno',
+    twin2050: 'Tra le città del gioco, il suo clima del 2050 somiglia soprattutto a quello di {city} oggi.',
+    welcomeStripes: 'Le strisce mostrano il suo anno: il colore è la temperatura, le barre la pioggia. Ogni tentativo ti dice quanto si somigliano i due climi e se la città misteriosa è più calda, piovosa o grande.',
+    welcomePoints: 'Parti da 100 punti. Ogni errore ne toglie 10, e anche ogni indizio che apri ha un costo.',
+    welcomeClassic: 'Preferisci distanze e direzioni esatte? Scegli le regole classiche sotto la ricerca prima del primo tentativo.',
+    missionSubtitleClimate: 'Leggi il suo anno nelle strisce e trova il suo clima.',
+    briefingReadClimate: 'Il colore è la temperatura, le barre la pioggia, da gennaio.',
+    briefingGuessClimate: 'Guarda quanto si somigliano i climi e se la città è più calda, piovosa o grande.',
+    briefingUnlockClimate: 'Apri un indizio quando ti serve. Ognuno costa punti.',
+    monthWords: 'gelido,freddo,mite,caldo,torrido',
+    rainWords: 'secco,un po’ di pioggia,piovoso',
     estimateNoSource: 'stima, ancora senza una fonte',
     climateMatchLabel: '{n}% di somiglianza',
     climateSourceNormals: 'Misurato in una stazione meteorologica, {years} (normali ufficiali)',

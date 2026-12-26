@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { BarChart3, CalendarDays, Flame, Heart, HelpCircle, RotateCcw, Swords, Zap } from 'lucide-react';
 import { ExploreMenu } from './ExploreMenu';
 import { Locale, Translations } from '../lib/i18n';
-import { Difficulty, GameMode, GameStats } from '../lib/types';
+import { Difficulty, GameMode, GameStats, Rules } from '../lib/types';
 
 interface HeaderProps {
   mode: GameMode;
@@ -25,6 +25,7 @@ interface HeaderProps {
   livesMode: boolean;
   onToggleLives: () => void;
   livesLocked: boolean;
+  rules: Rules;
   locale: Locale;
   onChangeLocale: (locale: Locale) => void;
   t: Translations;
@@ -46,11 +47,14 @@ export const Header = ({
   livesMode,
   onToggleLives,
   livesLocked,
+  rules,
   locale,
   onChangeLocale,
   t,
 }: HeaderProps) => {
   const streakValue = mode === 'unlimited' ? stats.unlimited.currentRun : stats.currentStreak;
+
+  const hardModeHint = rules === 'climate' ? t.hardModeClimateHint : t.difficultyToggleHint;
 
   return (
   <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-[#0A0C10]/96 backdrop-blur-md">
@@ -101,8 +105,8 @@ export const Header = ({
           onClick={onToggleDifficulty}
           disabled={difficultyLocked}
           aria-pressed={difficulty === 'hard'}
-          aria-label={difficultyLocked ? t.difficultyLockedHint : t.difficultyToggleHint}
-          title={difficultyLocked ? t.difficultyLockedHint : t.difficultyToggleHint}
+          aria-label={difficultyLocked ? t.difficultyLockedHint : hardModeHint}
+          title={difficultyLocked ? t.difficultyLockedHint : hardModeHint}
           className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-semibold transition-colors border disabled:cursor-not-allowed disabled:opacity-40 ${
             difficulty === 'hard'
               ? 'border-[#FFB238]/60 bg-[#FFB238]/15 text-[#FFB238]'

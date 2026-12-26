@@ -47,8 +47,11 @@ export const HelpModal = ({ isOpen, onClose, onOpenWelcome, t }: HelpModalProps)
         <div className="mt-5 space-y-5 text-sm leading-relaxed">
           <section>
             <h3 className="text-sm font-semibold text-[#eef1f3]">{t.howToPlay}</h3>
-            <p className="mt-1 text-[#aeb8c2]">{t.objectiveText}</p>
-            <p className="mt-1 text-[#aeb8c2]">{t.helpTokenIntro}</p>
+            <p className="mt-1 text-[#aeb8c2]">{t.welcomeIntro}</p>
+            <p className="mt-1 text-[#aeb8c2]">{t.welcomeStripes}</p>
+            <p className="mt-1 text-[#aeb8c2]">{t.welcomePoints}</p>
+            <h4 className="mt-4 text-sm font-semibold text-[#eef1f3]">{t.rulesLabel}: {t.rulesClassic}</h4>
+            <p className="mt-1 text-[#aeb8c2]">{t.rulesClassicHint} {t.helpTokenIntro}</p>
             <ul className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
               {clueSteps.map((item, index) => (
                 <li key={item} className="rounded border border-white/8 bg-[#0A0C10] p-2.5">

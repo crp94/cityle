@@ -4,6 +4,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
 import { Database, Globe2, Heart, Trophy } from 'lucide-react';
 import citiesData from '../data/curated-cities.json';
+import { CityPhoto } from './CityPhoto';
+import { ClimateGuesses } from './ClimateGuesses';
+import { ClimateStripes, StripesLegend } from './ClimateStripes';
+import { ClueShop } from './ClueShop';
 import { ComparisonMatrix } from './ComparisonMatrix';
 import { Dossier, toClueCategorySet, type ClueCategory } from './Dossier';
 import { Header } from './Header';
@@ -14,6 +18,7 @@ import { VictoryModal } from './Modals/VictoryModal';
 import { WelcomeModal } from './Modals/WelcomeModal';
 import { MissionBriefing } from './MissionBriefing';
 import { RobinsonMap } from './RobinsonMap';
+import { RulesPicker } from './RulesPicker';
 import { SearchInput } from './SearchInput';
 import { createDefaultAchievementsState, evaluateAchievements } from '../lib/achievements';
 import {
@@ -25,6 +30,7 @@ import {
   LIVES_MODE_START_COUNT,
   shouldLoseLife,
 } from '../lib/gameLogic';
+import { climateMatch, CLUE_COSTS, pointsLeft, type PaidClue } from '../lib/climateRules';
 import { getTranslation, Locale } from '../lib/i18n';
 import {
   archiveFinishedDaily,
@@ -51,7 +57,7 @@ import {
   saveSettings,
   saveUnlimitedState,
 } from '../lib/storage';
-import { City, Difficulty, GameMode, GameState, GameStats, GameStatus, GuessResult } from '../lib/types';
+import { City, Difficulty, GameMode, GameState, GameStats, GameStatus, GuessResult, Rules } from '../lib/types';
 
 const cities = citiesData as City[];
 const MAX_GUESSES = 6;
@@ -80,10 +86,26 @@ interface GameAppProps {
 const isoDateOf = (dailyNumber: number) => getDateForDailyNumber(dailyNumber).toISOString().slice(0, 10);
 const freshLives = () => (getSettings().livesMode ? LIVES_MODE_START_COUNT : undefined);
 
-/** A game keeps the rules it started with. Before its first guess it follows the settings. */
-function rulesFor(saved: GameState | null | undefined): { difficulty: Difficulty; lives: number | undefined } {
-  if (!saved?.guesses.length) return { difficulty: getSettings().difficulty, lives: freshLives() };
-  return { difficulty: saved.difficulty ?? getSettings().difficulty, lives: saved.livesRemaining };
+const isPaidClue = (clue: string): clue is PaidClue => clue in CLUE_COSTS;
+
+/** The clues paid for in a saved climate game. */
+function savedPaidClues(saved: GameState | null | undefined): PaidClue[] {
+  return saved?.rules === 'climate' ? (saved.unlockedClueCategories ?? []).filter(isPaidClue) : [];
+}
+
+/** A game keeps the rules it started with. Before its first guess or paid clue it follows the settings. */
+function rulesFor(
+  saved: GameState | null | undefined
+): { rules: Rules; difficulty: Difficulty; lives: number | undefined } {
+  const settings = getSettings();
+  if (!saved || (!saved.guesses.length && !savedPaidClues(saved).length)) {
+    return { rules: settings.rules, difficulty: settings.difficulty, lives: freshLives() };
+  }
+  return {
+    rules: saved.rules ?? 'classic',
+    difficulty: saved.difficulty ?? settings.difficulty,
+    lives: saved.livesRemaining,
+  };
 }
 
 export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }: GameAppProps = {}) {
@@ -109,6 +131,9 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
   // difficulty/isPhotoMode (see Dossier.tsx), so it cleanly remounts when this corrects a frame
   // after mount — which is what makes the safe deferred pattern correct here again.
   const [difficulty, setDifficulty] = useState<Difficulty>('standard');
+  const [rules, setRules] = useState<Rules>('climate');
+  /** Clues paid for in a climate game, in the order they were opened. */
+  const [openClues, setOpenClues] = useState<PaidClue[]>([]);
   // Lives mode (GameSettings.livesMode in storage.ts): resolved once per fresh game exactly
   // like difficulty above, and re-resolved the same way whenever a fresh/resumed game is set
   // up elsewhere in this file (startNewUnlimitedGame, startNewPhotoGame, handleToggleMode,
@@ -154,6 +179,17 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
   // streak-aware loss subline can still name the streak that just broke.
   const [streakBeforeLoss, setStreakBeforeLoss] = useState<number>(0);
   const t = useMemo(() => getTranslation(locale), [locale]);
+  const hasStarted = status !== 'playing' || guesses.length > 0 || openClues.length > 0;
+  const isHard = difficulty === 'hard';
+  const wrongGuesses = guesses.filter((guess) => !guess.isCorrect).length;
+  const points = pointsLeft(wrongGuesses, openClues, isHard);
+
+  function resumeRules(saved: GameState | null | undefined) {
+    const { rules, difficulty, lives } = rulesFor(saved);
+    setRules(rules);
+    setDifficulty(difficulty);
+    setLivesRemaining(lives);
+  }
 
   // Resolves tokenEconomy/resumeGeneration together for whichever game is
   // about to be shown — called from every place in this file that already
@@ -165,8 +201,9 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
   // fresh game, exactly like the `validSaved`/`saved`/`savedDaily`-style
   // variables those call sites already use for guesses/difficulty.
   function resumeTokenEconomy(saved: GameState | null | undefined) {
+    setOpenClues(savedPaidClues(saved));
     setTokenEconomy(
-      saved?.unlockedClueCategories
+      saved?.unlockedClueCategories && saved.rules !== 'climate'
         ? {
             unlockedCategories: toClueCategorySet(saved.unlockedClueCategories) ?? new Set(),
             bankedTokenCount: saved.bankedTokenCount ?? 0,
@@ -216,16 +253,14 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
         if (savedChallenge?.targetCityId === targetCity.id) {
           setGuesses(savedChallenge.guesses);
           setStatus(savedChallenge.status);
-          setDifficulty(rulesFor(savedChallenge).difficulty);
-          setLivesRemaining(rulesFor(savedChallenge).lives);
+          resumeRules(savedChallenge);
           resumeTokenEconomy(savedChallenge);
         } else {
           // No in-progress save for this challenge's target city — still a fresh game, but
           // `difficulty`'s initial state is a hardcoded SSR-safe default (see its useState above),
           // not the player's real saved preference, so it needs the same correction a resumed
           // game gets above.
-          setDifficulty(getSettings().difficulty);
-          setLivesRemaining(freshLives());
+          resumeRules(null);
           resumeTokenEconomy(null);
         }
         return;
@@ -248,16 +283,14 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
         setStatus(savedDaily.status);
         // A resumed game's own recorded difficulty takes precedence over the current settings
         // default (the player may have changed the global setting after this game started).
-        setDifficulty(rulesFor(savedDaily).difficulty);
-        setLivesRemaining(rulesFor(savedDaily).lives);
+        resumeRules(savedDaily);
         resumeTokenEconomy(savedDaily);
       } else {
         // No in-progress save for today's puzzle — still a fresh game, but `difficulty`/
         // `livesRemaining`'s initial state is a hardcoded SSR-safe default, not the player's real
         // saved preference (see the useState comments above), so it needs the same correction a
         // resumed game gets above.
-        setDifficulty(getSettings().difficulty);
-        setLivesRemaining(freshLives());
+        resumeRules(null);
         resumeTokenEconomy(null);
       }
     });
@@ -288,6 +321,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
     setTargetCity(nextCity);
     setGuesses([]);
     setStatus('playing');
+    setRules(getSettings().rules);
     setDifficulty(nextDifficulty);
     setLivesRemaining(nextLivesRemaining);
     setIsVictoryModalOpen(false);
@@ -307,6 +341,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       maxGuesses: MAX_GUESSES,
       difficulty: nextDifficulty,
       livesRemaining: nextLivesRemaining,
+      rules: getSettings().rules,
     });
   }
 
@@ -320,6 +355,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
     setTargetCity(nextCity);
     setGuesses([]);
     setStatus('playing');
+    setRules(getSettings().rules);
     setDifficulty(nextDifficulty);
     setLivesRemaining(nextLivesRemaining);
     setIsVictoryModalOpen(false);
@@ -335,6 +371,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       maxGuesses: MAX_GUESSES,
       difficulty: nextDifficulty,
       livesRemaining: nextLivesRemaining,
+      rules: getSettings().rules,
     });
   }
 
@@ -353,8 +390,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       setTargetCity(dailyCity);
       setGuesses(validSaved?.guesses ?? []);
       setStatus(validSaved?.status ?? 'playing');
-      setDifficulty(rulesFor(validSaved).difficulty);
-      setLivesRemaining(rulesFor(validSaved).lives);
+      resumeRules(validSaved);
       resumeTokenEconomy(validSaved);
       return;
     }
@@ -368,8 +404,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
         setTargetCity(savedPhotoCity);
         setGuesses(savedPhoto.guesses);
         setStatus('playing');
-        setDifficulty(rulesFor(savedPhoto).difficulty);
-        setLivesRemaining(rulesFor(savedPhoto).lives);
+        resumeRules(savedPhoto);
         resumeTokenEconomy(savedPhoto);
       } else {
         startNewPhotoGame();
@@ -383,8 +418,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       setTargetCity(savedCity);
       setGuesses(saved.guesses);
       setStatus('playing');
-      setDifficulty(rulesFor(saved).difficulty);
-      setLivesRemaining(rulesFor(saved).lives);
+      resumeRules(saved);
       resumeTokenEconomy(saved);
     } else {
       startNewUnlimitedGame();
@@ -413,8 +447,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       setTargetCity(dailyCity);
       setGuesses(validSaved?.guesses ?? []);
       setStatus(validSaved?.status ?? 'playing');
-      setDifficulty(rulesFor(validSaved).difficulty);
-      setLivesRemaining(rulesFor(validSaved).lives);
+      resumeRules(validSaved);
       resumeTokenEconomy(validSaved);
       return;
     }
@@ -427,15 +460,14 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
     setTargetCity(dayCity);
     setGuesses(validSaved?.guesses ?? []);
     setStatus(validSaved?.status ?? 'playing');
-    setDifficulty(rulesFor(validSaved).difficulty);
-    setLivesRemaining(rulesFor(validSaved).lives);
+    resumeRules(validSaved);
     resumeTokenEconomy(validSaved);
   }
 
   // Changing difficulty mid-game would desync already-unlocked clues, so the toggle only
   // affects the *next* fresh game — locked while the active game has guesses in progress.
   function handleToggleDifficulty() {
-    if (status === 'playing' && guesses.length > 0) return;
+    if (hasStarted) return;
     const next: Difficulty = difficulty === 'hard' ? 'standard' : 'hard';
     setDifficulty(next);
     // Preserve the existing livesMode setting — this toggle only changes difficulty.
@@ -456,10 +488,37 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
 
   // Same lock as difficulty: a game keeps the rules it started with.
   function handleToggleLives() {
-    if (status !== 'playing' || guesses.length > 0) return;
+    if (hasStarted) return;
     const livesMode = livesRemaining === undefined;
     saveSettings({ ...getSettings(), livesMode });
     setLivesRemaining(livesMode ? LIVES_MODE_START_COUNT : undefined);
+  }
+
+  function handleChangeRules(next: Rules) {
+    if (hasStarted || next === rules) return;
+    saveSettings({ ...getSettings(), rules: next });
+    setRules(next);
+    resumeTokenEconomy(null);
+  }
+
+  /** Saved at once, even before the first guess, so that a reload does not give the points back. */
+  function handleOpenClue(clue: PaidClue) {
+    if (status !== 'playing' || openClues.includes(clue)) return;
+    const nextClues = [...openClues, clue];
+    setOpenClues(nextClues);
+    saveStateForMode({
+      mode,
+      dailyNumber: isDayAgnosticMode(mode) ? 0 : mode === 'archive' ? archiveDayNumber ?? dailyNumber : dailyNumber,
+      targetCityId: targetCity.id,
+      guesses,
+      status,
+      maxGuesses: MAX_GUESSES,
+      difficulty,
+      livesRemaining,
+      rules,
+      unlockedClueCategories: nextClues,
+    });
+    track('clue_category_selected', { category: clue, guessNumber: guesses.length, wasBanked: false });
   }
 
   function handleChangeLocale(nextLocale: Locale) {
@@ -536,6 +595,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       maxGuesses: MAX_GUESSES,
       difficulty,
       livesRemaining,
+      rules,
       unlockedClueCategories: Array.from(state.unlockedCategories),
       bankedTokenCount: state.bankedTokenCount,
       ...(existing?.completedAt
@@ -558,7 +618,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
     // costs a life whenever that's the case. shouldLoseLife(100) is always false, so a correct
     // guess never costs a life here.
     const nextLivesRemaining =
-      livesRemaining !== undefined && shouldLoseLife(result.closenessPct)
+      livesRemaining !== undefined && shouldLoseLife(rules === 'climate' ? climateMatch(city, targetCity) : result.closenessPct)
         ? livesRemaining - 1
         : livesRemaining;
 
@@ -590,6 +650,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       maxGuesses: MAX_GUESSES,
       difficulty,
       livesRemaining: nextLivesRemaining,
+      rules,
       // Carries forward whatever token economy Dossier last reported (via tokenEconomy/
       // handleTokenStateChange above) — this guess's own save doesn't know about any token this
       // guess itself is about to mint (that arrives moments later, in the post-render effect
@@ -597,7 +658,8 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       // overwrite — not merge with — whatever was already persisted, silently erasing any
       // categories unlocked before this guess. handleTokenStateChange's own save (which follows
       // immediately once the new token is minted) reconciles the rest.
-      ...(tokenEconomy
+      ...(rules === 'climate' ? { unlockedClueCategories: openClues } : {}),
+      ...(tokenEconomy && rules === 'classic'
         ? {
             unlockedClueCategories: Array.from(tokenEconomy.unlockedCategories),
             bankedTokenCount: tokenEconomy.bankedTokenCount,
@@ -616,6 +678,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       // guess-loss-ends-game logic yet, per Workstream D's analytics spec.
       track('game_completed', {
         mode,
+        rules,
         difficulty,
         livesMode: getSettings().livesMode,
         won: result.isCorrect,
@@ -660,7 +723,6 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
   }
 
   const guessedIds = useMemo(() => guesses.map((guess) => guess.city.id), [guesses]);
-  const isDifficultyLocked = status === 'playing' && guesses.length > 0;
   const activeDailyNumber = mode === 'archive' ? archiveDayNumber ?? dailyNumber : dailyNumber;
   const isPhotoMode = mode === 'photo';
   const unlockedClueCount =
@@ -684,17 +746,18 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
         stats={shownStats}
         difficulty={difficulty}
         onToggleDifficulty={handleToggleDifficulty}
-        difficultyLocked={isDifficultyLocked}
+        difficultyLocked={hasStarted}
         livesMode={livesRemaining !== undefined}
         onToggleLives={handleToggleLives}
-        livesLocked={status !== 'playing' || guesses.length > 0}
+        livesLocked={hasStarted}
+        rules={rules}
         locale={locale}
         onChangeLocale={handleChangeLocale}
         t={t}
       />
 
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-3 py-4 sm:px-5 sm:py-6">
-        <MissionBriefing t={t} />
+        <MissionBriefing rules={rules} t={t} />
 
         <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-12 md:gap-5">
           <aside className="order-1 flex flex-col gap-3 md:order-2 md:col-span-5 md:sticky md:top-20">
@@ -703,6 +766,9 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
                 <h2 id="guess-heading" className="stamp text-[0.7rem] text-[#FFB238]">
                   {t.submitGuess} · {t.guessesLeft.replace('{n}', String(MAX_GUESSES - guesses.length))}
                 </h2>
+                {rules === 'climate' && status === 'playing' && (
+                  <strong className="text-sm text-[#eef1f3]">{t.pointsCount.replace('{n}', String(points))}</strong>
+                )}
                 {status === 'playing' && livesRemaining !== undefined && (
                   <span
                     role="img"
@@ -721,6 +787,29 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
                   </button>
                 )}
               </div>
+              {rules === 'climate' && (
+                <div className="mb-3 flex flex-col gap-1.5">
+                  {isPhotoMode ? (
+                    <CityPhoto city={targetCity} spoilerSafe />
+                  ) : (
+                    <>
+                      <div className="flex flex-wrap items-center justify-between gap-x-3">
+                        <h3 className="text-sm font-semibold text-[#eef1f3]">
+                          {status === 'playing' ? t.mysteryYear : targetCity.name}
+                        </h3>
+                        <StripesLegend t={t} />
+                      </div>
+                      <ClimateStripes
+                        temps={targetCity.monthly_temps_c}
+                        rain={targetCity.monthly_precip_mm}
+                        label={status === 'playing' ? t.mysteryYear : targetCity.name}
+                        locale={locale}
+                        t={t}
+                      />
+                    </>
+                  )}
+                </div>
+              )}
               <SearchInput
                 cities={cities}
                 onSelectCity={handleSelectCity}
@@ -728,12 +817,14 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
                 alreadyGuessedIds={guessedIds}
                 t={t}
               />
-              <p className="mt-2 text-xs leading-relaxed text-[#8f9dac]">
-                {t.bothModesPoolDesc.replace('{count}', String(cities.length))}
-              </p>
+              <RulesPicker rules={rules} isLocked={hasStarted} onChange={handleChangeRules} t={t} />
             </section>
 
-            <ComparisonMatrix guesses={guesses} maxGuesses={MAX_GUESSES} t={t} />
+            {rules === 'climate' ? (
+              <ClimateGuesses guesses={guesses} targetCity={targetCity} maxGuesses={MAX_GUESSES} locale={locale} t={t} />
+            ) : (
+              <ComparisonMatrix guesses={guesses} maxGuesses={MAX_GUESSES} t={t} />
+            )}
 
             {guesses.length > 0 && (
               <details className="nothing-widget group p-3">
@@ -742,7 +833,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
                   <span className="text-[#3FD17C] group-open:rotate-45">+</span>
                 </summary>
                 <div className="mt-3">
-                  <RobinsonMap guesses={guesses} targetCity={targetCity} isGameOver={status !== 'playing'} t={t} />
+                  <RobinsonMap guesses={guesses} targetCity={targetCity} isGameOver={status !== 'playing'} rules={rules} t={t} />
                 </div>
               </details>
             )}
@@ -751,10 +842,26 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
           <section className="order-2 flex flex-col gap-2 md:order-1 md:col-span-7" aria-labelledby="dossier-heading">
             <div className="flex items-center justify-between px-1">
               <h2 id="dossier-heading" className="stamp text-[0.7rem] font-bold text-[#3FD17C]">
-                {t.urbanDossier}
+                {rules === 'climate' ? t.clueShopTitle : t.urbanDossier}
               </h2>
-              <span className="text-xs text-[#8f9dac]">{t.cluesFraction} {unlockedClueCount}/6</span>
+              {rules === 'classic' && (
+                <span className="text-xs text-[#8f9dac]">{t.cluesFraction} {unlockedClueCount}/6</span>
+              )}
             </div>
+            {rules === 'climate' ? (
+              <ClueShop
+                key={`${targetCity.id}:${resumeGeneration}`}
+                city={targetCity}
+                openClues={openClues}
+                onOpenClue={handleOpenClue}
+                isHard={isHard}
+                isPhotoMode={isPhotoMode}
+                isRevealed={status !== 'playing'}
+                guessCount={guesses.length}
+                locale={locale}
+                t={t}
+              />
+            ) : (
             <Dossier
               city={targetCity}
               guessCount={guesses.length}
@@ -768,6 +875,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
               resumeGeneration={resumeGeneration}
               onTokenStateChange={handleTokenStateChange}
             />
+            )}
           </section>
         </div>
       </main>
@@ -792,6 +900,9 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
         onPlayNextUnlimited={mode === 'photo' ? startNewPhotoGame : startNewUnlimitedGame}
         newlyUnlockedBadges={newlyUnlockedBadges}
         streakBeforeLoss={streakBeforeLoss}
+        rules={rules}
+        points={points}
+        locale={locale}
         t={t}
       />
       <StatsModal isOpen={isStatsModalOpen} onClose={() => setIsStatsModalOpen(false)} stats={shownStats} achievements={achievements} mode={mode} t={t} />
