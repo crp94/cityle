@@ -13,7 +13,7 @@ import {
   calculateClosenessPct,
 } from './geo';
 import { assertNever } from './exhaustive';
-import { climateMatch, MAX_POINTS } from './climateRules';
+import { climateMatch, matchSquares, MAX_POINTS } from './climateRules';
 import { SITE_URL } from './siteUrl';
 
 /**
@@ -385,7 +385,7 @@ export function generateShareText(
     const rows = guesses.map((guess) => {
       if (guess.isCorrect) return '🟩🟩🟩🟩🟩 🎯';
       const match = climateMatch(guess.city, target);
-      const filled = Math.min(4, Math.round(match / 20));
+      const filled = matchSquares(match);
       return `${'🟧'.repeat(filled)}${'⬛'.repeat(5 - filled)} ${match}%`;
     });
     return `${title}${won ? ` · ${points}/${MAX_POINTS}` : ''}\n\n${rows.join('\n')}\n\n${SITE_URL}`;

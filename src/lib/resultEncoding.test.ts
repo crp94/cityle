@@ -12,6 +12,19 @@ describe('encodeResult / decodeResult round-trip', () => {
   // passed in. That asymmetry is intentional (see module comment), not a bug,
   // so it's tested explicitly below rather than assumed away.
 
+  it('keeps the points of a climate game, and none for a classic one', () => {
+    const climate = decodeResult(encodeResult('daily', 42, 'madrid-es', ['rome-it', 'madrid-es'], 75));
+    expect(climate).toEqual({
+      mode: 'daily',
+      dailyNumber: 42,
+      targetId: 'madrid-es',
+      guessIds: ['rome-it', 'madrid-es'],
+      climatePoints: 75,
+    });
+    expect(decodeResult(encodeResult('daily', 42, 'madrid-es', ['madrid-es']))?.climatePoints).toBeUndefined();
+    expect(decodeResult('v1.d.42.madrid-es.madrid-es.c999')).toBeNull();
+  });
+
   it('round-trips a daily result exactly, including a non-zero dailyNumber', () => {
     const encoded = encodeResult('daily', 42, 'madrid-es', ['barcelona-es', 'madrid-es']);
     const decoded = decodeResult(encoded);

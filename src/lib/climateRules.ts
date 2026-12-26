@@ -39,6 +39,15 @@ export function climateMatch(a: City, b: City): number {
   return a.id === b.id ? 100 : Math.min(match, 99);
 }
 
+/** How many of the five squares in a shared row a wrong guess fills. */
+export const matchSquares = (matchPct: number) => Math.min(4, Math.round(matchPct / 20));
+
+/**
+ * Lives mode: a match below this costs a life. Matches run lower than distance
+ * closeness, so this keeps the share of guesses that cost one about the same.
+ */
+export const LIVES_MODE_MATCH_THRESHOLD = 20;
+
 export function climateFeedback(guess: City, target: City): ClimateFeedback {
   const km = calculateDistanceKm(guess.lat, guess.lng, target.lat, target.lng);
   const band = DISTANCE_BANDS_KM.findIndex((limit) => km < limit);

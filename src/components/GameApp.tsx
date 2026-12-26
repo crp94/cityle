@@ -30,7 +30,7 @@ import {
   LIVES_MODE_START_COUNT,
   shouldLoseLife,
 } from '../lib/gameLogic';
-import { climateMatch, CLUE_COSTS, pointsLeft, type PaidClue } from '../lib/climateRules';
+import { climateMatch, CLUE_COSTS, LIVES_MODE_MATCH_THRESHOLD, pointsLeft, type PaidClue } from '../lib/climateRules';
 import { getTranslation, Locale } from '../lib/i18n';
 import {
   archiveFinishedDaily,
@@ -614,11 +614,14 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
     const updatedGuesses = [...guesses, result];
 
     // Lives mode: livesRemaining is only ever defined for a run that started with Lives mode on
-    // (see the fresh-game initializers above) — a guess below LIVES_MODE_CLOSENESS_THRESHOLD
-    // costs a life whenever that's the case. shouldLoseLife(100) is always false, so a correct
-    // guess never costs a life here.
+    // (see the fresh-game initializers above) — a guess below the threshold of its rules costs a
+    // life whenever that's the case. A correct guess scores 100, so it never costs one.
+    const isWeakGuess =
+      rules === 'climate'
+        ? climateMatch(city, targetCity) < LIVES_MODE_MATCH_THRESHOLD
+        : shouldLoseLife(result.closenessPct);
     const nextLivesRemaining =
-      livesRemaining !== undefined && shouldLoseLife(rules === 'climate' ? climateMatch(city, targetCity) : result.closenessPct)
+      livesRemaining !== undefined && isWeakGuess
         ? livesRemaining - 1
         : livesRemaining;
 

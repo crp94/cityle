@@ -94,8 +94,15 @@ export const VictoryModal = ({
   // ids straight from props — no additional data needed from GameApp to
   // build either link (see resultEncoding.ts / challengeCode.ts formats).
   const resultEncoded = useMemo(
-    () => encodeResult(mode, dailyNumber, targetCity.id, guesses.map((g) => g.city.id)),
-    [mode, dailyNumber, targetCity, guesses]
+    () =>
+      encodeResult(
+        mode,
+        dailyNumber,
+        targetCity.id,
+        guesses.map((g) => g.city.id),
+        rules === 'climate' ? points : undefined
+      ),
+    [mode, dailyNumber, targetCity, guesses, rules, points]
   );
   const challengeCode = useMemo(() => encodeChallenge(targetCity.id), [targetCity]);
 
