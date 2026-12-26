@@ -118,7 +118,7 @@ function isStaticAssetRequest(request, url) {
 // (the URL doesn't change when the file's content does), so it goes
 // through staleWhileRevalidate() instead.
 function isContentHashedRequest(url) {
-  return url.pathname.startsWith('/_next/static/');
+  return url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/fonts/');
 }
 
 async function cacheFirst(request) {

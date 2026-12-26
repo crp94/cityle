@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { preload } from 'react-dom';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Footer from '@/components/Footer';
@@ -10,27 +10,11 @@ import { LOCALES, SAVED_LANGUAGE_SCRIPT } from '@/lib/locales';
 import { getPageTexts } from '@/lib/pageTexts';
 import { SITE_URL } from '@/lib/siteUrl';
 import { langOf, type LangParams } from './params';
+import '../fonts.css';
 import '../globals.css';
 
-// Heavy-weight display face for headings and "big moment" copy (win/loss
-// ladder headline in VictoryModal, MissionBriefing hook line). Previously
-// the CSS declared `--serif: Georgia` / `--sans: Inter` but neither was ever
-// actually loaded via next/font, so both silently fell back to whatever
-// sans-serif the OS shipped. This is the fix — both faces are now real,
-// loaded webfonts exposed as CSS variables that globals.css consumes.
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '700'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-sans',
-  display: 'swap',
-});
+/** The files nearly every page needs. The other alphabets in fonts.css load when a page uses them. */
+const PRELOADED_FONTS = ['/fonts/space-grotesk-v22-latin.woff2', '/fonts/inter-v21-latin.woff2'];
 
 export const generateStaticParams = () => LOCALES.map((lang) => ({ lang }));
 
@@ -51,8 +35,9 @@ export async function generateMetadata({ params }: { params: LangParams }): Prom
 
 export default async function RootLayout({ children, params }: { children: React.ReactNode; params: LangParams }) {
   const lang = await langOf(params);
+  PRELOADED_FONTS.forEach((href) => preload(href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' }));
   return (
-    <html lang={lang} suppressHydrationWarning className={`h-full antialiased ${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang={lang} suppressHydrationWarning className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-[#0A0C10] text-[#aab6c2] dot-matrix-bg">
         {lang === 'en' && <script dangerouslySetInnerHTML={{ __html: SAVED_LANGUAGE_SCRIPT }} />}
         {children}
