@@ -2,35 +2,21 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { track } from '@vercel/analytics';
-import {
-  Building2,
-  CloudRain,
-  Compass,
-  Flame,
-  Footprints,
-  Globe,
-  Globe2,
-  Landmark,
-  Leaf,
-  Lightbulb,
-  Lock,
-  Sparkles,
-  Thermometer,
-  TrendingUp,
-  Users,
-  Waves,
-  Wind,
-} from 'lucide-react';
+import { CloudRain, Compass, Footprints, Lock, Sparkles, Thermometer, Users } from 'lucide-react';
 import { Locale, Translations } from '../lib/i18n';
 import { City, Difficulty } from '../lib/types';
-import { METRIC_GRADES } from '../lib/colorGrading';
-import { percentBelow, type RankedField } from '../lib/poolRank';
 import { CityPhoto } from './CityPhoto';
+import {
+  BaselineChips,
+  BonusInsightPanel,
+  ClimateAirPanel,
+  MobilityFormPanel,
+  Outlook2050Panel,
+  PeopleEconomyPanel,
+  PlaceFactPanel,
+} from './CluePanels';
 import { KoppenModal } from './KoppenModal';
-import { MetricChip } from './MetricChip';
-import { Sparkline } from './Sparkline';
 import { UrbanSprawlMap } from './UrbanSprawlMap';
-import { EverydayAccess } from './EverydayAccess';
 
 interface DossierProps {
   city: City;
@@ -180,33 +166,6 @@ function getSpendableTargets(
   return STANDARD_FREE_CHOICE_CATEGORIES.filter((category) => !unlocked.has(category));
 }
 
-function poolNote(t: Translations, field: RankedField, value: number | undefined): string | undefined {
-  if (value == null) return undefined;
-  return t.higherThanPool.replace('{n}', String(percentBelow(field, value)));
-}
-
-function Section({
-  index,
-  title,
-  children,
-}: {
-  index: number;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className="nothing-widget flex flex-col gap-3 p-3.5 sm:p-4">
-      <div className="flex items-center gap-2 border-b border-white/8 pb-2">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#3FD17C]/50 bg-[#3FD17C]/10 text-[0.68rem] font-bold text-[#b5c69b]">
-          {String(index).padStart(2, '0')}
-        </span>
-        <h3 className="text-sm font-semibold text-[#eef1f3]">{title.replace(/^[0-9.]+\s*/, '')}</h3>
-      </div>
-      {children}
-    </section>
-  );
-}
-
 function LockedTabPlaceholder({ spendable, t }: { spendable: boolean; t: Translations }) {
   return (
     <section className="nothing-widget flex flex-col items-center gap-2 p-6 text-center">
@@ -334,33 +293,7 @@ function PinnedHeader({
     );
   }
 
-  return (
-    <div className="grid grid-cols-3 gap-2">
-      <button type="button" onClick={onOpenKoppen} aria-haspopup="dialog" className="text-left">
-        <MetricChip
-          label={t.currentKoppenLabel}
-          value={city.koppen_current.code}
-          subtext={city.koppen_current.name}
-          icon={<Compass className="h-3.5 w-3.5" />}
-          interactive
-        />
-      </button>
-      <MetricChip
-        label={t.meanTempLabel}
-        value={city.temp_mean_annual_c.toFixed(1)}
-        unit="°C"
-        icon={<Thermometer className="h-3.5 w-3.5" />}
-      />
-      <MetricChip
-        label={t.pm25Label}
-        value={city.pm25_annual_ugm3}
-        unit="µg/m³"
-        subtext={city.aqi_tier}
-        icon={<Wind className="h-3.5 w-3.5" />}
-        grade={METRIC_GRADES.pm25(city.pm25_annual_ugm3)} poolNote={poolNote(t, 'pm25_annual_ugm3', city.pm25_annual_ugm3)}
-      />
-    </div>
-  );
+  return <BaselineChips city={city} onOpenKoppen={onOpenKoppen} t={t} />;
 }
 
 // The token economy (unlockedCategories/activeCategory/availableTokens) is
@@ -398,34 +331,6 @@ export const Dossier = (props: DossierProps) => (
     {...props}
   />
 );
-
-const signed = (value: number) => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value)}`;
-
-function rangeText(t: Translations, range?: [number, number], format: (value: number) => string = String): string | undefined {
-  return range && t.rangeLabel.replace('{low}', format(range[0])).replace('{high}', format(range[1]));
-}
-
-/** Says where the temperature and rain values come from. Station names often give the city away. */
-function ClimateSources({ city, showStation, t }: { city: City; showStation: boolean; t: Translations }) {
-  if (!city.climate_sources) return null;
-  const { temp, rain } = city.climate_sources;
-  const text = {
-    normals: t.climateSourceNormals,
-    archive: t.climateSourceArchive,
-    grid: t.climateSourceGrid,
-  };
-  return (
-    <ul className="text-xs leading-relaxed text-[#8f9dac]">
-      {([[t.temperatureLabel, temp], [t.rainfallLabel, rain]] as const).map(([label, source]) => (
-        <li key={label}>
-          {label}: {text[source.kind].replace('{years}', source.years.replace('-', '–'))}
-          {showStation && source.station && ` · ${source.station}, ${source.km} km`}
-        </li>
-      ))}
-      <li>{t.pm25Label}: {t.estimateNoSource}</li>
-    </ul>
-  );
-}
 
 const DossierGame = ({
   city,
@@ -569,178 +474,26 @@ const DossierGame = ({
     }
   }
 
-  const climateAirContent = (
-    <Section index={1} title={t.panel1Title}>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <MetricChip label={t.annualRainLabel} value={city.precip_annual_mm} unit="mm/yr" icon={<CloudRain className="h-3.5 w-3.5" />} />
-        <MetricChip
-          label={t.elevationLabel}
-          value={city.elevation_m}
-          unit="m"
-          icon={<TrendingUp className="h-3.5 w-3.5" />}
-          grade={METRIC_GRADES.elevation(city.elevation_m)} poolNote={poolNote(t, 'elevation_m', city.elevation_m)}
-        />
-        <MetricChip label={t.smogSeasonLabel} value={city.peak_smog_season} />
-      </div>
-      <Sparkline
-        monthlyTemps={city.monthly_temps_c}
-        monthlyPrecip={city.monthly_precip_mm}
-        monthlyTemps2050={city.monthly_temps_2050_c}
-        monthlyPrecip2050={city.monthly_precip_2050_mm}
-        showFuture={unlockedCategories.has('2050Outlook')}
+  const CATEGORY_CONTENT: Record<ClueCategory, ReactNode> = {
+    climateAir: (
+      <ClimateAirPanel city={city} isRevealed={isRevealed} showFuture={unlockedCategories.has('2050Outlook')} t={t} />
+    ),
+    peopleEconomy: <PeopleEconomyPanel city={city} t={t} />,
+    mobilityForm: <MobilityFormPanel city={city} t={t} />,
+    '2050Outlook': (
+      <Outlook2050Panel
+        city={city}
+        onOpenKoppen={() => setSelectedKoppen({ code: city.koppen_2050.code, is2050: true })}
         t={t}
       />
-      <ClimateSources city={city} showStation={isRevealed} t={t} />
-    </Section>
-  );
-
-  const peopleEconomyContent = (
-    <Section index={2} title={t.panel2Title}>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <MetricChip label={t.metroPop} value={(city.population_metro / 1_000_000).toFixed(1)} unit="M" icon={<Users className="h-3.5 w-3.5" />} />
-        <MetricChip label={t.densityLabel} value={city.density_urban_pop_km2} unit="/km²" grade={METRIC_GRADES.density(city.density_urban_pop_km2)} poolNote={poolNote(t, 'density_urban_pop_km2', city.density_urban_pop_km2)} />
-        <MetricChip label={t.giniLabel} value={city.gini_tier} subtext={t.directionalInequality} icon={<Building2 className="h-3.5 w-3.5" />} />
-        <MetricChip label={t.medianAgeLabel} value={city.median_age} unit="yr" />
+    ),
+    placeMap: (
+      <div className="flex flex-col gap-3">
+        <UrbanSprawlMap key={city.id} city={city} isUnlocked guessCount={guessCount} t={t} />
+        <PlaceFactPanel city={city} isRevealed={isRevealed} showPhoto={!isPhotoMode} t={t} />
       </div>
-      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.estimatesNote}</p>
-    </Section>
-  );
-
-  const mobilityFormContent = (
-    <Section index={3} title={t.panel3Title}>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <MetricChip label={t.modalShareLabel} value={city.transit_active_share_pct} unit="%" grade={METRIC_GRADES.modalShare(city.transit_active_share_pct)} poolNote={poolNote(t, 'transit_active_share_pct', city.transit_active_share_pct)} />
-        <MetricChip label={t.canopyLabel} value={city.tree_canopy_pct} unit="%" icon={<Leaf className="h-3.5 w-3.5" />} grade={METRIC_GRADES.treeCanopy(city.tree_canopy_pct)} poolNote={poolNote(t, 'tree_canopy_pct', city.tree_canopy_pct)} />
-        <MetricChip label={t.uhiLabel} value={city.uhi_index_c.toFixed(1)} unit="°C" grade={METRIC_GRADES.uhi(city.uhi_index_c)} poolNote={poolNote(t, 'uhi_index_c', city.uhi_index_c)} />
-        <MetricChip label={t.waterStressLabel} value={city.water_stress_2050} grade={METRIC_GRADES.waterStress(city.water_stress_2050)} />
-      </div>
-      {/* EverydayAccess deliberately refuses to score walkability and must
-          always render completely when this tab is active — never truncated
-          or summarized. */}
-      <EverydayAccess city={city} t={t} />
-      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.estimatesNote}</p>
-    </Section>
-  );
-
-  const outlook2050Content = (
-    <Section index={4} title={t.panel4Title}>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <button
-          type="button"
-          onClick={() => setSelectedKoppen({ code: city.koppen_2050.code, is2050: true })}
-          aria-haspopup="dialog"
-          className="text-left"
-        >
-          <MetricChip
-            label={t.koppen2050Label}
-            value={city.koppen_2050.code}
-            subtext={city.koppen_2050.name}
-            interactive
-            grade={METRIC_GRADES.koppenShift(city.koppen_current.code, city.koppen_2050.code)}
-          />
-        </button>
-        <MetricChip
-          label={t.tempAnomalyLabel}
-          value={signed(city.temp_2050_anomaly_c)}
-          unit="°C"
-          subtext={rangeText(t, city.temp_2050_anomaly_range_c, signed)}
-          grade={METRIC_GRADES.tempAnomaly(city.temp_2050_anomaly_c)} poolNote={poolNote(t, 'temp_2050_anomaly_c', city.temp_2050_anomaly_c)}
-        />
-        <MetricChip label={t.rainShiftLabel} value={signed(city.precip_2050_shift_pct)} unit="%" subtext={rangeText(t, city.precip_2050_shift_range_pct, signed)} />
-        {city.hottest_month_high_c != null && city.hottest_month_high_2050_c != null && (
-          <MetricChip
-            label={t.hottestMonthLabel}
-            value={city.hottest_month_high_2050_c.toFixed(1)}
-            unit="°C"
-            subtext={`${rangeText(t, city.hottest_month_high_2050_range_c)} · ${t.todayValueLabel.replace('{n}', city.hottest_month_high_c.toFixed(1))}`}
-            poolNote={poolNote(t, 'hottest_month_high_2050_c', city.hottest_month_high_2050_c)}
-          />
-        )}
-      </div>
-      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.futureEstimatesDisclaimer}
-        {city.temp_2050_anomaly_low_emissions_c != null &&
-          ` ${t.lowEmissionsNote.replace('{n}', city.temp_2050_anomaly_low_emissions_c.toFixed(1))}`}
-        {(city.temp_2050_anomaly_low_emissions_c ?? 0) > city.temp_2050_anomaly_c && ` ${t.lowEmissionsWarmerNote}`}
-      </p>
-    </Section>
-  );
-
-  const placeMapContent = (
-    <div className="flex flex-col gap-3">
-      <UrbanSprawlMap key={city.id} city={city} isUnlocked guessCount={guessCount} t={t} />
-      <Section index={5} title={t.panel6Title}>
-        <div className="flex gap-3 rounded-md border border-[#FFB238]/30 bg-[#FFB238]/8 p-3">
-          <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[#FFB238]" />
-          <p className="text-sm leading-relaxed text-[#d4dbe1]">{isRevealed ? city.urban_fact : city.urban_fact_clue}</p>
-        </div>
-        {/* In Photo mode the photo is already the pinned baseline above —
-            never render it a second time here. */}
-        {!isPhotoMode && <CityPhoto city={city} spoilerSafe />}
-      </Section>
-    </div>
-  );
-
-  const bonusInsightContent = (
-    <Section index={6} title={t.clueTabBonusInsight}>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <MetricChip
-          label={t.gdpLabel}
-          value={(city.gdp_per_capita_ppp / 1000).toFixed(0)}
-          unit="k USD"
-          icon={<Landmark className="h-3.5 w-3.5" />}
-          grade={METRIC_GRADES.gdp(city.gdp_per_capita_ppp)} poolNote={poolNote(t, 'gdp_per_capita_ppp', city.gdp_per_capita_ppp)}
-        />
-        <MetricChip
-          label={t.coastalRiskLabel}
-          value={city.coastal_flood_risk}
-          icon={<Waves className="h-3.5 w-3.5" />}
-          grade={METRIC_GRADES.coastalRisk(city.coastal_flood_risk)}
-        />
-        {city.carbon_footprint_tco2e_capita != null && (
-          <MetricChip
-            label={t.carbonLabel}
-            value={city.carbon_footprint_tco2e_capita.toFixed(1)}
-            unit="t CO2e"
-            icon={<Flame className="h-3.5 w-3.5" />}
-            grade={METRIC_GRADES.carbonFootprint(city.carbon_footprint_tco2e_capita)} poolNote={poolNote(t, 'carbon_footprint_tco2e_capita', city.carbon_footprint_tco2e_capita)}
-          />
-        )}
-      </div>
-      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.estimatesNote}</p>
-      {(city.analogue_current || city.analogue_2050) && (
-        <div className="flex flex-col gap-1.5">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {city.analogue_current && (
-              <MetricChip
-                label={t.currentClimateTwin}
-                value={city.analogue_current.cityName}
-                subtext={`${city.analogue_current.country} · ${t.climateMatchLabel.replace('{n}', String(city.analogue_current.similarityPct))}`}
-                icon={<Globe className="h-3.5 w-3.5" />}
-              />
-            )}
-            {city.analogue_2050 && (
-              <MetricChip
-                label={t.futureClimateAnalogue}
-                value={city.analogue_2050.cityName}
-                subtext={`${city.analogue_2050.country} · ${t.climateMatchLabel.replace('{n}', String(city.analogue_2050.similarityPct))}`}
-                icon={<Globe2 className="h-3.5 w-3.5" />}
-              />
-            )}
-          </div>
-          <p className="text-[0.62rem] leading-relaxed text-[#6b7684]">{t.sourceAnalogues}</p>
-        </div>
-      )}
-      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.bonusInsightDisclaimer}</p>
-    </Section>
-  );
-
-  const CATEGORY_CONTENT: Record<ClueCategory, ReactNode> = {
-    climateAir: climateAirContent,
-    peopleEconomy: peopleEconomyContent,
-    mobilityForm: mobilityFormContent,
-    '2050Outlook': outlook2050Content,
-    placeMap: placeMapContent,
-    bonusInsight: bonusInsightContent,
+    ),
+    bonusInsight: <BonusInsightPanel city={city} t={t} />,
   };
 
   const activeContent = unlockedCategories.has(activeCategory) ? (

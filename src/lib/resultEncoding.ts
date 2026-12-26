@@ -1,3 +1,4 @@
+import { MAX_POINTS } from './climateRules';
 import { isDayAgnosticMode } from './gameLogic';
 import { scramble, unscramble } from './shareCode';
 import { GameMode } from './types';
@@ -19,6 +20,8 @@ import { GameMode } from './types';
  *   - dailyNumber: '0' when not applicable (unlimited/challenge/photo)
  *   - targetId / guessIdN: stable City.id strings, never array indices, so
  *     links never break as the city pool keeps growing
+ *
+ * A game with the climate rules ends in one more part, `.c{points}`.
  *
  * Win/loss is deliberately NOT stored in the encoding — callers derive it as
  * `guessIds.at(-1) === targetId`.
@@ -45,17 +48,21 @@ export interface DecodedResult {
   dailyNumber: number;
   targetId: string;
   guessIds: string[];
+  /** Points left, only set for a game with the climate rules. */
+  climatePoints?: number;
 }
 
 export function encodeResult(
   mode: GameMode,
   dailyNumber: number,
   targetId: string,
-  guessIds: string[]
+  guessIds: string[],
+  climatePoints?: number
 ): string {
   const modeChar = MODE_TO_CHAR[mode];
   const safeDailyNumber = isDayAgnosticMode(mode) ? 0 : dailyNumber;
-  return `v2.${scramble(`${modeChar}.${safeDailyNumber}.${targetId}.${guessIds.join('_')}`)}`;
+  const climatePart = climatePoints === undefined ? '' : `.c${climatePoints}`;
+  return `v2.${scramble(`${modeChar}.${safeDailyNumber}.${targetId}.${guessIds.join('_')}${climatePart}`)}`;
 }
 
 /**
@@ -74,9 +81,9 @@ export function decodeResult(encoded: string): DecodedResult | null {
   }
 
   const parts = encoded.split('.');
-  if (parts.length !== 5) return null;
+  if (parts.length !== 5 && parts.length !== 6) return null;
 
-  const [version, modeChar, dailyNumberStr, targetId, guessIdsStr] = parts;
+  const [version, modeChar, dailyNumberStr, targetId, guessIdsStr, climatePart] = parts;
   if (version !== 'v1') return null;
 
   const mode = CHAR_TO_MODE[modeChar];
@@ -91,5 +98,9 @@ export function decodeResult(encoded: string): DecodedResult | null {
   const guessIds = guessIdsStr.split('_').filter((id) => id.length > 0);
   if (guessIds.length === 0) return null;
 
-  return { mode, dailyNumber, targetId, guessIds };
+  if (climatePart === undefined) return { mode, dailyNumber, targetId, guessIds };
+  if (!/^c\d{1,3}$/.test(climatePart)) return null;
+  const climatePoints = Number(climatePart.slice(1));
+  if (climatePoints > MAX_POINTS) return null;
+  return { mode, dailyNumber, targetId, guessIds, climatePoints };
 }

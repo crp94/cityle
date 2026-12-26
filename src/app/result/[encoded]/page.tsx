@@ -58,7 +58,15 @@ export default async function ResultPage({ params }: ResultPageProps) {
   // player's localStorage, on a possibly different device) — English is a
   // deliberate, simple default rather than a partial/flashing i18n setup.
   const t = getTranslation('en');
-  const shareText = generateShareText(decoded.dailyNumber, guesses, won, decoded.mode);
+  const points = decoded.climatePoints;
+  const shareText = generateShareText(
+    decoded.dailyNumber,
+    guesses,
+    won,
+    decoded.mode,
+    undefined,
+    points === undefined ? undefined : { target: targetCity, points }
+  );
   const modeBadge = formatModeBadge(decoded);
   const hidden = resultHidesAnswer(decoded);
   const challengeHref = `/challenge/${encodeChallenge(targetCity.id)}`;
@@ -106,7 +114,13 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </pre>
         </div>
 
-        {!hidden && <RobinsonMap guesses={guesses} targetCity={targetCity} isGameOver t={t} />}
+        {!hidden && <RobinsonMap
+            guesses={guesses}
+            targetCity={targetCity}
+            isGameOver
+            rules={points === undefined ? 'classic' : 'climate'}
+            t={t}
+          />}
 
         <div className="flex flex-col gap-2 border-t border-white/8 pt-4 sm:flex-row">
           <Link

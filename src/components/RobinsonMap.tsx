@@ -1,18 +1,22 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { City, GuessResult } from '../lib/types';
+import { climateFeedback } from '../lib/climateRules';
+import { City, GuessResult, Rules } from '../lib/types';
 import { Translations } from '../lib/i18n';
 import { getCountryFlag } from '../lib/geo';
 import worldData from '../data/worldMapData.json';
 // @ts-expect-error d3-geo-projection lacks official types
 import { geoRobinson } from 'd3-geo-projection';
 import { Globe } from 'lucide-react';
+import { distanceBandText } from './ClimateGuesses';
 
 interface RobinsonMapProps {
   guesses: GuessResult[];
   targetCity?: City;
   isGameOver?: boolean;
+  /** The climate rules give no exact distance, so the map must not either. */
+  rules?: Rules;
   t: Translations;
 }
 
@@ -20,8 +24,12 @@ export const RobinsonMap: React.FC<RobinsonMapProps> = ({
   guesses,
   targetCity,
   isGameOver = false,
+  rules = 'classic',
   t,
 }) => {
+  const isClimate = rules === 'climate' && !!targetCity;
+  const closeness = (guess: GuessResult) =>
+    isClimate ? climateFeedback(guess.city, targetCity).matchPct : guess.closenessPct;
   const [hoveredGuess, setHoveredGuess] = useState<GuessResult | null>(null);
 
   // Initialize the exact d3 Robinson projection matching worldMapData.json (800 x 450)
@@ -158,7 +166,7 @@ export const RobinsonMap: React.FC<RobinsonMapProps> = ({
 
             const stroke = g.isCorrect
               ? '#10b981'
-              : g.closenessPct > 70
+              : closeness(g) > 70
               ? '#FFB238'
               : 'rgba(232,236,240,0.35)';
 
@@ -189,8 +197,8 @@ export const RobinsonMap: React.FC<RobinsonMapProps> = ({
             // Closeness color coding
             let pinColor = '#94a3b8';
             if (g.isCorrect) pinColor = '#10b981';
-            else if (g.closenessPct >= 75) pinColor = '#34D67E';
-            else if (g.closenessPct >= 50) pinColor = '#FFB238';
+            else if (closeness(g) >= 75) pinColor = '#34D67E';
+            else if (closeness(g) >= 50) pinColor = '#FFB238';
 
             return (
               <g
@@ -295,10 +303,12 @@ export const RobinsonMap: React.FC<RobinsonMapProps> = ({
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="text-[#FFB238]">
-                🧭 {hoveredGuess.distanceKm.toLocaleString()} km {hoveredGuess.bearingArrow}
+                {isClimate
+                  ? distanceBandText(climateFeedback(hoveredGuess.city, targetCity).distanceBand, t)
+                  : `🧭 ${hoveredGuess.distanceKm.toLocaleString()} km ${hoveredGuess.bearingArrow}`}
               </span>
               <span className="text-[#7d8b99]">
-                ({hoveredGuess.closenessPct}%)
+                ({closeness(hoveredGuess)}%)
               </span>
             </div>
           </div>

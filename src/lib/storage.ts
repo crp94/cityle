@@ -8,6 +8,7 @@ import {
   MarathonState,
   PlaylistState,
   UnlimitedStats,
+  Rules,
 } from './types';
 
 const DAILY_STATE_KEY = 'cityle_daily_state_v1';
@@ -20,7 +21,8 @@ const STATS_KEY = 'cityle_player_stats_v1';
 const ARCHIVE_STATE_KEY = 'cityle_archive_state_v1';
 const SETTINGS_KEY = 'cityle_settings_v1';
 const ACHIEVEMENTS_KEY = 'cityle_achievements_v1';
-const WELCOME_SEEN_KEY = 'cityle_welcome_seen_v1';
+// v1 was the welcome before the climate rules. Players who saw it get the new one once.
+const WELCOME_SEEN_KEY = 'cityle_welcome_seen_v2';
 const QUICKFIRE_BEST_SCORE_KEY = 'cityle_quickfire_best_v1';
 
 export function getSavedDailyState(dailyNumber: number): GameState | null {
@@ -477,10 +479,11 @@ export interface GameSettings {
   // shouldLoseLife() returns true for a guess; wiring that into actual
   // gameplay is a later integration step, not implemented here.
   livesMode: boolean;
+  rules: Rules;
 }
 
 function createDefaultSettings(): GameSettings {
-  return { difficulty: 'standard', livesMode: false };
+  return { difficulty: 'standard', livesMode: false, rules: 'climate' };
 }
 
 export function getSettings(): GameSettings {
@@ -491,7 +494,8 @@ export function getSettings(): GameSettings {
     const parsed = JSON.parse(raw);
     const difficulty: Difficulty = parsed?.difficulty === 'hard' ? 'hard' : 'standard';
     const livesMode: boolean = parsed?.livesMode === true;
-    return { difficulty, livesMode };
+    const rules: Rules = parsed?.rules === 'classic' ? 'classic' : 'climate';
+    return { difficulty, livesMode, rules };
   } catch {
     return createDefaultSettings();
   }

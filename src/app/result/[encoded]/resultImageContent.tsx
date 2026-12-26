@@ -27,6 +27,7 @@ import worldData from '../../../data/worldMapData.json';
 // @ts-expect-error d3-geo-projection lacks official types
 import { geoRobinson } from 'd3-geo-projection';
 import { assertNever } from '../../../lib/exhaustive';
+import { climateMatch, matchSquares, MAX_POINTS } from '../../../lib/climateRules';
 import { evaluateGuess } from '../../../lib/gameLogic';
 import { decodeResult, DecodedResult } from '../../../lib/resultEncoding';
 import { City, GuessResult } from '../../../lib/types';
@@ -108,7 +109,11 @@ const MISS = '#3a4451';
 
 // Same three-way tile logic generateShareText() uses per row (gameLogic.ts),
 // rebuilt without emoji — see file header comment.
-function rowTiles(g: GuessResult): string[] {
+function rowTiles(g: GuessResult, matchPct?: number): string[] {
+  if (matchPct !== undefined) {
+    const filled = matchSquares(matchPct);
+    return Array.from({ length: 5 }, (_, i) => (g.isCorrect ? GREEN : i < filled ? GOLD : MISS));
+  }
   if (g.isCorrect) return [GREEN, GREEN, GREEN];
   const continentTile = g.continentMatch ? (g.countryMatch ? GREEN : GOLD) : MISS;
   const popTile = g.populationComp.status === 'exact' ? GREEN : MISS;
@@ -123,15 +128,15 @@ function rowTiles(g: GuessResult): string[] {
 }
 
 // Mirrors RobinsonMap.tsx's pin/line closeness coloring exactly.
-function pinColor(g: GuessResult): string {
+function pinColor(g: GuessResult, closeness: number): string {
   if (g.isCorrect) return '#10b981';
-  if (g.closenessPct >= 75) return '#34D67E';
-  if (g.closenessPct >= 50) return '#FFB238';
+  if (closeness >= 75) return '#34D67E';
+  if (closeness >= 50) return '#FFB238';
   return '#94a3b8';
 }
-function lineColor(g: GuessResult): string {
+function lineColor(g: GuessResult, closeness: number): string {
   if (g.isCorrect) return '#10b981';
-  if (g.closenessPct > 70) return '#FFB238';
+  if (closeness > 70) return '#FFB238';
   return 'rgba(232,236,240,0.35)';
 }
 
@@ -140,6 +145,9 @@ const MAP_VIEW_HEIGHT = Math.round((MAP_VIEW_WIDTH * worldData.height) / worldDa
 
 export function buildResultLayout(resolved: ResolvedResult) {
   const { decoded, targetCity, guesses, won } = resolved;
+  const points = decoded.climatePoints;
+  const matchOf = (g: GuessResult) => (points === undefined ? undefined : climateMatch(g.city, targetCity));
+  const closenessOf = (g: GuessResult) => matchOf(g) ?? g.closenessPct;
 
   // Same exact projection setup as RobinsonMap.tsx, fit to worldMapData.json's
   // declared width/height, so the recomputed pins land in the same place a
@@ -216,14 +224,14 @@ export function buildResultLayout(resolved: ResolvedResult) {
             color: won ? '#3FD17C' : '#FF4D4D',
           }}
         >
-          {scoreText}
+          {won && points !== undefined ? `${scoreText} · ${points}/${MAX_POINTS} POINTS` : scoreText}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '6px' }}>
           {guesses.map((g, idx) => (
             <div key={`row-${g.city.id}-${idx}`} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <div style={{ display: 'flex', gap: '4px' }}>
-                {rowTiles(g).map((color, tileIdx) => (
+                {rowTiles(g, matchOf(g)).map((color, tileIdx) => (
                   <div
                     key={`tile-${idx}-${tileIdx}`}
                     style={{ display: 'flex', width: 15, height: 15, borderRadius: 3, backgroundColor: color }}
@@ -233,7 +241,9 @@ export function buildResultLayout(resolved: ResolvedResult) {
               <div style={{ display: 'flex', fontSize: 15, color: '#c5ced7' }}>
                 {g.isCorrect
                   ? 'SOLVED'
-                  : `${g.bearingCompass} · ${Math.round(g.distanceKm).toLocaleString()} km`}
+                  : points !== undefined
+                    ? `${matchOf(g)}% climate match`
+                    : `${g.bearingCompass} · ${Math.round(g.distanceKm).toLocaleString()} km`}
               </div>
             </div>
           ))}
@@ -279,7 +289,7 @@ export function buildResultLayout(resolved: ResolvedResult) {
                   y1={prev.coords[1]}
                   x2={point.coords[0]}
                   y2={point.coords[1]}
-                  stroke={lineColor(point.g)}
+                  stroke={lineColor(point.g, closenessOf(point.g))}
                   strokeWidth={1.5}
                   strokeDasharray="3 3"
                   opacity={0.8}
@@ -294,7 +304,7 @@ export function buildResultLayout(resolved: ResolvedResult) {
                 cy={point.coords[1]}
                 r={6}
                 fill="#0A0C10"
-                stroke={pinColor(point.g)}
+                stroke={pinColor(point.g, closenessOf(point.g))}
                 strokeWidth={2.2}
               />
             ))}

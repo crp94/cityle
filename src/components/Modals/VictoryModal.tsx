@@ -8,11 +8,12 @@ import { SITE_URL } from '../../lib/siteUrl';
 import { encodeChallenge } from '../../lib/challengeCode';
 import { generateShareText } from '../../lib/gameLogic';
 import { getCountryFlag } from '../../lib/geo';
-import { Translations } from '../../lib/i18n';
+import { Locale, Translations } from '../../lib/i18n';
 import { encodeResult } from '../../lib/resultEncoding';
-import { City, GameMode, GuessResult } from '../../lib/types';
+import { City, GameMode, GuessResult, Rules } from '../../lib/types';
 import { useDialogA11y } from '../../lib/useDialogA11y';
 import { RobinsonMap } from '../RobinsonMap';
+import { TodayAnd2050 } from '../TodayAnd2050';
 
 type ShareStatus = 'idle' | 'copied' | 'shared' | 'error';
 
@@ -35,6 +36,10 @@ interface VictoryModalProps {
    * (or 0) falls back to the plain loss subline.
    */
   streakBeforeLoss?: number;
+  rules: Rules;
+  /** What the win is worth under the climate rules. */
+  points: number;
+  locale: Locale;
   t: Translations;
 }
 
@@ -60,6 +65,9 @@ export const VictoryModal = ({
   onPlayNextUnlimited,
   newlyUnlockedBadges,
   streakBeforeLoss,
+  rules,
+  points,
+  locale,
   t,
 }: VictoryModalProps) => {
   const [shareStatus, setShareStatus] = useState<ShareStatus>('idle');
@@ -70,16 +78,31 @@ export const VictoryModal = ({
   const dialogRef = useDialogA11y<HTMLDivElement>(isOpen, onClose);
 
   const shareText = useMemo(
-    () => generateShareText(dailyNumber, guesses, won, mode),
-    [dailyNumber, guesses, won, mode]
+    () =>
+      generateShareText(
+        dailyNumber,
+        guesses,
+        won,
+        mode,
+        undefined,
+        rules === 'climate' ? { target: targetCity, points } : undefined
+      ),
+    [dailyNumber, guesses, won, mode, rules, targetCity, points]
   );
 
   // `guesses[].city.id` and `targetCity.id` are already real, ordered city
   // ids straight from props — no additional data needed from GameApp to
   // build either link (see resultEncoding.ts / challengeCode.ts formats).
   const resultEncoded = useMemo(
-    () => encodeResult(mode, dailyNumber, targetCity.id, guesses.map((g) => g.city.id)),
-    [mode, dailyNumber, targetCity, guesses]
+    () =>
+      encodeResult(
+        mode,
+        dailyNumber,
+        targetCity.id,
+        guesses.map((g) => g.city.id),
+        rules === 'climate' ? points : undefined
+      ),
+    [mode, dailyNumber, targetCity, guesses, rules, points]
   );
   const challengeCode = useMemo(() => encodeChallenge(targetCity.id), [targetCity]);
 
@@ -209,11 +232,14 @@ export const VictoryModal = ({
           <p className="mt-2 text-sm leading-relaxed text-[#c8d0d8] sm:text-base">{ladderSubline}</p>
           <p className="mt-3 text-lg font-semibold text-[#F4F6F8]">
             {getCountryFlag(targetCity.countryCode)} {targetCity.name}
+            {rules === 'climate' && won && <span className="text-[#3FD17C]"> · {t.pointsCount.replace('{n}', String(points))}</span>}
           </p>
           <p className="mt-1 text-sm text-[#9aa7b3]">
             {targetCity.country} · {targetCity.continent} · {won ? t.solvedInGuesses.replace('{n}', String(guesses.length)) : t.completedAttempts.replace('{n}', String(guesses.length))}
           </p>
         </div>
+
+        <TodayAnd2050 city={targetCity} locale={locale} t={t} />
 
         {targetCity.image_url && (
           <div className="rounded-md border border-white/10 bg-[#090d12] p-3">

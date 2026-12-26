@@ -15,7 +15,7 @@ interface WelcomeModalProps {
  * once per browser — see storage.ts's hasSeenWelcome/markWelcomeSeen and the
  * mount effect in GameApp.tsx — and reachable afterward via a link in
  * HelpModal. Deliberately scoped to the core Daily mechanic only: the goal,
- * guess feedback, and the "Choose Your Clue" token economy. Every other
+ * guess feedback, the points, and where the classic rules are. Every other
  * mode/feature (Atlas, Almanac, Marathon, Playlists, Photo, Hard Mode,
  * Lives, Archive, Challenge links) stays undiscovered on purpose — do not
  * add mentions of them here.
@@ -35,8 +35,9 @@ export const WelcomeModal = ({ isOpen, onClose, t }: WelcomeModalProps) => {
 
         <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#c2cbd3]">
           <p>{t.welcomeIntro}</p>
-          <p>{t.welcomeGuessFeedback}</p>
-          <p>{t.welcomeClueMechanic}</p>
+          <p>{t.welcomeStripes}</p>
+          <p>{t.welcomePoints}</p>
+          <p>{t.welcomeClassic}</p>
         </div>
 
         <button
