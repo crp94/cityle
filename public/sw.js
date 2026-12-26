@@ -28,7 +28,7 @@
  *    but if the network fails (offline), fall back to whatever was last
  *    cached for that URL so the app still opens offline after a first
  *    visit, showing the last successfully-loaded state.
- *  - Third-party CARTO map tiles (*.basemaps.cartocdn.com) are explicitly
+ *  - Third-party OpenFreeMap tiles (tiles.openfreemap.org) are explicitly
  *    NOT intercepted or cached — they're left to fail/fetch normally, so
  *    the map background simply won't render offline. That's an accepted,
  *    documented limitation, not a bug.
@@ -62,7 +62,7 @@ const PRECACHE_URLS = [
   '/favicon.ico',
 ];
 
-const THIRD_PARTY_HOSTS_TO_SKIP = ['basemaps.cartocdn.com'];
+const THIRD_PARTY_HOSTS_TO_SKIP = ['tiles.openfreemap.org'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

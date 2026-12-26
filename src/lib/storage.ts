@@ -301,8 +301,10 @@ export function recordDailyResult(
   todayStr: string
 ): GameStats {
   const stats = getPlayerStats();
-  if (stats.lastPlayedDate === todayStr) {
-    return stats; // Already recorded for today
+  // `todayStr` is the puzzle's own date. ISO dates sort as text, so this also
+  // ignores a puzzle older than the last one recorded.
+  if (stats.lastPlayedDate && stats.lastPlayedDate >= todayStr) {
+    return stats;
   }
 
   const previousDate = new Date(`${todayStr}T00:00:00Z`);
@@ -352,6 +354,20 @@ export function recordUnlimitedResult(won: boolean, guessCount: number): GameSta
 
   persistStats(stats);
   return stats;
+}
+
+/**
+ * The daily streak as it stands on `todayStr` (UTC, YYYY-MM-DD). The stored value
+ * only changes when a daily is finished, so a streak broken by missed days has to
+ * be worked out when it is shown.
+ */
+export function getLiveStreak(
+  stats: Pick<GameStats, 'currentStreak' | 'lastPlayedDate'>,
+  todayStr: string
+): number {
+  if (!stats.lastPlayedDate) return stats.currentStreak;
+  const missedMs = Date.parse(todayStr) - Date.parse(stats.lastPlayedDate);
+  return missedMs > 24 * 60 * 60 * 1000 ? 0 : stats.currentStreak;
 }
 
 // --- Daily Archive (4.2) ---------------------------------------------------
@@ -423,6 +439,27 @@ export function saveArchiveState(state: GameState): void {
     trySetArchiveMap(map);
   } catch (err) {
     console.error('Failed to save archive state to localStorage', err);
+  }
+}
+
+/**
+ * Copies a finished daily into the archive, so its day shows as played there.
+ * Never replaces an entry that already exists.
+ */
+export function archiveFinishedDaily(state: GameState): void {
+  if (state.mode !== 'daily' || state.status === 'playing') return;
+  if (getArchiveState(state.dailyNumber)) return;
+  saveArchiveState({ ...state, mode: 'archive' });
+}
+
+/** The daily in the single daily slot, whichever day it belongs to. */
+export function getLastSavedDaily(): GameState | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(DAILY_STATE_KEY);
+    return raw ? (JSON.parse(raw) as GameState) : null;
+  } catch {
+    return null;
   }
 }
 

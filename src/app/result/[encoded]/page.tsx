@@ -7,6 +7,7 @@ import { encodeChallenge } from '../../../lib/challengeCode';
 import { generateShareText } from '../../../lib/gameLogic';
 import { getCountryFlag } from '../../../lib/geo';
 import { getTranslation } from '../../../lib/i18n';
+import { resultHidesAnswer } from '../../../lib/spoilers';
 import { formatModeBadge, resolveResult } from './resultImageContent';
 
 interface ResultPageProps {
@@ -26,8 +27,14 @@ export async function generateMetadata({ params }: ResultPageProps): Promise<Met
 
   const { targetCity, guesses, won } = resolved;
   const scoreText = won ? `${guesses.length}/6` : 'X/6';
-  const title = `${won ? 'Solved' : 'Missed'} ${targetCity.name} in ${scoreText} — Cityle`;
-  const description = `Can you find ${targetCity.name} faster? Play Cityle, the daily city-guessing game built on real climate and urban data.`;
+  const hidden = resultHidesAnswer(resolved.decoded);
+  const badge = formatModeBadge(resolved.decoded);
+  const title = hidden
+    ? `${won ? 'Solved' : 'Missed'} ${badge} in ${scoreText} — Cityle`
+    : `${won ? 'Solved' : 'Missed'} ${targetCity.name} in ${scoreText} — Cityle`;
+  const description = hidden
+    ? 'Can you find the city faster? Play Cityle, the daily game of guessing a city from its climate and urban data.'
+    : `Can you find ${targetCity.name} faster? Play Cityle, the daily game of guessing a city from its climate and urban data.`;
 
   return {
     title,
@@ -53,6 +60,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
   const t = getTranslation('en');
   const shareText = generateShareText(decoded.dailyNumber, guesses, won, decoded.mode);
   const modeBadge = formatModeBadge(decoded);
+  const hidden = resultHidesAnswer(decoded);
   const challengeHref = `/challenge/${encodeChallenge(targetCity.id)}`;
 
   return (
@@ -73,13 +81,22 @@ export default async function ResultPage({ params }: ResultPageProps) {
           >
             {won ? 'SOLVED IT.' : 'NOT TODAY.'}
           </h1>
-          <p className="mt-3 text-lg font-semibold text-[#F4F6F8]">
-            {getCountryFlag(targetCity.countryCode)} {targetCity.name}
-          </p>
-          <p className="mt-1 text-sm text-[#9aa7b3]">
-            {targetCity.country} · {targetCity.continent} ·{' '}
-            {won ? `Solved in ${guesses.length}/6 guesses` : 'Revealed after 6 attempts'}
-          </p>
+          {hidden ? (
+            <p className="mt-3 text-sm text-[#9aa7b3]">
+              {won ? `Solved in ${guesses.length}/6 guesses.` : `Not found in ${guesses.length} guesses.`} The city stays
+              hidden here so you can still play it.
+            </p>
+          ) : (
+            <>
+              <p className="mt-3 text-lg font-semibold text-[#F4F6F8]">
+                {getCountryFlag(targetCity.countryCode)} {targetCity.name}
+              </p>
+              <p className="mt-1 text-sm text-[#9aa7b3]">
+                {targetCity.country} · {targetCity.continent} ·{' '}
+                {won ? `Solved in ${guesses.length}/6 guesses` : `Revealed after ${guesses.length} guesses`}
+              </p>
+            </>
+          )}
         </div>
 
         <div className="nothing-widget p-3 sm:p-4">
@@ -89,11 +106,14 @@ export default async function ResultPage({ params }: ResultPageProps) {
           </pre>
         </div>
 
-        <RobinsonMap guesses={guesses} targetCity={targetCity} isGameOver t={t} />
+        {!hidden && <RobinsonMap guesses={guesses} targetCity={targetCity} isGameOver t={t} />}
 
         <div className="flex flex-col gap-2 border-t border-white/8 pt-4 sm:flex-row">
-          <Link href="/" className="nothing-button flex items-center justify-center gap-2 bg-[#3FD17C] text-[#0A0C10] hover:bg-[#3FD17C]/85">
-            <Trophy className="h-4 w-4" /> Play Cityle
+          <Link
+            href={hidden && decoded.mode === 'challenge' ? challengeHref : '/'}
+            className="nothing-button flex items-center justify-center gap-2 bg-[#3FD17C] text-[#0A0C10] hover:bg-[#3FD17C]/85"
+          >
+            <Trophy className="h-4 w-4" /> {hidden ? 'Play this city' : 'Play Cityle'}
           </Link>
           <Link
             href={challengeHref}

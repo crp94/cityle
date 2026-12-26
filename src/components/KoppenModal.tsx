@@ -30,7 +30,7 @@ export const KoppenModal: React.FC<KoppenModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="koppen-title" className="relative w-full max-w-lg rounded-lg border border-[rgba(232,236,240,0.18)] bg-[#10141C] text-[#F4F6F8] shadow-2xl p-5 sm:p-6 flex flex-col gap-4 font-mono">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="koppen-title" className="relative w-full max-w-lg rounded-lg border border-[rgba(232,236,240,0.18)] bg-[#10141C] text-[#F4F6F8] shadow-2xl p-5 sm:p-6 flex max-h-[92dvh] flex-col gap-4 overflow-y-auto font-mono">
         {/* Close Button */}
         <button
           onClick={onClose}

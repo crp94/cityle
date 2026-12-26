@@ -1,4 +1,5 @@
 import { isDayAgnosticMode } from './gameLogic';
+import { scramble, unscramble } from './shareCode';
 import { GameMode } from './types';
 
 /**
@@ -54,7 +55,7 @@ export function encodeResult(
 ): string {
   const modeChar = MODE_TO_CHAR[mode];
   const safeDailyNumber = isDayAgnosticMode(mode) ? 0 : dailyNumber;
-  return `v1.${modeChar}.${safeDailyNumber}.${targetId}.${guessIds.join('_')}`;
+  return `v2.${scramble(`${modeChar}.${safeDailyNumber}.${targetId}.${guessIds.join('_')}`)}`;
 }
 
 /**
@@ -64,6 +65,13 @@ export function encodeResult(
  */
 export function decodeResult(encoded: string): DecodedResult | null {
   if (typeof encoded !== 'string' || encoded.length === 0) return null;
+
+  // v2 is the v1 body scrambled, so that a link does not show the answer.
+  // v1 links are already out there and keep working.
+  if (encoded.startsWith('v2.')) {
+    const body = unscramble(encoded.slice(3));
+    return body ? decodeResult(`v1.${body}`) : null;
+  }
 
   const parts = encoded.split('.');
   if (parts.length !== 5) return null;

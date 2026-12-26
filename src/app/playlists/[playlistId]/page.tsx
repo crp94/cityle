@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { track } from '@vercel/analytics';
 import { Check, ImageIcon, RotateCw, Share2, Trophy, X } from 'lucide-react';
 import citiesData from '../../../data/curated-cities.json';
+import { RoundReveal } from '../../../components/RoundReveal';
 import { MarathonRound } from '../../../components/MarathonRound';
 import { createDefaultAchievementsState, evaluateAchievements } from '../../../lib/achievements';
 import { getCountryFlag } from '../../../lib/geo';
@@ -25,7 +26,7 @@ import {
   saveAchievementsState,
   savePlaylistState,
 } from '../../../lib/storage';
-import { City, Difficulty, GameStats, GuessResult, PlaylistState } from '../../../lib/types';
+import { City, Difficulty, GameStats, GuessResult, PlaylistState, RoundProgress } from '../../../lib/types';
 
 const cities = citiesData as City[];
 
@@ -317,6 +318,11 @@ export default function PlaylistPlayPage({
   // it just plays out whatever the player's current global difficulty
   // setting is, consistently across every round of a single run.
   const [difficulty, setDifficulty] = useState<Difficulty>('standard');
+  // Nothing that depends on today's date or on saved progress renders before this is true:
+  // the server's HTML may be older than the current puzzle.
+  const [isReady, setIsReady] = useState(false);
+  // The round just finished, while its answer is on screen.
+  const [finishedRound, setFinishedRound] = useState<{ city: City; guesses: GuessResult[]; won: boolean } | null>(null);
   const [stats, setStats] = useState<GameStats>(() => createDefaultStats());
   const [achievements, setAchievements] = useState(() => createDefaultAchievementsState());
   const [shareStatus, setShareStatus] = useState<ShareStatus>('idle');
@@ -348,6 +354,7 @@ export default function PlaylistPlayPage({
       // the same post-mount correction every other localStorage-derived
       // value in this effect gets.
       setDifficulty(getSettings().difficulty);
+      setIsReady(true);
     });
     return () => cancelAnimationFrame(frame);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -388,6 +395,13 @@ export default function PlaylistPlayPage({
     });
   }, [playlist, playlistState]);
 
+  function handleRoundProgress(inProgress: RoundProgress) {
+    if (!playlist || !playlistState) return;
+    const next = { ...playlistState, inProgress };
+    setPlaylistState(next);
+    savePlaylistState(playlist.id, next);
+  }
+
   function handleRoundComplete(result: { guesses: GuessResult[]; guessesUsed: number; won: boolean }) {
     if (!playlist || !playlistState || !currentCity) return;
 
@@ -404,10 +418,12 @@ export default function PlaylistPlayPage({
       roundResults: updatedResults,
       currentIndex: isLastRound ? playlistState.currentIndex : playlistState.currentIndex + 1,
       status: isLastRound ? 'complete' : 'playing',
+      inProgress: undefined,
     };
 
     setPlaylistState(nextState);
     savePlaylistState(playlist.id, nextState);
+    setFinishedRound({ city: currentCity, guesses: result.guesses, won: result.won });
 
     // Playlist rounds never call recordDailyResult/recordUnlimitedResult —
     // mirrors Marathon/Archive/Challenge's existing exclusion from Daily/
@@ -531,7 +547,7 @@ export default function PlaylistPlayPage({
             </div>
           </div>
           <p className="max-w-2xl text-sm leading-relaxed text-[#8f9dac]">{playlist.blurb}</p>
-          {playlistState && playlistState.status === 'playing' && currentCity && (
+          {isReady && !finishedRound && playlistState?.status === 'playing' && currentCity && (
             <div className="mt-1 flex items-center gap-3">
               <span className="stamp text-[#3FD17C]">
                 {t.marathonRoundProgress
@@ -545,7 +561,16 @@ export default function PlaylistPlayPage({
       </header>
 
       <main className="mx-auto w-full max-w-6xl px-3 py-4 sm:px-5 sm:py-6">
-        {playlistState && playlistState.status === 'complete' ? (
+        {finishedRound ? (
+          <RoundReveal
+            key={finishedRound.city.id}
+            {...finishedRound}
+            maxGuesses={MARATHON_MAX_GUESSES_PER_ROUND}
+            isLastRound={playlistState?.status === 'complete'}
+            onNext={() => setFinishedRound(null)}
+            t={t}
+          />
+        ) : isReady && playlistState?.status === 'complete' ? (
           <PlaylistSummary
             playlist={playlist}
             playlistState={playlistState}
@@ -556,13 +581,15 @@ export default function PlaylistPlayPage({
             resultShareStatus={resultShareStatus}
             onShareResult={handleShareResult}
           />
-        ) : currentCity ? (
+        ) : isReady && playlistState && currentCity ? (
           <MarathonRound
             key={currentCity.id}
             city={currentCity}
             cities={cities}
             difficulty={difficulty}
             maxGuesses={MARATHON_MAX_GUESSES_PER_ROUND}
+            initialProgress={playlistState.inProgress?.targetCityId === currentCity.id ? playlistState.inProgress : undefined}
+            onProgress={handleRoundProgress}
             onRoundComplete={handleRoundComplete}
             t={t}
             locale={locale}

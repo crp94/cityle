@@ -51,6 +51,17 @@ export interface Translations {
   objectiveText: string;
   clueUnlocks: string;
   clueStart: string;
+  searchNoMatch: string;
+  livesLeft: string;
+  nextRoundCta: string;
+  finishRunCta: string;
+  roundAnswerLabel: string;
+  higherThanPool: string;
+  helpFreeClue: string;
+  helpTokenClue: string;
+  helpLastClue: string;
+  helpTokenIntro: string;
+  mapUnavailable: string;
   clueG1: string;
   clueG2: string;
   clueG3: string;
@@ -564,7 +575,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     cityIdentified: 'CITY LOCKED IN.',
     mysteryRevealed: "OUT OF GUESSES. HERE'S THE CITY.",
     solvedInGuesses: 'Solved in {n}/6 guesses',
-    completedAttempts: 'Completed all 6 attempts',
+    completedAttempts: 'Not found after {n} guesses',
     planningFact: 'Planning Fact',
     shareGrid: 'SHARE SCORE GRID',
     shareResultCard: 'SHARE RESULT',
@@ -583,12 +594,23 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     howToPlay: 'How to Play',
     objectiveText: 'Identify the mystery global city in 6 attempts using its climate trajectories, air quality telemetry, economics, demographics, and urban form.',
     clueUnlocks: 'PROGRESSIVE CLUE UNLOCKS',
+    searchNoMatch: "No cities match “{query}”.",
+    livesLeft: "Lives left: {n}",
+    nextRoundCta: "Next city",
+    finishRunCta: "See final score",
+    roundAnswerLabel: "The city was",
+    higherThanPool: "Higher than {n}% of cities",
+    helpFreeClue: "Free from the start",
+    helpTokenClue: "1 token",
+    helpLastClue: "Last guess only",
+    helpTokenIntro: "Each guess earns one token. Spend it on any clue you like, or save it.",
+    mapUnavailable: 'The map could not load. Check your connection and reopen this clue.',
     clueStart: 'Climate & Air Baseline (Köppen, Temp, Rain, PM2.5, Elevation, Climatogram)',
     clueG1: 'People & Inequality (Population, Density, Gini, Age)',
     clueG2: 'Mobility, Care & Shared Infrastructure',
     clueG3: '2050 Climate Projections & Future Analogue',
     clueG4: 'Label-Free Street Map & Urban Footprint',
-    clueG5: 'Curated Urban Planning Clue (Geography / historic trivia)',
+    clueG5: 'Bonus Insight (Income, Flood Risk, Climate Twins)',
     tilesAndDirection: 'FEEDBACK TILES & DIRECTION',
     exactTileDesc: 'Value is within ±10-15% of the mystery city.',
     sameGroupTileDesc: 'Same continent or Köppen climate group (e.g. Temperate C).',
@@ -731,7 +753,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     dataStatusP2: 'Population figures use metropolitan or functional urban-area definitions, not a single harmonized census series.',
     dataStatusP3: "Scientific citations shaped the schema and plausible ranges but certify no single figure — don't use Cityle for research, policy, health, investment or planning.",
     referencesAndAttribution: 'References and map attribution',
-    osmCartoAttribution: 'The Guess 4 basemap uses © OpenStreetMap contributors and © CARTO. It is a label-free street map, not satellite imagery.',
+    osmCartoAttribution: 'The street map uses OpenFreeMap tiles (© OpenMapTiles, data from OpenStreetMap). It is a label-free street map, not satellite imagery.',
     whoTransportGuidance: 'WHO urban transport guidance',
 
     // Dossier & Page Layout
@@ -787,7 +809,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     badgeContinentalHopName: 'Continental Hop',
     badgeContinentalHopDesc: 'Win at least once with a target city on each of the 6 continents.',
     badgeClimateCartographerName: 'Climate Cartographer',
-    badgeClimateCartographerDesc: 'Win at least once in each of the 5 Köppen climate groups (A–E).',
+    badgeClimateCartographerDesc: 'Win at least once in each of the pool’s 4 Köppen climate groups (A–D).',
     badgeFirstGuessAceName: 'First-Guess Ace',
     badgeFirstGuessAceDesc: 'Identify the mystery city correctly on your very first guess.',
     badgeStreakKeeperName: 'Streak Keeper',
@@ -868,7 +890,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     winHeadline6: 'PHEW.',
     winSubline6: 'Last guess. Heart rate: elevated. City: identified.',
     lossHeadline: 'NO DICE.',
-    lossSubline: "Six guesses, zero hits. Here's the city — go see what you missed.",
+    lossSubline: 'No luck this time. Here’s the city: go see what you missed.',
     lossStreakSubline: "That's a {n}-day streak gone. New one starts the second you hit play.",
 
     // Comparison Matrix near-miss
@@ -963,9 +985,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     timeMachinePageTitle: 'Climate Time Machine',
     timeMachineIntro: 'Every city already has a projected 2050 climate — we fast-forward one at random.',
     timeMachineHookTitle: 'In 2050, somewhere on Earth, the climate will feel like this.',
-    timeMachineHookSubtitle: 'Which real city feels like that right now?',
+    timeMachineHookSubtitle: 'Which city is this forecast for?',
     timeMachineProjectedTempLabel: '2050 Projected Temp',
-    timeMachineRevealIntro: 'The real city living that future today:',
+    timeMachineRevealIntro: 'This is the projected climate of:',
     timeMachinePlayAgain: 'Play Again',
     timeMachineLoading: 'Fast-forwarding a random city to 2050…',
     timeMachineRelatedLabel: 'Try next:',
@@ -1037,7 +1059,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     cityIdentified: 'CIUDAD LOCALIZADA.',
     mysteryRevealed: 'SIN INTENTOS. AQUÍ TIENES LA CIUDAD.',
     solvedInGuesses: 'Resuelto en {n}/6 intentos',
-    completedAttempts: 'Completados los 6 intentos',
+    completedAttempts: 'No encontrada tras {n} intentos',
     planningFact: 'Dato Urbanístico',
     shareGrid: 'COMPARTIR RESULTADOS',
     shareResultCard: 'COMPARTIR RESULTADO',
@@ -1056,12 +1078,23 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     howToPlay: 'Cómo Jugar',
     objectiveText: 'Adivina la ciudad global misteriosa en 6 intentos usando sus trayectorias climáticas, calidad del aire, economía, demografía y forma urbana.',
     clueUnlocks: 'DESBLOQUEO PROGRESIVO DE PISTAS',
+    searchNoMatch: "Ninguna ciudad coincide con «{query}».",
+    livesLeft: "Vidas restantes: {n}",
+    nextRoundCta: "Siguiente ciudad",
+    finishRunCta: "Ver puntuación final",
+    roundAnswerLabel: "La ciudad era",
+    higherThanPool: "Más alto que el {n}% de ciudades",
+    helpFreeClue: "Gratis desde el principio",
+    helpTokenClue: "1 token",
+    helpLastClue: "Solo en el último intento",
+    helpTokenIntro: "Cada intento te da un token. Gástalo en la pista que quieras o guárdalo.",
+    mapUnavailable: 'No se pudo cargar el mapa. Comprueba tu conexión y vuelve a abrir esta pista.',
     clueStart: 'Base Climática y Aire (Köppen, Temp, Lluvia, PM2.5, Elevación, Climograma)',
     clueG1: 'Personas y Desigualdad (Población, Densidad, Gini, Edad)',
     clueG2: 'Movilidad, Cuidados e Infraestructura Compartida',
     clueG3: 'Proyecciones 2050 y Ciudad Análoga 2050',
     clueG4: 'Mapa Urbano sin Etiquetas',
-    clueG5: 'Pista de Planificación Urbana (Geografía / historia urbana)',
+    clueG5: 'Dato extra (renta, riesgo de inundación, ciudades gemelas en clima)',
     tilesAndDirection: 'CASILLAS Y DIRECCIÓN',
     exactTileDesc: 'El valor está dentro del ±10-15% de la ciudad misteriosa.',
     sameGroupTileDesc: 'Mismo continente o grupo climático Köppen (ej. Templado C).',
@@ -1204,7 +1237,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     dataStatusP2: 'Las cifras de población usan definiciones de área metropolitana o funcional, con años de referencia variables: son comparaciones orientativas.',
     dataStatusP3: 'Las citas científicas dieron forma al esquema y sus rangos plausibles, pero no certifican ninguna cifra—no uses Cityle para investigación, políticas públicas, salud, inversión ni planificación.',
     referencesAndAttribution: 'Referencias y atribución cartográfica',
-    osmCartoAttribution: 'El mapa base del Intento 4 utiliza © OpenStreetMap contributors y © CARTO. Es un mapa viario mudo, no fotografía satelital.',
+    osmCartoAttribution: 'El mapa de calles usa teselas de OpenFreeMap (© OpenMapTiles, datos de OpenStreetMap). Es un mapa viario mudo, no fotografía satelital.',
     whoTransportGuidance: 'Guía de transporte urbano saludable de la OMS',
 
     // Dossier & Page Layout
@@ -1260,7 +1293,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     badgeContinentalHopName: 'Salto Continental',
     badgeContinentalHopDesc: 'Gana al menos una vez con una ciudad objetivo en cada uno de los 6 continentes.',
     badgeClimateCartographerName: 'Cartógrafo Climático',
-    badgeClimateCartographerDesc: 'Gana al menos una vez en cada uno de los 5 grupos climáticos Köppen (A-E).',
+    badgeClimateCartographerDesc: 'Gana al menos una vez en cada uno de los 4 grupos climáticos Köppen del juego (A-D).',
     badgeFirstGuessAceName: 'As al Primer Intento',
     badgeFirstGuessAceDesc: 'Acierta la ciudad misteriosa a la primera.',
     badgeStreakKeeperName: 'Guardián de la Racha',
@@ -1341,7 +1374,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     winHeadline6: 'UF.',
     winSubline6: 'Último intento. Pulso a mil. Ciudad identificada.',
     lossHeadline: 'NADA.',
-    lossSubline: 'Seis intentos, cero aciertos. Aquí tienes la ciudad—a ver qué se te escapó.',
+    lossSubline: 'Esta vez no ha habido suerte. Aquí tienes la ciudad: mira lo que te has perdido.',
     lossStreakSubline: 'Se te fue una racha de {n} días. La próxima empieza en cuanto le des a jugar.',
 
     // Comparativa: casi acierto
@@ -1436,9 +1469,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     timeMachinePageTitle: 'Máquina del Tiempo Climática',
     timeMachineIntro: 'Cada ciudad ya tiene un clima proyectado para 2050 — adelantamos una al azar.',
     timeMachineHookTitle: 'En 2050, en algún lugar del mundo, el clima se sentirá así.',
-    timeMachineHookSubtitle: '¿Qué ciudad real se siente así ahora mismo?',
+    timeMachineHookSubtitle: '¿De qué ciudad es esta proyección?',
     timeMachineProjectedTempLabel: 'Temp. Proyectada 2050',
-    timeMachineRevealIntro: 'La ciudad real que ya vive ese futuro:',
+    timeMachineRevealIntro: 'Este es el clima proyectado de:',
     timeMachinePlayAgain: 'Jugar de Nuevo',
     timeMachineLoading: 'Adelantando una ciudad al azar hasta 2050…',
     timeMachineRelatedLabel: 'Prueba después:',
@@ -1510,7 +1543,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     cityIdentified: 'CITTÀ INDIVIDUATA.',
     mysteryRevealed: 'TENTATIVI FINITI. ECCO LA CITTÀ.',
     solvedInGuesses: 'Risolto in {n}/6 tentativi',
-    completedAttempts: 'Completati tutti i 6 tentativi',
+    completedAttempts: 'Non trovata dopo {n} tentativi',
     planningFact: 'Dato Urbanistico',
     shareGrid: 'CONDIVIDI RISULTATO',
     shareResultCard: 'CONDIVIDI SCHEDA RISULTATO',
@@ -1529,12 +1562,23 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     howToPlay: 'Come Giocare',
     objectiveText: 'Indovina la città misteriosa in 6 tentativi utilizzando traiettorie climatiche, qualità dell\'aria, economia, demografia e forma urbana.',
     clueUnlocks: 'SBLOCCO PROGRESSIVO DEGLI INDIZI',
+    searchNoMatch: "Nessuna città corrisponde a «{query}».",
+    livesLeft: "Vite rimaste: {n}",
+    nextRoundCta: "Prossima città",
+    finishRunCta: "Vedi punteggio finale",
+    roundAnswerLabel: "La città era",
+    higherThanPool: "Più alto del {n}% delle città",
+    helpFreeClue: "Gratis dall'inizio",
+    helpTokenClue: "1 token",
+    helpLastClue: "Solo all'ultimo tentativo",
+    helpTokenIntro: "Ogni tentativo ti dà un token. Spendilo per l'indizio che vuoi o conservalo.",
+    mapUnavailable: 'Impossibile caricare la mappa. Controlla la connessione e riapri questo indizio.',
     clueStart: 'Base Climatica e Aria (Köppen, Temp, Pioggia, PM2.5, Elevazione, Climogramma)',
     clueG1: 'Persone e Disuguaglianza (Popolazione, Densità, Gini, Età)',
     clueG2: 'Mobilità, Cura e Infrastrutture Condivise',
     clueG3: 'Proiezioni 2050 e Città Analoga 2050',
     clueG4: 'Mappa Urbana Senza Etichette',
-    clueG5: 'Curiosità Urbanistica e Geografica',
+    clueG5: 'Approfondimento extra (reddito, rischio alluvioni, città gemelle nel clima)',
     tilesAndDirection: 'CASELLE E DIREZIONE',
     exactTileDesc: 'Il valore rientra nel ±10-15% della città misteriosa.',
     sameGroupTileDesc: 'Stesso continente o gruppo climatico Köppen (es. Temperato C).',
@@ -1677,7 +1721,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     dataStatusP2: 'I dati sulla popolazione usano definizioni di area metropolitana o funzionale, con anni di riferimento variabili.',
     dataStatusP3: "Le citazioni scientifiche hanno dato forma allo schema e agli intervalli plausibili, ma non certificano nessuna cifra—non usare Cityle per ricerca, politiche pubbliche, salute, investimenti o pianificazione.",
     referencesAndAttribution: 'Riferimenti e attribuzione cartografica',
-    osmCartoAttribution: 'La mappa di sfondo del Tentativo 4 usa dati © OpenStreetMap contributors e © CARTO. È una mappa stradale senza etichette, non una foto satellitare.',
+    osmCartoAttribution: 'La mappa stradale usa tasselli OpenFreeMap (© OpenMapTiles, dati OpenStreetMap). È una mappa stradale senza etichette, non una foto satellitare.',
     whoTransportGuidance: 'Linee guida OMS sui trasporti urbani salutari',
 
     // Dossier & Page Layout
@@ -1733,7 +1777,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     badgeContinentalHopName: 'Salto Continentale',
     badgeContinentalHopDesc: 'Vinci almeno una volta con una città bersaglio in ognuno dei 6 continenti.',
     badgeClimateCartographerName: 'Cartografo del Clima',
-    badgeClimateCartographerDesc: 'Vinci almeno una volta in ciascuno dei 5 gruppi climatici Köppen (A-E).',
+    badgeClimateCartographerDesc: 'Vinci almeno una volta in ciascuno dei 4 gruppi climatici Köppen del gioco (A-D).',
     badgeFirstGuessAceName: 'Asso al Primo Colpo',
     badgeFirstGuessAceDesc: 'Indovina la città misteriosa al primissimo tentativo.',
     badgeStreakKeeperName: 'Custode della Serie',
@@ -1814,7 +1858,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     winHeadline6: 'UFF.',
     winSubline6: 'Ultimo tentativo. Battito a mille. Città identificata.',
     lossHeadline: 'NIENTE DA FARE.',
-    lossSubline: 'Sei tentativi, zero centri. Ecco la città—vai a vedere cosa ti sei perso.',
+    lossSubline: 'Stavolta è andata male. Ecco la città: vai a vedere cosa ti sei perso.',
     lossStreakSubline: "Se n'è andata una serie di {n} giorni. La prossima parte appena premi play.",
 
     // Confronto: quasi centrato
@@ -1909,9 +1953,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     timeMachinePageTitle: 'Macchina del Tempo Climatica',
     timeMachineIntro: 'Ogni città ha già un clima proiettato al 2050 — ne facciamo avanzare una a caso.',
     timeMachineHookTitle: 'Nel 2050, da qualche parte nel mondo, il clima sarà così.',
-    timeMachineHookSubtitle: 'Quale città reale si sente così proprio adesso?',
+    timeMachineHookSubtitle: 'Di quale città è questa proiezione?',
     timeMachineProjectedTempLabel: 'Temp. Proiettata 2050',
-    timeMachineRevealIntro: 'La città reale che vive già quel futuro:',
+    timeMachineRevealIntro: 'Questo è il clima proiettato di:',
     timeMachinePlayAgain: 'Gioca Ancora',
     timeMachineLoading: 'Proiettiamo una città a caso nel 2050…',
     timeMachineRelatedLabel: 'Prova dopo:',

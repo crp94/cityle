@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Footer from '@/components/Footer';
 import ServiceWorkerRegistration from '@/components/ServiceWorkerRegistration';
+import { SITE_URL } from '@/lib/siteUrl';
 import './globals.css';
 
 // Heavy-weight display face for headings and "big moment" copy (win/loss
@@ -27,7 +28,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  metadataBase: new URL(SITE_URL),
   title: 'Cityle — Urban Climate Deduction',
   description:
     'Identify a curated global city in six guesses using progressive climate, population, urban-form, and map clues.',
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     description:
       'Identify a curated global city in six guesses using progressive urban and climate clues.',
     type: 'website',
-    url: 'https://cityle.app',
+    url: '/',
   },
   twitter: {
     card: 'summary_large_image',

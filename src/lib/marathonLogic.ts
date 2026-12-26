@@ -1,3 +1,4 @@
+import { SITE_URL } from './siteUrl';
 import { getDailyGameNumber } from './gameLogic';
 import { City, GuessResult, MarathonState } from './types';
 
@@ -134,5 +135,5 @@ export function generateMarathonShareText(
 
   const rows = roundResults.map(formatRoundRow);
 
-  return `${title}\n\n${rows.join('\n')}\n\nhttps://cityle.app`;
+  return `${title}\n\n${rows.join('\n')}\n\n${SITE_URL}`;
 }

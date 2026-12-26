@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, useId } from 'react';
 import { City } from '../lib/types';
 import { Translations } from '../lib/i18n';
 import { getCountryFlag } from '../lib/geo';
+import { searchCities } from '../lib/citySearch';
 import { Search, CornerDownLeft } from 'lucide-react';
 
 interface SearchInputProps {
@@ -29,19 +30,8 @@ export const SearchInput: React.FC<SearchInputProps> = ({
   const baseId = useId();
   const listboxId = `${baseId}-listbox`;
 
-  // Normalize query and filter
-  const cleanQuery = query.trim().toLowerCase();
-  const filtered = cleanQuery.length >= 1
-    ? cities
-        .filter(
-          (c) =>
-            !alreadyGuessedIds.includes(c.id) &&
-            (c.name.toLowerCase().includes(cleanQuery) ||
-              c.country.toLowerCase().includes(cleanQuery) ||
-              c.countryCode.toLowerCase().includes(cleanQuery))
-        )
-        .slice(0, 10)
-    : [];
+  const cleanQuery = query.trim();
+  const filtered = searchCities(cities, cleanQuery, alreadyGuessedIds);
 
   // The dropdown (suggestions OR a "no matches" message) is visible whenever
   // the user has typed something and hasn't dismissed it.
@@ -192,7 +182,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
               aria-live="polite"
               className="px-3.5 py-3 text-sm text-[#7d8b99]"
             >
-              No cities match &ldquo;{query.trim()}&rdquo;.
+              {t.searchNoMatch.replace('{query}', cleanQuery)}
             </div>
           )}
         </div>

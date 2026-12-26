@@ -26,6 +26,7 @@ import {
 import { Locale, Translations } from '../lib/i18n';
 import { City, Difficulty } from '../lib/types';
 import { METRIC_GRADES } from '../lib/colorGrading';
+import { percentBelow, type RankedField } from '../lib/poolRank';
 import { CityPhoto } from './CityPhoto';
 import { KoppenModal } from './KoppenModal';
 import { MetricChip } from './MetricChip';
@@ -36,6 +37,8 @@ import { EverydayAccess } from './EverydayAccess';
 interface DossierProps {
   city: City;
   guessCount: number;
+  /** True once the game is over, when clue texts may name the city. */
+  isRevealed?: boolean;
   difficulty: Difficulty;
   // Photo mode (Workstream V): optional, defaults to false so every other
   // caller (including Marathon's reuse of this component) is unaffected.
@@ -113,6 +116,20 @@ export const CATEGORY_ORDER: ClueCategory[] = [
   'bonusInsight',
 ];
 
+// Reconstructs the token-economy Set<ClueCategory> Dossier.tsx expects from
+// the plain string[] GameState.unlockedClueCategories persists. Filters out
+// anything that isn't a recognized ClueCategory (defensively — e.g. a saved
+// value from a future app version, or corrupted localStorage) rather than
+// trusting the persisted JSON blindly. Returns undefined when there's
+// nothing to restore, so callers can pass that straight through as "no seed"
+// (see Dossier's initialUnlockedCategories prop) rather than an empty Set,
+// which would incorrectly override Dossier's own fresh-game default.
+export function toClueCategorySet(raw: string[] | undefined): Set<ClueCategory> | undefined {
+  if (!raw) return undefined;
+  const known = new Set<string>(CATEGORY_ORDER);
+  return new Set(raw.filter((value): value is ClueCategory => known.has(value)));
+}
+
 // The four categories a Standard-difficulty player can freely spend tokens on
 // (in any order) before guess 6. Climate & Air isn't here because it's free
 // in Standard; Bonus Insight isn't here because it's genuinely unreachable
@@ -163,6 +180,11 @@ function getSpendableTargets(
     return unlocked.has('bonusInsight') ? [] : ['bonusInsight'];
   }
   return STANDARD_FREE_CHOICE_CATEGORIES.filter((category) => !unlocked.has(category));
+}
+
+function poolNote(t: Translations, field: RankedField, value: number | undefined): string | undefined {
+  if (value == null) return undefined;
+  return t.higherThanPool.replace('{n}', String(percentBelow(field, value)));
 }
 
 function Section({
@@ -337,7 +359,7 @@ function PinnedHeader({
         unit="µg/m³"
         subtext={city.aqi_tier}
         icon={<Wind className="h-3.5 w-3.5" />}
-        grade={METRIC_GRADES.pm25(city.pm25_annual_ugm3)}
+        grade={METRIC_GRADES.pm25(city.pm25_annual_ugm3)} poolNote={poolNote(t, 'pm25_annual_ugm3', city.pm25_annual_ugm3)}
       />
     </div>
   );
@@ -382,6 +404,7 @@ export const Dossier = (props: DossierProps) => (
 const DossierGame = ({
   city,
   guessCount,
+  isRevealed = false,
   difficulty,
   isPhotoMode = false,
   t,
@@ -529,7 +552,7 @@ const DossierGame = ({
           value={city.elevation_m}
           unit="m"
           icon={<TrendingUp className="h-3.5 w-3.5" />}
-          grade={METRIC_GRADES.elevation(city.elevation_m)}
+          grade={METRIC_GRADES.elevation(city.elevation_m)} poolNote={poolNote(t, 'elevation_m', city.elevation_m)}
         />
         <MetricChip label={t.smogSeasonLabel} value={city.peak_smog_season} />
       </div>
@@ -548,7 +571,7 @@ const DossierGame = ({
     <Section index={2} title={t.panel2Title}>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <MetricChip label={t.metroPop} value={(city.population_metro / 1_000_000).toFixed(1)} unit="M" icon={<Users className="h-3.5 w-3.5" />} />
-        <MetricChip label={t.densityLabel} value={city.density_urban_pop_km2} unit="/km²" grade={METRIC_GRADES.density(city.density_urban_pop_km2)} />
+        <MetricChip label={t.densityLabel} value={city.density_urban_pop_km2} unit="/km²" grade={METRIC_GRADES.density(city.density_urban_pop_km2)} poolNote={poolNote(t, 'density_urban_pop_km2', city.density_urban_pop_km2)} />
         <MetricChip label={t.giniLabel} value={city.gini_tier} subtext={t.directionalInequality} icon={<Building2 className="h-3.5 w-3.5" />} />
         <MetricChip label={t.medianAgeLabel} value={city.median_age} unit="yr" />
       </div>
@@ -558,9 +581,9 @@ const DossierGame = ({
   const mobilityFormContent = (
     <Section index={3} title={t.panel3Title}>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <MetricChip label={t.modalShareLabel} value={city.transit_active_share_pct} unit="%" grade={METRIC_GRADES.modalShare(city.transit_active_share_pct)} />
-        <MetricChip label={t.canopyLabel} value={city.tree_canopy_pct} unit="%" icon={<Leaf className="h-3.5 w-3.5" />} grade={METRIC_GRADES.treeCanopy(city.tree_canopy_pct)} />
-        <MetricChip label={t.uhiLabel} value={city.uhi_index_c.toFixed(1)} unit="°C" grade={METRIC_GRADES.uhi(city.uhi_index_c)} />
+        <MetricChip label={t.modalShareLabel} value={city.transit_active_share_pct} unit="%" grade={METRIC_GRADES.modalShare(city.transit_active_share_pct)} poolNote={poolNote(t, 'transit_active_share_pct', city.transit_active_share_pct)} />
+        <MetricChip label={t.canopyLabel} value={city.tree_canopy_pct} unit="%" icon={<Leaf className="h-3.5 w-3.5" />} grade={METRIC_GRADES.treeCanopy(city.tree_canopy_pct)} poolNote={poolNote(t, 'tree_canopy_pct', city.tree_canopy_pct)} />
+        <MetricChip label={t.uhiLabel} value={city.uhi_index_c.toFixed(1)} unit="°C" grade={METRIC_GRADES.uhi(city.uhi_index_c)} poolNote={poolNote(t, 'uhi_index_c', city.uhi_index_c)} />
         <MetricChip label={t.waterStressLabel} value={city.water_stress_2050} grade={METRIC_GRADES.waterStress(city.water_stress_2050)} />
       </div>
       {/* EverydayAccess deliberately refuses to score walkability and must
@@ -591,14 +614,14 @@ const DossierGame = ({
           label={t.tempAnomalyLabel}
           value={`${city.temp_2050_anomaly_c >= 0 ? '+' : ''}${city.temp_2050_anomaly_c.toFixed(1)}`}
           unit="°C"
-          grade={METRIC_GRADES.tempAnomaly(city.temp_2050_anomaly_c)}
+          grade={METRIC_GRADES.tempAnomaly(city.temp_2050_anomaly_c)} poolNote={poolNote(t, 'temp_2050_anomaly_c', city.temp_2050_anomaly_c)}
         />
         <MetricChip label={t.rainShiftLabel} value={`${city.precip_2050_shift_pct > 0 ? '+' : ''}${city.precip_2050_shift_pct}`} unit="%" />
         <MetricChip
           label={t.heatwaveLabel}
           value={city.heatwave_days_above_35c_2050 ?? '—'}
           unit="d"
-          grade={city.heatwave_days_above_35c_2050 != null ? METRIC_GRADES.heatwaveDays(city.heatwave_days_above_35c_2050) : undefined}
+          grade={city.heatwave_days_above_35c_2050 != null ? METRIC_GRADES.heatwaveDays(city.heatwave_days_above_35c_2050) : undefined} poolNote={poolNote(t, 'heatwave_days_above_35c_2050', city.heatwave_days_above_35c_2050)}
         />
       </div>
       <p className="text-xs leading-relaxed text-[#8f9dac]">{t.futureEstimatesDisclaimer}</p>
@@ -611,7 +634,7 @@ const DossierGame = ({
       <Section index={5} title={t.panel6Title}>
         <div className="flex gap-3 rounded-md border border-[#FFB238]/30 bg-[#FFB238]/8 p-3">
           <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[#FFB238]" />
-          <p className="text-sm leading-relaxed text-[#d4dbe1]">{city.urban_fact}</p>
+          <p className="text-sm leading-relaxed text-[#d4dbe1]">{isRevealed ? city.urban_fact : city.urban_fact_clue}</p>
         </div>
         {/* In Photo mode the photo is already the pinned baseline above —
             never render it a second time here. */}
@@ -628,7 +651,7 @@ const DossierGame = ({
           value={(city.gdp_per_capita_ppp / 1000).toFixed(0)}
           unit="k USD"
           icon={<Landmark className="h-3.5 w-3.5" />}
-          grade={METRIC_GRADES.gdp(city.gdp_per_capita_ppp)}
+          grade={METRIC_GRADES.gdp(city.gdp_per_capita_ppp)} poolNote={poolNote(t, 'gdp_per_capita_ppp', city.gdp_per_capita_ppp)}
         />
         <MetricChip
           label={t.coastalRiskLabel}
@@ -650,7 +673,7 @@ const DossierGame = ({
             value={city.carbon_footprint_tco2e_capita.toFixed(1)}
             unit="t CO2e"
             icon={<Flame className="h-3.5 w-3.5" />}
-            grade={METRIC_GRADES.carbonFootprint(city.carbon_footprint_tco2e_capita)}
+            grade={METRIC_GRADES.carbonFootprint(city.carbon_footprint_tco2e_capita)} poolNote={poolNote(t, 'carbon_footprint_tco2e_capita', city.carbon_footprint_tco2e_capita)}
           />
         )}
         {city.warming_rate_c_per_decade != null && (

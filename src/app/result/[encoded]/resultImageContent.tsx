@@ -21,6 +21,7 @@
 // support) — any text needed near the map is a normal flex/text div
 // overlaid on the map frame, not an SVG text node.
 
+import { resultHidesAnswer } from '../../../lib/spoilers';
 import citiesData from '../../../data/curated-cities.json';
 import worldData from '../../../data/worldMapData.json';
 // @ts-expect-error d3-geo-projection lacks official types
@@ -113,7 +114,11 @@ function rowTiles(g: GuessResult): string[] {
   const popTile = g.populationComp.status === 'exact' ? GREEN : MISS;
   const pmTile = g.pm25Comp.status === 'exact' ? GREEN : MISS;
   const koppenTile =
-    g.koppenComp.status === 'exact' ? GREEN : g.koppenComp.status === 'same-group' ? GOLD : MISS;
+    g.koppenComp.status === 'exact'
+      ? GREEN
+      : g.koppenComp.status === 'same-subtype' || g.koppenComp.status === 'same-group'
+        ? GOLD
+        : MISS;
   return [continentTile, popTile, pmTile, koppenTile];
 }
 
@@ -149,10 +154,11 @@ export function buildResultLayout(resolved: ResolvedResult) {
 
   const targetCoords = projection([targetCity.lng, targetCity.lat]) as [number, number] | null;
 
+  const hidden = resultHidesAnswer(decoded);
   const modeBadge = formatModeBadge(decoded);
   const headline = won ? 'SOLVED IT' : 'NOT TODAY';
   const headlineColor = won ? '#3FD17C' : '#FF4D4D';
-  const scoreText = won ? `${guesses.length}/6 GUESSES` : `X/6 — REVEALED`;
+  const scoreText = won ? `${guesses.length}/6 GUESSES` : `X/6`;
 
   return (
     <div
@@ -193,9 +199,11 @@ export function buildResultLayout(resolved: ResolvedResult) {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-          <div style={{ display: 'flex', fontSize: 32, fontWeight: 700, color: '#F4F6F8' }}>{targetCity.name}</div>
+          <div style={{ display: 'flex', fontSize: 32, fontWeight: 700, color: '#F4F6F8' }}>
+            {hidden ? 'Which city is it?' : targetCity.name}
+          </div>
           <div style={{ display: 'flex', fontSize: 18, color: '#8f9dac' }}>
-            {targetCity.country} · {targetCity.continent}
+            {hidden ? 'Six guesses. Real climate clues.' : `${targetCity.country} · ${targetCity.continent}`}
           </div>
         </div>
 
@@ -262,7 +270,7 @@ export function buildResultLayout(resolved: ResolvedResult) {
                 antimeridian-aware split RobinsonMap.tsx does for its
                 interactive map is skipped here as an acceptable
                 simplification for a static share card). */}
-            {guessPoints.slice(1).map((point, idx) => {
+            {!hidden && guessPoints.slice(1).map((point, idx) => {
               const prev = guessPoints[idx];
               return (
                 <line
@@ -279,7 +287,7 @@ export function buildResultLayout(resolved: ResolvedResult) {
               );
             })}
 
-            {guessPoints.map((point, idx) => (
+            {!hidden && guessPoints.map((point, idx) => (
               <circle
                 key={`pin-${point.g.city.id}-${idx}`}
                 cx={point.coords[0]}
@@ -291,7 +299,7 @@ export function buildResultLayout(resolved: ResolvedResult) {
               />
             ))}
 
-            {targetCoords && (
+            {!hidden && targetCoords && (
               <g>
                 <circle cx={targetCoords[0]} cy={targetCoords[1]} r={16} fill="none" stroke="#10b981" strokeWidth={2} />
                 <circle cx={targetCoords[0]} cy={targetCoords[1]} r={8} fill="#10b981" stroke="#0A0C10" strokeWidth={2} />

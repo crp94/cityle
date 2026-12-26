@@ -67,7 +67,8 @@ const ALL_CONTINENTS: Continent[] = [
   'Oceania',
 ];
 
-const ALL_KOPPEN_GROUPS = ['A', 'B', 'C', 'D', 'E'];
+// No city in the pool has a polar (E) climate, so the badge asks for the other four.
+const ALL_KOPPEN_GROUPS = ['A', 'B', 'C', 'D'];
 
 function deriveKoppenGroupLetter(group: string): string | null {
   const match = /^([A-E])/.exec(group.trim());

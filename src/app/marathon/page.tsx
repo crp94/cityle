@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { track } from '@vercel/analytics';
 import { Check, ImageIcon, RotateCw, Share2, Trophy, X } from 'lucide-react';
 import citiesData from '../../data/curated-cities.json';
+import { RoundReveal } from '../../components/RoundReveal';
 import { MarathonRound } from '../../components/MarathonRound';
 import { createDefaultAchievementsState, evaluateAchievements } from '../../lib/achievements';
 import { getCountryFlag } from '../../lib/geo';
@@ -27,7 +28,7 @@ import {
   saveAchievementsState,
   saveMarathonState,
 } from '../../lib/storage';
-import { City, Difficulty, GameStats, GuessResult, MarathonState } from '../../lib/types';
+import { City, Difficulty, GameStats, GuessResult, MarathonState, RoundProgress } from '../../lib/types';
 
 const cities = citiesData as City[];
 const MARATHON_ROUND_COUNT = 5;
@@ -289,6 +290,11 @@ export default function MarathonPage() {
   // of its own — it just plays out whatever the player's current global
   // difficulty setting is, consistently across all 5 rounds of a single run.
   const [difficulty, setDifficulty] = useState<Difficulty>('standard');
+  // Nothing that depends on today's date or on saved progress renders before this is true:
+  // the server's HTML may be older than the current puzzle.
+  const [isReady, setIsReady] = useState(false);
+  // The round just finished, while its answer is on screen.
+  const [finishedRound, setFinishedRound] = useState<{ city: City; guesses: GuessResult[]; won: boolean } | null>(null);
   const [stats, setStats] = useState<GameStats>(() => createDefaultStats());
   const [achievements, setAchievements] = useState(() => createDefaultAchievementsState());
   const [shareStatus, setShareStatus] = useState<ShareStatus>('idle');
@@ -303,15 +309,10 @@ export default function MarathonPage() {
       if (saved) {
         setMarathon(saved);
       } else {
-        // Persist the freshly generated sequence immediately so a reload
-        // before round 1 even completes still resumes the same 5-city
-        // sequence (getMarathonCities is deterministic per marathonNumber,
-        // but pinning the actual saved object is what getSavedMarathonState
-        // resumes from on the next load). `marathon` here is still the
-        // lazily-created initial state — this effect has an intentionally
-        // empty dependency array and only ever runs once, before any round
-        // can complete.
-        saveMarathonState(marathon);
+        // Save the new sequence at once, so a reload before round 1 ends resumes it.
+        const fresh = buildFreshMarathonState();
+        setMarathon(fresh);
+        saveMarathonState(fresh);
       }
       setStats(getPlayerStats());
       setAchievements(getAchievementsState());
@@ -320,9 +321,10 @@ export default function MarathonPage() {
       // the same post-mount correction every other localStorage-derived
       // value in this effect gets.
       setDifficulty(getSettings().difficulty);
+      setIsReady(true);
     });
     return () => cancelAnimationFrame(frame);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, []);
 
   const targetCities = useMemo(
@@ -356,6 +358,12 @@ export default function MarathonPage() {
     [marathon.marathonNumber, marathon.roundResults]
   );
 
+  function handleRoundProgress(inProgress: RoundProgress) {
+    const next = { ...marathon, inProgress };
+    setMarathon(next);
+    saveMarathonState(next);
+  }
+
   function handleRoundComplete(result: { guesses: GuessResult[]; guessesUsed: number; won: boolean }) {
     if (!currentCity) return;
 
@@ -372,10 +380,12 @@ export default function MarathonPage() {
       roundResults: updatedResults,
       currentIndex: isLastRound ? marathon.currentIndex : marathon.currentIndex + 1,
       status: isLastRound ? 'complete' : 'playing',
+      inProgress: undefined,
     };
 
     setMarathon(nextMarathon);
     saveMarathonState(nextMarathon);
+    setFinishedRound({ city: currentCity, guesses: result.guesses, won: result.won });
 
     // Marathon rounds never call recordDailyResult/recordUnlimitedResult —
     // this mirrors Archive/Challenge's existing exclusion from Daily/
@@ -468,7 +478,7 @@ export default function MarathonPage() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-3 py-4 sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="stamp text-[#FFB238]">{t.marathonEyebrow.replace('{n}', String(marathon.marathonNumber))}</p>
+              <p className="stamp text-[#FFB238]">{t.marathonEyebrow.replace('{n}', isReady ? String(marathon.marathonNumber) : '…')}</p>
               <h1 className="text-2xl font-bold text-[#F4F6F8] sm:text-3xl">{t.marathonPageTitle}</h1>
             </div>
             <Link href="/" className="text-xs font-semibold text-[#3FD17C] hover:text-[#34D67E]">
@@ -476,7 +486,7 @@ export default function MarathonPage() {
             </Link>
           </div>
           <p className="max-w-2xl text-sm leading-relaxed text-[#8f9dac]">{t.marathonIntro}</p>
-          {marathon.status === 'playing' && currentCity && (
+          {isReady && !finishedRound && marathon.status === 'playing' && currentCity && (
             <div className="mt-1 flex items-center gap-3">
               <span className="stamp text-[#3FD17C]">
                 {t.marathonRoundProgress
@@ -490,7 +500,16 @@ export default function MarathonPage() {
       </header>
 
       <main className="mx-auto w-full max-w-6xl px-3 py-4 sm:px-5 sm:py-6">
-        {marathon.status === 'complete' ? (
+        {finishedRound ? (
+          <RoundReveal
+            key={finishedRound.city.id}
+            {...finishedRound}
+            maxGuesses={MARATHON_MAX_GUESSES_PER_ROUND}
+            isLastRound={marathon.status === 'complete'}
+            onNext={() => setFinishedRound(null)}
+            t={t}
+          />
+        ) : isReady && marathon.status === 'complete' ? (
           <MarathonSummary
             marathon={marathon}
             t={t}
@@ -500,13 +519,15 @@ export default function MarathonPage() {
             resultShareStatus={resultShareStatus}
             onShareResult={handleShareResult}
           />
-        ) : currentCity ? (
+        ) : isReady && currentCity ? (
           <MarathonRound
             key={currentCity.id}
             city={currentCity}
             cities={cities}
             difficulty={difficulty}
             maxGuesses={MARATHON_MAX_GUESSES_PER_ROUND}
+            initialProgress={marathon.inProgress?.targetCityId === currentCity.id ? marathon.inProgress : undefined}
+            onProgress={handleRoundProgress}
             onRoundComplete={handleRoundComplete}
             t={t}
             locale={locale}

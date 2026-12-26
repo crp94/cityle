@@ -1,9 +1,14 @@
 'use client';
 
-import React, { useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import type { Map as MapLibreMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { City } from '../lib/types';
 import { Translations } from '../lib/i18n';
+import { LABEL_FREE_STYLE } from '../lib/mapStyle';
 import { Lock, ZoomIn, ZoomOut, RotateCcw, MapPin, Compass } from 'lucide-react';
+
+const START_ZOOM = 10;
 
 interface UrbanSprawlMapProps {
   city: City;
@@ -21,122 +26,59 @@ export const UrbanSprawlMap: React.FC<UrbanSprawlMapProps> = ({
   t,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [zoomLevel, setZoomLevel] = useState<number>(11);
-  const [panOffset, setPanOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [isDragging, setIsDragging] = useState(false);
-  const [dragStart, setDragStart] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const [zoomLevel, setZoomLevel] = useState(START_ZOOM);
+  const [hasFailed, setHasFailed] = useState(false);
 
-  // Convert (lat, lng) to tile pixel coordinates at current zoom level
-  const projectToPixels = useCallback(
-    (lat: number, lng: number, zoom: number) => {
-      const n = Math.pow(2, zoom);
-      const x = ((lng + 180) / 360) * n * 256;
-      const latRad = (lat * Math.PI) / 180;
-      const y =
-        ((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2) * n * 256;
-      return { x, y };
-    },
-    []
-  );
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!isUnlocked || !container) return;
+    let isCancelled = false;
 
-  // Compute tile grid around the city center
-  const centerPixels = projectToPixels(city.lat, city.lng, zoomLevel);
-
-  // 5x5 grid of tiles to cover full viewport with panning room
-  const tiles = [];
-  const baseTileX = Math.floor(centerPixels.x / 256);
-  const baseTileY = Math.floor(centerPixels.y / 256);
-  const subservers = ['a', 'b', 'c', 'd'];
-
-  const maxTiles = Math.pow(2, zoomLevel);
-
-  for (let dx = -2; dx <= 2; dx++) {
-    for (let dy = -2; dy <= 2; dy++) {
-      const tileX = (baseTileX + dx + maxTiles) % maxTiles;
-      const tileY = baseTileY + dy;
-
-      if (tileY >= 0 && tileY < maxTiles) {
-        const sub = subservers[Math.abs(tileX + tileY) % subservers.length];
-        const url = `https://${sub}.basemaps.cartocdn.com/rastertiles/dark_nolabels/${zoomLevel}/${tileX}/${tileY}.png`;
-
-        const posX = (baseTileX + dx) * 256 - centerPixels.x + panOffset.x;
-        const posY = (baseTileY + dy) * 256 - centerPixels.y + panOffset.y;
-
-        tiles.push({
-          key: `${zoomLevel}-${tileX}-${tileY}`,
-          url,
-          posX,
-          posY,
+    // The map library is large, so it only loads once a player opens this clue.
+    import('maplibre-gl')
+      .then(({ Map, setWorkerUrl }) => {
+        if (isCancelled) return;
+        // The library looks for its worker beside its own file, which bundling moves.
+        setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).href);
+        const map = new Map({
+          container,
+          style: LABEL_FREE_STYLE,
+          center: [city.lng, city.lat],
+          zoom: START_ZOOM,
+          minZoom: 9,
+          maxZoom: 13,
+          attributionControl: false,
+          dragRotate: false,
+          pitchWithRotate: false,
+          touchPitch: false,
+          scrollZoom: false,
         });
-      }
-    }
-  }
+        map.touchZoomRotate.disableRotation();
+        map.on('zoom', () => setZoomLevel(map.getZoom()));
+        map.on('error', () => {
+          if (!map.isStyleLoaded()) setHasFailed(true);
+        });
+        map.on('load', () => setHasFailed(false));
+        mapRef.current = map;
+      })
+      .catch(() => {
+        if (!isCancelled) setHasFailed(true);
+      });
 
-  // Calculate real scale in meters (at this latitude and zoom)
-  const metersPerPixel =
-    (156543.03392 * Math.cos((city.lat * Math.PI) / 180)) / Math.pow(2, zoomLevel);
+    return () => {
+      isCancelled = true;
+      mapRef.current?.remove();
+      mapRef.current = null;
+    };
+  }, [city.lat, city.lng, isUnlocked]);
+
+  // MapLibre zoom levels count 512 px tiles, hence 78,271.5 m per pixel at zoom 0.
+  const metersPerPixel = (78271.516 * Math.cos((city.lat * Math.PI) / 180)) / Math.pow(2, zoomLevel);
   const scaleBarWidthPx = Math.round(5000 / metersPerPixel);
-  const fifteenMinuteRadiusPx = Math.min(
-    140,
-    Math.max(8, Math.round(1200 / metersPerPixel))
-  );
 
-  // Mouse drag handlers
-  const handleMouseDown = (e: React.MouseEvent) => {
-    setIsDragging(true);
-    setDragStart({ x: e.clientX - panOffset.x, y: e.clientY - panOffset.y });
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    setPanOffset({
-      x: e.clientX - dragStart.x,
-      y: e.clientY - dragStart.y,
-    });
-  };
-
-  const handleMouseUp = () => setIsDragging(false);
-
-  // Touch drag handlers
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (e.touches.length === 1) {
-      setIsDragging(true);
-      setDragStart({
-        x: e.touches[0].clientX - panOffset.x,
-        y: e.touches[0].clientY - panOffset.y,
-      });
-    }
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (isDragging && e.touches.length === 1) {
-      setPanOffset({
-        x: e.touches[0].clientX - dragStart.x,
-        y: e.touches[0].clientY - dragStart.y,
-      });
-    }
-  };
-
-  const handleTouchEnd = () => setIsDragging(false);
-
-  const resetView = () => {
-    setZoomLevel(11);
-    setPanOffset({ x: 0, y: 0 });
-  };
-
-  // Zooming must rescale panOffset (a raw screen-pixel delta) by the same factor
-  // the tile pixel-space scales by (2^zoom * 256), otherwise the visually-centered
-  // point jumps to a different real-world location after panning away from center.
-  const zoomBy = (delta: number) => {
-    setZoomLevel((z) => {
-      const newZoom = Math.min(13, Math.max(9, z + delta));
-      if (newZoom !== z) {
-        const scale = Math.pow(2, newZoom - z);
-        setPanOffset((p) => ({ x: p.x * scale, y: p.y * scale }));
-      }
-      return newZoom;
-    });
-  };
+  const zoomBy = (delta: number) => mapRef.current?.zoomTo(mapRef.current.getZoom() + delta);
+  const resetView = () => mapRef.current?.flyTo({ center: [city.lng, city.lat], zoom: START_ZOOM });
 
   return (
     <div className="nothing-widget p-3 sm:p-4 flex flex-col gap-2.5 relative overflow-hidden">
@@ -162,58 +104,15 @@ export const UrbanSprawlMap: React.FC<UrbanSprawlMapProps> = ({
       </div>
 
       {/* Map Viewport Area */}
-      <div
-        ref={containerRef}
-        onMouseDown={isUnlocked ? handleMouseDown : undefined}
-        onMouseMove={isUnlocked ? handleMouseMove : undefined}
-        onMouseUp={isUnlocked ? handleMouseUp : undefined}
-        onMouseLeave={isUnlocked ? handleMouseUp : undefined}
-        onTouchStart={isUnlocked ? handleTouchStart : undefined}
-        onTouchMove={isUnlocked ? handleTouchMove : undefined}
-        onTouchEnd={isUnlocked ? handleTouchEnd : undefined}
-        aria-label={t.visualClueTitle}
-        className="relative aspect-video w-full rounded bg-[#090d12] border border-[rgba(232,236,240,0.1)] overflow-hidden select-none cursor-grab active:cursor-grabbing touch-none"
-      >
+      <div className="relative aspect-video w-full overflow-hidden rounded border border-[rgba(232,236,240,0.1)] bg-[#090d12] select-none">
         {isUnlocked ? (
           <>
-            {/* Real GIS Dark Matter Tiles Layer without labels */}
-            <div className="absolute inset-0 w-full h-full pointer-events-none flex items-center justify-center">
-              <div className="relative w-0 h-0">
-                {tiles.map((tile) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={tile.key}
-                    src={tile.url}
-                    alt=""
-                    loading="eager"
-                    draggable={false}
-                    className="absolute w-[256px] h-[256px] max-w-none pointer-events-none filter brightness-[3.8] contrast-[1.15] saturate-[1.3]"
-                    style={{
-                      left: `${tile.posX}px`,
-                      top: `${tile.posY}px`,
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Subtle Crosshairs in Center with 1.2km radius */}
-            <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-              <div
-                className="absolute rounded-full border border-dashed border-[#FFB238]/75 bg-[#FFB238]/5"
-                style={{
-                  width: `${fifteenMinuteRadiusPx * 2}px`,
-                  height: `${fifteenMinuteRadiusPx * 2}px`,
-                }}
-              />
-              <div className="w-3 h-3 border border-[#3FD17C]/60 rounded-full bg-[#0A0C10]/30" />
-              <div className="absolute w-6 h-px bg-[#3FD17C]/30" />
-              <div className="absolute h-6 w-px bg-[#3FD17C]/30" />
-            </div>
-
-            <div className="absolute left-2 top-2 rounded border border-[#FFB238]/35 bg-[#10141C]/92 px-2 py-1 text-[0.65rem] text-[#FFB238]">
-              {t.fifteenMinWalkBadge}
-            </div>
+            <div ref={containerRef} role="img" aria-label={t.visualClueTitle} className="h-full w-full" />
+            {hasFailed && (
+              <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-[#aab6c2]">
+                {t.mapUnavailable}
+              </p>
+            )}
 
             {/* Interactive Zoom Controls */}
             <div className="absolute top-2 right-2 flex flex-col gap-1 z-10">
@@ -251,7 +150,7 @@ export const UrbanSprawlMap: React.FC<UrbanSprawlMapProps> = ({
               <div className="flex items-center gap-1">
                 <span
                   className="inline-block h-1 bg-[#F4F6F8] border-l border-r border-[#3FD17C]"
-                  style={{ width: `${Math.min(100, Math.max(25, scaleBarWidthPx))}px` }}
+                  style={{ width: `${scaleBarWidthPx}px` }}
                 />
                 <span className="font-bold text-[#F4F6F8]">5 km</span>
               </div>
@@ -262,16 +161,6 @@ export const UrbanSprawlMap: React.FC<UrbanSprawlMapProps> = ({
               <Compass className="w-3 h-3 text-[#3FD17C]" />
               <span>N</span>
             </div>
-            <a
-              href="https://carto.com/attributions"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded bg-[#10141C]/90 px-1.5 py-1 text-[0.62rem] text-[#aab6c2] underline underline-offset-2"
-              onMouseDown={(event) => event.stopPropagation()}
-            >
-              <span className="hidden sm:inline">© OpenStreetMap · © CARTO</span>
-              <span className="sm:hidden">© CARTO</span>
-            </a>
           </>
         ) : (
           /* Locked State Frosted Overlay */
@@ -305,6 +194,22 @@ export const UrbanSprawlMap: React.FC<UrbanSprawlMapProps> = ({
           </div>
         )}
       </div>
+      {isUnlocked && (
+        <p className="text-[0.68rem] text-[#8f9dac]">
+          <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            OpenFreeMap
+          </a>{' '}
+          © OpenMapTiles ·{' '}
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            © OpenStreetMap
+          </a>
+        </p>
+      )}
     </div>
   );
 };

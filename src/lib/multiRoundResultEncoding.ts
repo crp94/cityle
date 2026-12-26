@@ -33,6 +33,8 @@
  * callers derive it the same way: `round.guessIds.at(-1) === round.targetId`.
  */
 
+import { scramble, unscramble } from './shareCode';
+
 export type MultiRoundKind = 'marathon' | 'playlist';
 
 export interface MultiRoundResult {
@@ -57,7 +59,7 @@ export function encodeMultiRoundResult(result: MultiRoundResult): string {
   const roundsStr = result.rounds
     .map((round) => [round.targetId, ...round.guessIds].join('_'))
     .join('~');
-  return `mv1.${kindChar}.${result.collectionId}.${roundsStr}`;
+  return `mv2.${scramble(`${kindChar}.${result.collectionId}.${roundsStr}`)}`;
 }
 
 /**
@@ -69,6 +71,11 @@ export function encodeMultiRoundResult(result: MultiRoundResult): string {
  */
 export function decodeMultiRoundResult(encoded: string): MultiRoundResult | null {
   if (typeof encoded !== 'string' || encoded.length === 0) return null;
+
+  if (encoded.startsWith('mv2.')) {
+    const body = unscramble(encoded.slice(4));
+    return body ? decodeMultiRoundResult(`mv1.${body}`) : null;
+  }
 
   // Split into exactly 4 top-level '.'-separated fields. The rounds field
   // itself may legitimately contain further structure ('~' and '_') but

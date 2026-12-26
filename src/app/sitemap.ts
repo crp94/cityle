@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '../lib/siteUrl';
 
 // Sitemap file convention (node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/01-metadata/sitemap.md):
 // a sitemap.ts under app/ that default-exports a function returning
@@ -9,7 +10,7 @@ import type { MetadataRoute } from 'next';
 // challenge codes) are deliberately not enumerated — there's no meaningful
 // canonical set of those to index, and combinatorial enumeration would
 // bloat the sitemap with URLs that have no independent SEO value.
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+const BASE_URL = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

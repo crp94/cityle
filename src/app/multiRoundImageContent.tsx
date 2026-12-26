@@ -23,6 +23,7 @@ import {
 } from '../lib/multiRoundResultEncoding';
 import { evaluateGuess } from '../lib/gameLogic';
 import { getPlaylistById, Playlist } from '../lib/playlists';
+import { marathonHidesAnswers } from '../lib/spoilers';
 import { City, GuessResult } from '../lib/types';
 
 const cities = citiesData as City[];
@@ -43,6 +44,8 @@ export interface ResolvedMultiRoundResult {
   rounds: ResolvedRound[];
   totalScore: number;
   maxScore: number;
+  /** True while naming the cities would spoil today's marathon. */
+  hidesAnswers: boolean;
 }
 
 /**
@@ -105,6 +108,7 @@ export function resolveMultiRoundResult(encoded: string): ResolvedMultiRoundResu
     rounds,
     totalScore,
     maxScore,
+    hidesAnswers: decoded.kind === 'marathon' && marathonHidesAnswers(Number(decoded.collectionId)),
   };
 }
 
@@ -222,7 +226,7 @@ export function buildMultiRoundLayout(resolved: ResolvedMultiRoundResult) {
                 width: `${ROUND_ITEM_WIDTH - 76 - 80}px`,
               }}
             >
-              {round.targetCity.name}
+              {resolved.hidesAnswers ? `City ${idx + 1}` : round.targetCity.name}
             </div>
             <div
               style={{
