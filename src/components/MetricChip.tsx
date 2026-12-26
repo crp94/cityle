@@ -3,8 +3,11 @@
 import React from 'react';
 import { Info } from 'lucide-react';
 import { MetricGrade } from '../lib/colorGrading';
+import type { Locale } from '../lib/i18n';
+import { decimals, labelText } from '../lib/labels';
 
 interface MetricChipProps {
+  locale: Locale;
   label: string;
   value: string | number;
   unit?: string;
@@ -20,6 +23,7 @@ interface MetricChipProps {
 }
 
 export const MetricChip: React.FC<MetricChipProps> = ({
+  locale,
   label,
   value,
   unit,
@@ -47,7 +51,7 @@ export const MetricChip: React.FC<MetricChipProps> = ({
     }
   };
 
-  const displayBadge = grade ? grade.label : badge;
+  const displayBadge = grade ? labelText(grade.label, locale) : badge;
 
   return (
     <div
@@ -78,7 +82,7 @@ export const MetricChip: React.FC<MetricChipProps> = ({
             interactive ? 'underline decoration-dotted underline-offset-2' : ''
           } ${grade?.badgeText || 'text-[#F4F6F8]'}`}
         >
-          {typeof value === 'number' ? value.toLocaleString() : value}
+          {typeof value === 'number' ? value.toLocaleString(locale) : decimals(labelText(value, locale), locale)}
         </span>
         {unit && (
           <span className="mono text-xs text-[#9aa7b3]">{unit}</span>
@@ -96,7 +100,7 @@ export const MetricChip: React.FC<MetricChipProps> = ({
       {/* Subtext */}
       {subtext && (
         <span className="mt-1 text-xs leading-snug text-[#9aa7b3]">
-          {subtext}
+          {decimals(labelText(subtext, locale), locale)}
         </span>
       )}
 

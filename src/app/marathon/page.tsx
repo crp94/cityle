@@ -533,7 +533,7 @@ export default function MarathonPage() {
             locale={locale}
           />
         ) : (
-          <p className="text-sm text-[#8f9dac]">Loading today&apos;s marathon…</p>
+          <p className="text-sm text-[#8f9dac]">{t.marathonLoading}</p>
         )}
       </main>
     </div>

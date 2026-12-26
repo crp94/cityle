@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ListMusic } from 'lucide-react';
 import { getTranslation, Locale } from '../../lib/i18n';
 import { PLAYLISTS } from '../../lib/playlists';
+import { playlistText } from '../../lib/playlistTexts';
 
 // Mirrors the locale-restore pattern already used independently by
 // GameApp.tsx, src/app/atlas/page.tsx, src/app/almanac/page.tsx, and
@@ -62,9 +63,9 @@ export default function PlaylistsPage() {
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#3FD17C]/15 text-[#3FD17C]">
                   <ListMusic className="h-4 w-4" />
                 </span>
-                <h2 className="text-base font-bold text-[#F4F6F8] sm:text-lg">{playlist.name}</h2>
+                <h2 className="text-base font-bold text-[#F4F6F8] sm:text-lg">{playlistText(playlist, locale).name}</h2>
               </div>
-              <p className="flex-1 text-sm leading-relaxed text-[#8f9dac]">{playlist.blurb}</p>
+              <p className="flex-1 text-sm leading-relaxed text-[#8f9dac]">{playlistText(playlist, locale).blurb}</p>
               <div className="mt-1 flex items-center justify-between gap-3">
                 <span className="stamp text-[0.65rem] text-[#8f9dac]">
                   {t.playlistCityCount.replace('{n}', String(playlist.cityIds.length))}

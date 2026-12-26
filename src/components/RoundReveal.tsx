@@ -6,6 +6,8 @@ import { ComparisonMatrix } from './ComparisonMatrix';
 import { getCountryFlag } from '../lib/geo';
 import { Translations } from '../lib/i18n';
 import { City, GuessResult } from '../lib/types';
+import { useCityTexts } from '../lib/cityTexts';
+import { cityName, countryName } from '../lib/placeNames';
 
 interface RoundRevealProps {
   city: City;
@@ -19,6 +21,7 @@ interface RoundRevealProps {
 
 /** Shown between the rounds of a marathon or playlist: which city it was, then on to the next. */
 export function RoundReveal({ city, guesses, won, maxGuesses, isLastRound, onNext, t }: RoundRevealProps) {
+  const texts = useCityTexts(city, t.locale);
   const headingRef = useRef<HTMLHeadingElement>(null);
   // Focus the heading, not the button: a held Enter from the last guess would skip the answer.
   useEffect(() => headingRef.current?.focus(), []);
@@ -35,9 +38,9 @@ export function RoundReveal({ city, guesses, won, maxGuesses, isLastRound, onNex
           tabIndex={-1}
           className="text-2xl font-bold text-[#F4F6F8] outline-none"
         >
-          <span aria-hidden>{getCountryFlag(city.countryCode)}</span> {city.name}, {city.country}
+          <span aria-hidden>{getCountryFlag(city.countryCode)}</span> {cityName(city, t.locale)}, {countryName(city, t.locale)}
         </h2>
-        <p className="text-sm leading-relaxed text-[#c5ced7]">{city.urban_fact}</p>
+        <p className="text-sm leading-relaxed text-[#c5ced7]">{texts.fact}</p>
         <button
           type="button"
           onClick={onNext}

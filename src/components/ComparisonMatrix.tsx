@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, CheckCircle2, Compass, Flame } from 'lucide-react';
 import { getCountryFlag } from '../lib/geo';
 import { Translations } from '../lib/i18n';
 import { GuessResult } from '../lib/types';
+import { cityName, countryName } from '../lib/placeNames';
 
 interface ComparisonMatrixProps {
   guesses: GuessResult[];
@@ -77,8 +78,8 @@ export const ComparisonMatrix = ({ guesses, maxGuesses = 6, t }: ComparisonMatri
                 <div className="flex min-w-0 items-center gap-2">
                   <span className="text-xs text-[#8f9dac]">#{guess.guessNumber}</span>
                   <span aria-hidden>{getCountryFlag(guess.city.countryCode)}</span>
-                  <strong className="truncate text-sm text-[#eef1f3]">{guess.city.name}</strong>
-                  <span className="hidden truncate text-xs text-[#8f9dac] sm:inline">{guess.city.country}</span>
+                  <strong className="truncate text-sm text-[#eef1f3]">{cityName(guess.city, t.locale)}</strong>
+                  <span className="hidden truncate text-xs text-[#8f9dac] sm:inline">{countryName(guess.city, t.locale)}</span>
                   {isSoClose && (
                     <span className="inline-flex shrink-0 items-center gap-1 rounded border border-[#FFB238]/50 bg-[#FFB238]/15 px-1.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-wide text-[#FFB238]">
                       <Flame className="h-3 w-3" /> {t.soCloseFlag}

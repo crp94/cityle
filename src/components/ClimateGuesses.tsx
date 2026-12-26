@@ -4,6 +4,7 @@ import { getCountryFlag } from '../lib/geo';
 import type { Locale, Translations } from '../lib/i18n';
 import type { City, GuessResult } from '../lib/types';
 import { ClimateStripes } from './ClimateStripes';
+import { cityName } from '../lib/placeNames';
 
 export function distanceBandText(band: number, t: Translations): string {
   const km = (index: number) => DISTANCE_BANDS_KM[index]?.toLocaleString() ?? '';
@@ -61,7 +62,7 @@ export function ClimateGuesses({ guesses, targetCity, maxGuesses, locale, t }: C
                     <span className="flex min-w-0 items-center gap-2">
                       <span className="text-xs text-[#8f9dac]">#{guessNumber}</span>
                       <span aria-hidden>{getCountryFlag(city.countryCode)}</span>
-                      <strong className="truncate text-sm text-[#eef1f3]">{city.name}</strong>
+                      <strong className="truncate text-sm text-[#eef1f3]">{cityName(city, locale)}</strong>
                     </span>
                     {isCorrect ? (
                       <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#3FD17C]">
@@ -77,7 +78,7 @@ export function ClimateGuesses({ guesses, targetCity, maxGuesses, locale, t }: C
                   <ClimateStripes
                     temps={city.monthly_temps_c}
                     rain={city.monthly_precip_mm}
-                    label={city.name}
+                    label={cityName(city, locale)}
                     isSmall
                     locale={locale}
                     t={t}

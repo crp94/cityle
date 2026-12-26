@@ -13,6 +13,8 @@ import { evaluateGuess } from '../../../../lib/gameLogic';
 import { getCountryFlag } from '../../../../lib/geo';
 import { getTranslation, Locale, Translations } from '../../../../lib/i18n';
 import { City } from '../../../../lib/types';
+import { labelText } from '../../../../lib/labels';
+import { cityName, countryName } from '../../../../lib/placeNames';
 
 const cities = citiesData as City[];
 
@@ -26,21 +28,23 @@ function CityColumn({ city, t }: { city: City; t: Translations }) {
           {getCountryFlag(city.countryCode)}
         </span>
         <div className="min-w-0">
-          <h2 className="truncate text-lg font-bold text-[#F4F6F8] sm:text-xl">{city.name}</h2>
+          <h2 className="truncate text-lg font-bold text-[#F4F6F8] sm:text-xl">{cityName(city, t.locale)}</h2>
           <p className="truncate text-xs text-[#8f9dac]">
-            {city.country} · {city.continent}
+            {countryName(city, t.locale)} · {labelText(city.continent, t.locale)}
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         <MetricChip
+          locale={t.locale}
           label={t.metroPop}
           value={(city.population_metro / 1_000_000).toFixed(1)}
           unit="M"
           icon={<Users className="h-3.5 w-3.5" />}
         />
         <MetricChip
+          locale={t.locale}
           label={t.pm25Label}
           value={city.pm25_annual_ugm3}
           unit="µg/m³"
@@ -49,12 +53,14 @@ function CityColumn({ city, t }: { city: City; t: Translations }) {
           grade={METRIC_GRADES.pm25(city.pm25_annual_ugm3)}
         />
         <MetricChip
+          locale={t.locale}
           label={t.meanTempLabel}
           value={city.temp_mean_annual_c.toFixed(1)}
           unit="°C"
           icon={<Thermometer className="h-3.5 w-3.5" />}
         />
         <MetricChip
+          locale={t.locale}
           label={t.elevationLabel}
           value={city.elevation_m}
           unit="m"
@@ -62,12 +68,14 @@ function CityColumn({ city, t }: { city: City; t: Translations }) {
           grade={METRIC_GRADES.elevation(city.elevation_m)}
         />
         <MetricChip
+          locale={t.locale}
           label={t.currentKoppenLabel}
           value={city.koppen_current.code}
           subtext={city.koppen_current.name}
           icon={<Compass className="h-3.5 w-3.5" />}
         />
         <MetricChip
+          locale={t.locale}
           label={t.modalShareLabel}
           value={city.transit_active_share_pct}
           unit="%"
@@ -75,6 +83,7 @@ function CityColumn({ city, t }: { city: City; t: Translations }) {
           grade={METRIC_GRADES.modalShare(city.transit_active_share_pct)}
         />
         <MetricChip
+          locale={t.locale}
           label={t.canopyLabel}
           value={city.tree_canopy_pct}
           unit="%"
@@ -151,14 +160,14 @@ export default function AtlasComparePage({
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-3 py-4 sm:px-5 sm:py-6">
         <header className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="stamp text-[#3FD17C]">Cityle Atlas</span>
+            <span className="stamp text-[#3FD17C]">{t.atlasTitle}</span>
             <h1 className="text-xl font-bold text-[#F4F6F8] sm:text-2xl">
               {cityA.name} vs {cityB.name}
             </h1>
           </div>
           <div className="flex items-center gap-3 text-xs font-semibold">
             <Link href="/atlas" className="text-[#3FD17C] hover:text-[#34D67E]">
-              Compare different cities
+              {t.atlasCompareOthers}
             </Link>
             <Link href="/" className="text-[#8f9dac] hover:text-[#F4F6F8]">
               Play Cityle

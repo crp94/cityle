@@ -17,6 +17,7 @@ import {
 } from './CluePanels';
 import { KoppenModal } from './KoppenModal';
 import { UrbanSprawlMap } from './UrbanSprawlMap';
+import { useCityTexts } from '../lib/cityTexts';
 
 interface DossierProps {
   city: City;
@@ -287,7 +288,7 @@ function PinnedHeader({
   if (isPhotoMode) {
     return (
       <div className="flex flex-col gap-1.5">
-        <CityPhoto city={city} spoilerSafe />
+        <CityPhoto city={city} spoilerSafe t={t} />
         <p className="text-center text-[0.68rem] text-[#8a97a5]">{t.photoModePinnedHint}</p>
       </div>
     );
@@ -344,6 +345,7 @@ const DossierGame = ({
   initialBankedTokenCount,
   onTokenStateChange,
 }: DossierProps) => {
+  const texts = useCityTexts(city, locale);
   const [selectedKoppen, setSelectedKoppen] = useState<{ code: string; is2050: boolean } | null>(null);
   // initialUnlockedCategories, when provided, is a resume seed from
   // GameState (see DossierProps) — it's used verbatim (not merged with
@@ -531,7 +533,7 @@ const DossierGame = ({
             <span className="mono text-[0.62rem] font-semibold uppercase tracking-wide text-[#8a97a5]">
               {t.crypticClueLabel}
             </span>
-            <p className="text-xs leading-relaxed text-[#c5ced7]">{city.cryptic_clue}</p>
+            <p className="text-xs leading-relaxed text-[#c5ced7]">{texts.riddle}</p>
           </div>
         </div>
       )}

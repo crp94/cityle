@@ -5,6 +5,7 @@ import { GitCompare } from 'lucide-react';
 import { getCountryFlag } from '../lib/geo';
 import { Translations } from '../lib/i18n';
 import { City } from '../lib/types';
+import { cityName, countryName } from '../lib/placeNames';
 
 interface AlmanacCardProps {
   city: City;
@@ -32,17 +33,17 @@ export function AlmanacCard({ city, t }: AlmanacCardProps) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={city.image_url}
-        alt={city.image_caption || city.name}
+        alt={cityName(city, t.locale)}
         loading="lazy"
         className="h-32 w-full object-cover sm:h-36"
       />
       <div className="flex flex-1 flex-col gap-2.5 p-3">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <div className="truncate text-sm font-semibold text-[#F4F6F8]">{city.name}</div>
+            <div className="truncate text-sm font-semibold text-[#F4F6F8]">{cityName(city, t.locale)}</div>
             <div className="flex min-w-0 items-center gap-1.5 text-xs text-[#8f9dac]">
               <span className="shrink-0 text-sm leading-none">{getCountryFlag(city.countryCode)}</span>
-              <span className="truncate">{city.country}</span>
+              <span className="truncate">{countryName(city, t.locale)}</span>
             </div>
           </div>
           <span className="chip shrink-0">{city.koppen_current.code}</span>
