@@ -97,7 +97,7 @@ export const PLAYLISTS: Playlist[] = [
     id: 'megacities',
     name: 'Megacities',
     blurb:
-      'Twelve of the largest metro populations in the pool, every one north of 20 million people — Tokyo tops it at roughly 37.4 million. Scale like this changes almost everything else about how a city runs.',
+      'Twelve of the largest metro populations in the pool, every one with about 20 million people or more — Tokyo tops it at roughly 37.4 million. Scale like this changes almost everything else about how a city runs.',
     cityIds: toIds(megacities),
   },
   {
@@ -118,7 +118,7 @@ export const PLAYLISTS: Playlist[] = [
     id: 'fastest-warming',
     name: 'Fastest-Warming Futures',
     blurb:
-      'Twelve cities carrying this dataset’s steepest modelled 2050 temperature anomaly, each around +3.0 to +3.2°C — Ulaanbaatar and Anchorage lead the list. A modelled, directional estimate for play, not a locked-in prediction for any named city.',
+      'The twelve cities in the pool with the most projected warming by 2050, between +2.7 and +3.3°C, with Montreal and Kabul in the lead. These are model estimates if emissions stay high, not a certain prediction for any city.',
     cityIds: toIds(fastestWarming),
   },
   {
@@ -132,7 +132,7 @@ export const PLAYLISTS: Playlist[] = [
     id: 'driest-cities',
     name: 'Driest Cities on the Map',
     blurb:
-      'Twelve of the pool’s driest cities by annual precipitation, from Antofagasta at 4.4mm up to Khartoum at 120.4mm — a fraction of what most of the other 255 cities receive in a year. Desert climates that still support millions of people.',
+      'Twelve of the pool’s driest cities by annual precipitation, from Lima at about 3mm up to Khartoum at about 120mm — a fraction of what most of the other 255 cities receive in a year. Desert climates that still support millions of people.',
     cityIds: toIds(driestCities),
   },
 ];

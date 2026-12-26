@@ -12,6 +12,9 @@ const EXTRA_IDENTIFIERS: Record<string, string[]> = {
   'casablanca-ma': ['Moroccan'],
   'naples-it': ['Neapolitan'],
   'venice-it': ['Venetian'],
+  'santa-cruz-de-la-sierra-bo': ['Santa Cruz'],
+  'xian-cn': ['Xi’an'],
+  'fez-ma': ['Fes el-Bali'],
 };
 
 const fold = (text: string) =>
