@@ -6,7 +6,7 @@ import { BookOpen, Search, X } from 'lucide-react';
 import citiesData from '../../data/curated-cities.json';
 import { AlmanacCard } from '../../components/AlmanacCard';
 import { getTranslation, Locale, Translations } from '../../lib/i18n';
-import { normalizeForSearch } from '../../lib/citySearch';
+import { matchesCity } from '../../lib/citySearch';
 import { City, Continent } from '../../lib/types';
 
 const cities = citiesData as City[];
@@ -127,7 +127,7 @@ export default function AlmanacPage() {
   const [selectedTiers, setSelectedTiers] = useState<Set<PopulationTier>>(new Set());
 
   const filteredCities = useMemo(() => {
-    const cleanQuery = normalizeForSearch(query);
+    const cleanQuery = query.trim();
     return cities.filter((city) => {
       if (selectedContinents.size > 0 && !selectedContinents.has(city.continent)) return false;
 
@@ -141,7 +141,7 @@ export default function AlmanacPage() {
 
       if (cleanQuery.length > 0) {
         const matches =
-          normalizeForSearch(city.name).includes(cleanQuery) || normalizeForSearch(city.country).includes(cleanQuery);
+          matchesCity(city, cleanQuery);
         if (!matches) return false;
       }
 
