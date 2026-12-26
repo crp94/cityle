@@ -107,7 +107,7 @@ export const UrbanSprawlMap: React.FC<UrbanSprawlMapProps> = ({
       <div className="relative aspect-video w-full overflow-hidden rounded border border-[rgba(232,236,240,0.1)] bg-[#090d12] select-none">
         {isUnlocked ? (
           <>
-            <div ref={containerRef} role="img" aria-label={t.visualClueTitle} className="absolute inset-0" />
+            <div ref={containerRef} role="img" aria-label={t.visualClueTitle} className="h-full w-full" />
             {hasFailed && (
               <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-[#aab6c2]">
                 {t.mapUnavailable}
@@ -161,14 +161,6 @@ export const UrbanSprawlMap: React.FC<UrbanSprawlMapProps> = ({
               <Compass className="w-3 h-3 text-[#3FD17C]" />
               <span>N</span>
             </div>
-            <a
-              href="https://openfreemap.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded bg-[#10141C]/90 px-1.5 py-1 text-[0.62rem] text-[#aab6c2] underline underline-offset-2"
-            >
-              <span className="hidden sm:inline">OpenFreeMap © OpenMapTiles · </span>© OpenStreetMap
-            </a>
           </>
         ) : (
           /* Locked State Frosted Overlay */
@@ -202,6 +194,22 @@ export const UrbanSprawlMap: React.FC<UrbanSprawlMapProps> = ({
           </div>
         )}
       </div>
+      {isUnlocked && (
+        <p className="text-[0.68rem] text-[#8f9dac]">
+          <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            OpenFreeMap
+          </a>{' '}
+          © OpenMapTiles ·{' '}
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            © OpenStreetMap
+          </a>
+        </p>
+      )}
     </div>
   );
 };

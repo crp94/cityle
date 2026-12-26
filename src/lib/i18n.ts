@@ -575,7 +575,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     cityIdentified: 'CITY LOCKED IN.',
     mysteryRevealed: "OUT OF GUESSES. HERE'S THE CITY.",
     solvedInGuesses: 'Solved in {n}/6 guesses',
-    completedAttempts: 'Completed all 6 attempts',
+    completedAttempts: 'Not found after {n} guesses',
     planningFact: 'Planning Fact',
     shareGrid: 'SHARE SCORE GRID',
     shareResultCard: 'SHARE RESULT',
@@ -890,7 +890,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     winHeadline6: 'PHEW.',
     winSubline6: 'Last guess. Heart rate: elevated. City: identified.',
     lossHeadline: 'NO DICE.',
-    lossSubline: "Six guesses, zero hits. Here's the city — go see what you missed.",
+    lossSubline: 'No luck this time. Here’s the city: go see what you missed.',
     lossStreakSubline: "That's a {n}-day streak gone. New one starts the second you hit play.",
 
     // Comparison Matrix near-miss
@@ -1059,7 +1059,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     cityIdentified: 'CIUDAD LOCALIZADA.',
     mysteryRevealed: 'SIN INTENTOS. AQUÍ TIENES LA CIUDAD.',
     solvedInGuesses: 'Resuelto en {n}/6 intentos',
-    completedAttempts: 'Completados los 6 intentos',
+    completedAttempts: 'No encontrada tras {n} intentos',
     planningFact: 'Dato Urbanístico',
     shareGrid: 'COMPARTIR RESULTADOS',
     shareResultCard: 'COMPARTIR RESULTADO',
@@ -1374,7 +1374,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     winHeadline6: 'UF.',
     winSubline6: 'Último intento. Pulso a mil. Ciudad identificada.',
     lossHeadline: 'NADA.',
-    lossSubline: 'Seis intentos, cero aciertos. Aquí tienes la ciudad—a ver qué se te escapó.',
+    lossSubline: 'Esta vez no ha habido suerte. Aquí tienes la ciudad: mira lo que te has perdido.',
     lossStreakSubline: 'Se te fue una racha de {n} días. La próxima empieza en cuanto le des a jugar.',
 
     // Comparativa: casi acierto
@@ -1543,7 +1543,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     cityIdentified: 'CITTÀ INDIVIDUATA.',
     mysteryRevealed: 'TENTATIVI FINITI. ECCO LA CITTÀ.',
     solvedInGuesses: 'Risolto in {n}/6 tentativi',
-    completedAttempts: 'Completati tutti i 6 tentativi',
+    completedAttempts: 'Non trovata dopo {n} tentativi',
     planningFact: 'Dato Urbanistico',
     shareGrid: 'CONDIVIDI RISULTATO',
     shareResultCard: 'CONDIVIDI SCHEDA RISULTATO',
@@ -1858,7 +1858,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     winHeadline6: 'UFF.',
     winSubline6: 'Ultimo tentativo. Battito a mille. Città identificata.',
     lossHeadline: 'NIENTE DA FARE.',
-    lossSubline: 'Sei tentativi, zero centri. Ecco la città—vai a vedere cosa ti sei perso.',
+    lossSubline: 'Stavolta è andata male. Ecco la città: vai a vedere cosa ti sei perso.',
     lossStreakSubline: "Se n'è andata una serie di {n} giorni. La prossima parte appena premi play.",
 
     // Confronto: quasi centrato

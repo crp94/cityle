@@ -157,7 +157,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({
               role="tab"
               aria-selected={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 rounded px-2 py-1.5 text-xs font-semibold transition-colors ${
+              className={`flex-1 flex min-w-0 flex-col items-center justify-center gap-1 rounded px-1 py-1.5 text-[0.68rem] sm:flex-row sm:gap-1.5 sm:px-2 sm:text-xs font-semibold transition-colors ${
                 activeTab === tab.id ? 'bg-[#F4F6F8] text-[#0A0C10]' : 'text-[#96a3af] hover:text-white'
               }`}
             >

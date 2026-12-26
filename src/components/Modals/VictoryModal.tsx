@@ -211,7 +211,7 @@ export const VictoryModal = ({
             {getCountryFlag(targetCity.countryCode)} {targetCity.name}
           </p>
           <p className="mt-1 text-sm text-[#9aa7b3]">
-            {targetCity.country} · {targetCity.continent} · {won ? t.solvedInGuesses.replace('{n}', String(guesses.length)) : t.completedAttempts}
+            {targetCity.country} · {targetCity.continent} · {won ? t.solvedInGuesses.replace('{n}', String(guesses.length)) : t.completedAttempts.replace('{n}', String(guesses.length))}
           </p>
         </div>
 

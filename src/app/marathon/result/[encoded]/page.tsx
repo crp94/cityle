@@ -82,7 +82,7 @@ export default async function MarathonResultPage({ params }: MarathonResultPageP
             </thead>
             <tbody>
               {rounds.map((round, index) => (
-                <tr key={`${round.targetCity.id}-${index}`} className="border-b border-white/6 last:border-0">
+                <tr key={index} className="border-b border-white/6 last:border-0">
                   <td className="py-2 pr-2">
                     <span className="inline-flex items-center gap-1.5">
                       {!hidesAnswers && <span aria-hidden>{getCountryFlag(round.targetCity.countryCode)}</span>}
