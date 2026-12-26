@@ -187,6 +187,9 @@ export type GameMode = 'daily' | 'unlimited' | 'archive' | 'challenge' | 'photo'
 
 export type Difficulty = 'standard' | 'hard';
 
+/** 'climate': match the city's climate, clues cost points. 'classic': exact distance and direction, clue tokens. */
+export type Rules = 'climate' | 'classic';
+
 export interface GameState {
   mode: GameMode;
   dailyNumber: number;
@@ -197,6 +200,8 @@ export interface GameState {
   completedAt?: string;
   // Defaults to 'standard' when absent on old saves — fully backward compatible.
   difficulty?: Difficulty;
+  /** Absent on games started before the climate rules existed: those are classic games. */
+  rules?: Rules;
   // Lives mode (an orthogonal extension of Hard Mode, see GameSettings.livesMode
   // in storage.ts): remaining lives for the current game, starting at
   // LIVES_MODE_START_COUNT (gameLogic.ts) and decremented whenever
