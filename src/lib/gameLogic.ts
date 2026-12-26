@@ -14,6 +14,7 @@ import {
 } from './geo';
 import { assertNever } from './exhaustive';
 import { climateMatch, matchSquares, MAX_POINTS } from './climateRules';
+import { DAILY_POOL, findPoolCity, getCycleInfo, poolForCycle, seededShuffle, type DailyPoolGroup } from './dailyPool';
 import { SITE_URL } from './siteUrl';
 
 /**
@@ -37,48 +38,11 @@ export function getDateForDailyNumber(dailyNumber: number): Date {
   return new Date(epoch + (safeDay - 1) * 24 * 60 * 60 * 1000);
 }
 
-/**
- * Returns the 1-indexed cycle number and 1-indexed position within that
- * cycle's shuffle for a given daily puzzle number, given the current pool
- * size. Mirrors the cycle/indexInCycle math in getDailyTargetCity below.
- */
-export function getCycleInfo(
-  dailyNumber: number,
-  poolSize: number
-): { cycle: number; position: number; poolSize: number } {
-  const safeDay = Math.max(1, Math.floor(dailyNumber));
-  const safePoolSize = Math.max(1, Math.floor(poolSize));
-  const cycle = Math.floor((safeDay - 1) / safePoolSize) + 1;
-  const position = ((safeDay - 1) % safePoolSize) + 1;
-  return { cycle, position, poolSize: safePoolSize };
-}
-
-function seededRandom(seed: number): number {
-  let t = (seed += 0x6d2b79f5);
-  t = Math.imul(t ^ (t >>> 15), t | 1);
-  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-}
-
-/**
- * Picks from a deterministic shuffled cycle. Every city appears once before
- * the pool repeats, while each cycle uses a new order.
- */
-export function getDailyTargetCity(cities: City[], dailyNumber: number): City {
-  if (!cities.length) throw new Error('City dataset is empty');
-  const safeDay = Math.max(1, Math.floor(dailyNumber));
-  const cycle = Math.floor((safeDay - 1) / cities.length);
-  const indexInCycle = (safeDay - 1) % cities.length;
-  const shuffled = [...cities];
-  let seed = cycle * 7919 + 42;
-
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    seed += 1;
-    const swapIndex = Math.floor(seededRandom(seed) * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-  }
-
-  return shuffled[indexInCycle];
+/** The city of a daily. It depends on the daily pool only; `cities` is where its data is looked up. */
+export function getDailyTargetCity(cities: City[], dailyNumber: number, pool: DailyPoolGroup[] = DAILY_POOL): City {
+  const { cycle, position } = getCycleInfo(dailyNumber, pool);
+  const order = seededShuffle(poolForCycle(cycle, pool), (cycle - 1) * 7919 + 42);
+  return findPoolCity(cities, order[position - 1]);
 }
 
 /**

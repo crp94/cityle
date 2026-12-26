@@ -36,6 +36,8 @@ The selection and editorial planning facts live in `src/scripts/buildCuratedCiti
 
 The curation step is typed against the game's own `City` type, so every enum field (climate tiers, risk levels, morphology, continent, and more) is checked at compile time. On top of that, it runtime-validates required fields and plausible numeric ranges, reconciles each annual rainfall figure and each annual mean temperature against their twelve monthly values, checks that every Köppen code's hand-typed group label actually matches the code (e.g. `Csa` must be labelled "C: Temperate"), guards against incomplete or fallback photo metadata — a city either ships all four `image_*` fields with a verified, credited photo, or none at all — asserts every image URL in the pool is unique (no city can silently reuse another's photo), and flags any two cities whose coordinates fall within ~25km of each other as likely duplicates or same-metro suburbs.
 
+The daily and the marathon do not draw from the catalogue but from `src/data/daily-pool.json`, so changing the catalogue never moves a puzzle. To let new cities in, append a group there with a `fromCycle` that has not started yet; the rules are in `src/lib/dailyPool.ts`.
+
 ## Data status
 
 Cityle is a game, not a scientific dataset. Coordinates and broad profiles are curated for play. Climate, air quality, city size and country figures have named sources, listed in the game's Help. Mobility, tree cover, heat island, water stress and flood risk are still estimates typed by hand, and the game says so.

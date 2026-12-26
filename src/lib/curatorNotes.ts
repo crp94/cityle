@@ -206,9 +206,9 @@ export const CURATOR_NOTES: CuratorNote[] = [
 
 /**
  * Deterministic by day — every player sees the same "featured" note on the
- * same date, cycling through the pool once before repeating. Mirrors the
- * simple `(dailyNumber - 1) % poolSize` cadence `getCycleInfo` already uses
- * in gameLogic.ts, just applied to this pool instead of the city list.
+ * same date, cycling through the pool once before repeating. Adding a note
+ * moves which one is featured; that is fine, as no saved game or score
+ * depends on it (the daily city has its own fixed list, see dailyPool.ts).
  * Callers resolve `dailyNumber` themselves (typically via
  * `getDailyGameNumber` from gameLogic.ts) rather than this function
  * importing it directly, keeping this module decoupled from the calendar.

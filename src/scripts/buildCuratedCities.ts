@@ -6,6 +6,7 @@ import { classifyKoppen } from '../lib/classifyKoppen';
 import { climateMatchPct, type MonthlyClimate } from '../lib/climateMatch';
 import { KOPPEN_EXPLANATIONS } from '../lib/koppen';
 import { calculateDistanceKm } from '../lib/geo';
+import { DAILY_POOL } from '../lib/dailyPool';
 import { leaksCity, redactCity } from '../lib/clueRedaction';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -72,7 +73,8 @@ const GENERIC_EDUCATIONAL_DEBRIEF_FALLBACK =
   'Cityle combines a curated city profile with modelled climate and urban indicators. Use the values as directional clues for play, not as a research or planning dataset.';
 
 /**
- * The 255 cities, in the order the daily puzzle depends on. Climate comes from `climate.json`,
+ * The catalogue. The daily puzzle draws from `src/data/daily-pool.json`, so a city added here is not played
+ * as a daily until it is added there too. Climate comes from `climate.json`,
  * PM2.5 from `air.json`, people from `people.json` and country figures from `countries.json`. The other
  * numbers (mobility, trees, heat island, water, flood risk) are estimates typed by hand, without a source.
  */
@@ -6430,6 +6432,10 @@ const ids = new Set(curated.map((c) => c.id));
 const EXPECTED_CITY_COUNT = 255;
 if (curated.length !== EXPECTED_CITY_COUNT || ids.size !== curated.length) {
   throw new Error(`Expected ${EXPECTED_CITY_COUNT} unique cities, received ${curated.length}/${ids.size}`);
+}
+
+for (const id of DAILY_POOL.flatMap((group) => group.cityIds)) {
+  if (!ids.has(id)) throw new Error(`"${id}" is in the daily pool, so it cannot leave the catalogue`);
 }
 
 for (const city of curated) {

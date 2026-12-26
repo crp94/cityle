@@ -5,23 +5,24 @@ import { MarathonState } from './types';
 
 describe('getMarathonCities', () => {
   const cities = makeCities(20);
+  const pool = [{ fromCycle: 1, cityIds: cities.map((city) => city.id) }];
 
   it('is deterministic: the same marathonNumber always returns the same sequence', () => {
-    const first = getMarathonCities(7, cities, 5).map((c) => c.id);
-    const second = getMarathonCities(7, cities, 5).map((c) => c.id);
+    const first = getMarathonCities(7, cities, 5, pool).map((c) => c.id);
+    const second = getMarathonCities(7, cities, 5, pool).map((c) => c.id);
     expect(second).toEqual(first);
   });
 
   it('returns distinct cities (no duplicates) for a given call', () => {
-    const result = getMarathonCities(11, cities, 5);
+    const result = getMarathonCities(11, cities, 5, pool);
     const ids = result.map((c) => c.id);
     expect(ids.length).toBe(5);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('different marathonNumbers tend to produce different sequences (spot check)', () => {
-    const a = getMarathonCities(1, cities, 5).map((c) => c.id);
-    const b = getMarathonCities(2, cities, 5).map((c) => c.id);
+    const a = getMarathonCities(1, cities, 5, pool).map((c) => c.id);
+    const b = getMarathonCities(2, cities, 5, pool).map((c) => c.id);
     expect(a).not.toEqual(b);
   });
 });

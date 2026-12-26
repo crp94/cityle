@@ -921,7 +921,6 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
         key={dailyNumber}
         isOpen={isArchiveModalOpen}
         onClose={() => setIsArchiveModalOpen(false)}
-        cities={cities}
         currentDailyNumber={dailyNumber}
         onSelectDay={handleSelectArchiveDay}
         locale={locale}
