@@ -57,24 +57,12 @@ export const MetricChip: React.FC<MetricChipProps> = ({
           : 'border-[rgba(232,236,240,0.09)] bg-[#10141C]/70 hover:border-[rgba(232,236,240,0.18)]'
       }`}
     >
-      {/* Top row: Icon, Label & Grade Badge */}
-      <div className="flex items-center justify-between gap-1 mb-1">
-        <span className="stamp flex min-w-0 items-center gap-1 text-[0.65rem] text-[#8f9dac]">
+      <div className="mb-1">
+        <span className="stamp flex min-w-0 items-center gap-1 text-[0.65rem] leading-tight text-[#8f9dac]">
           {icon}
-          <span className="min-w-0 truncate">{label}</span>
+          <span className="min-w-0 break-words">{label}</span>
           {interactive && <Info className="h-3 w-3 shrink-0 text-[#3FD17C]" aria-hidden />}
         </span>
-        {displayBadge && (
-          <span className="flex min-w-0 max-w-[50%] shrink-0 flex-col items-end gap-0.5">
-            {displayBadge && (
-              <span
-                className={`mono w-full min-w-0 shrink-0 truncate rounded border px-1.5 py-0.5 text-[0.62rem] font-semibold ${getBadgeClass()}`}
-              >
-                {displayBadge}
-              </span>
-            )}
-          </span>
-        )}
       </div>
 
       {/* Value with color dot if graded */}
@@ -96,6 +84,12 @@ export const MetricChip: React.FC<MetricChipProps> = ({
           <span className="mono text-xs text-[#9aa7b3]">{unit}</span>
         )}
       </div>
+
+      {displayBadge && (
+        <span className={`mono mt-1 self-start rounded border px-1.5 py-0.5 text-[0.62rem] font-semibold ${getBadgeClass()}`}>
+          {displayBadge}
+        </span>
+      )}
 
       {poolNote && <span className="mt-1 text-[0.68rem] leading-snug text-[#8f9dac]">{poolNote}</span>}
 

@@ -217,7 +217,7 @@ export const Sparkline: React.FC<SparklineProps> = ({
             textAnchor="start"
             fontFamily="Space Mono, monospace"
           >
-            {maxPrecip}mm
+            {Math.round(maxPrecip)}mm
           </text>
           <text
             x={svgWidth - padRight + 4}

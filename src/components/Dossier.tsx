@@ -6,10 +6,8 @@ import {
   Building2,
   CloudRain,
   Compass,
-  Droplets,
   Flame,
   Footprints,
-  Gauge,
   Globe,
   Globe2,
   Landmark,
@@ -94,7 +92,7 @@ interface DossierProps {
 // unlocked, no token cost) but is gated behind the player's first token in
 // Hard Mode, exactly like the other five. Bonus Insight is reachable only
 // once guessCount hits 6 (the final guess) or later, giving the 5 dead
-// colorGrading functions (gdp/coastalRisk/aridity/carbonFootprint/warmingRate)
+// colorGrading functions (gdp/coastalRisk/carbonFootprint)
 // their first real home in the app.
 // Exported so GameApp.tsx (and anything else persisting/restoring the token
 // economy) can type its own mirror of this state and validate persisted
@@ -401,6 +399,34 @@ export const Dossier = (props: DossierProps) => (
   />
 );
 
+const signed = (value: number) => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value)}`;
+
+function rangeText(t: Translations, range?: [number, number], format: (value: number) => string = String): string | undefined {
+  return range && t.rangeLabel.replace('{low}', format(range[0])).replace('{high}', format(range[1]));
+}
+
+/** Says where the temperature and rain values come from. Station names often give the city away. */
+function ClimateSources({ city, showStation, t }: { city: City; showStation: boolean; t: Translations }) {
+  if (!city.climate_sources) return null;
+  const { temp, rain } = city.climate_sources;
+  const text = {
+    normals: t.climateSourceNormals,
+    archive: t.climateSourceArchive,
+    grid: t.climateSourceGrid,
+  };
+  return (
+    <ul className="text-xs leading-relaxed text-[#8f9dac]">
+      {([[t.temperatureLabel, temp], [t.rainfallLabel, rain]] as const).map(([label, source]) => (
+        <li key={label}>
+          {label}: {text[source.kind].replace('{years}', source.years.replace('-', '–'))}
+          {showStation && source.station && ` · ${source.station}, ${source.km} km`}
+        </li>
+      ))}
+      <li>{t.pm25Label}: {t.estimateNoSource}</li>
+    </ul>
+  );
+}
+
 const DossierGame = ({
   city,
   guessCount,
@@ -564,6 +590,7 @@ const DossierGame = ({
         showFuture={unlockedCategories.has('2050Outlook')}
         t={t}
       />
+      <ClimateSources city={city} showStation={isRevealed} t={t} />
     </Section>
   );
 
@@ -575,6 +602,7 @@ const DossierGame = ({
         <MetricChip label={t.giniLabel} value={city.gini_tier} subtext={t.directionalInequality} icon={<Building2 className="h-3.5 w-3.5" />} />
         <MetricChip label={t.medianAgeLabel} value={city.median_age} unit="yr" />
       </div>
+      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.estimatesNote}</p>
     </Section>
   );
 
@@ -590,6 +618,7 @@ const DossierGame = ({
           always render completely when this tab is active — never truncated
           or summarized. */}
       <EverydayAccess city={city} t={t} />
+      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.estimatesNote}</p>
     </Section>
   );
 
@@ -612,19 +641,27 @@ const DossierGame = ({
         </button>
         <MetricChip
           label={t.tempAnomalyLabel}
-          value={`${city.temp_2050_anomaly_c >= 0 ? '+' : ''}${city.temp_2050_anomaly_c.toFixed(1)}`}
+          value={signed(city.temp_2050_anomaly_c)}
           unit="°C"
+          subtext={rangeText(t, city.temp_2050_anomaly_range_c, signed)}
           grade={METRIC_GRADES.tempAnomaly(city.temp_2050_anomaly_c)} poolNote={poolNote(t, 'temp_2050_anomaly_c', city.temp_2050_anomaly_c)}
         />
-        <MetricChip label={t.rainShiftLabel} value={`${city.precip_2050_shift_pct > 0 ? '+' : ''}${city.precip_2050_shift_pct}`} unit="%" />
-        <MetricChip
-          label={t.heatwaveLabel}
-          value={city.heatwave_days_above_35c_2050 ?? '—'}
-          unit="d"
-          grade={city.heatwave_days_above_35c_2050 != null ? METRIC_GRADES.heatwaveDays(city.heatwave_days_above_35c_2050) : undefined} poolNote={poolNote(t, 'heatwave_days_above_35c_2050', city.heatwave_days_above_35c_2050)}
-        />
+        <MetricChip label={t.rainShiftLabel} value={signed(city.precip_2050_shift_pct)} unit="%" subtext={rangeText(t, city.precip_2050_shift_range_pct, signed)} />
+        {city.hottest_month_high_c != null && city.hottest_month_high_2050_c != null && (
+          <MetricChip
+            label={t.hottestMonthLabel}
+            value={city.hottest_month_high_2050_c.toFixed(1)}
+            unit="°C"
+            subtext={`${rangeText(t, city.hottest_month_high_2050_range_c)} · ${t.todayValueLabel.replace('{n}', city.hottest_month_high_c.toFixed(1))}`}
+            poolNote={poolNote(t, 'hottest_month_high_2050_c', city.hottest_month_high_2050_c)}
+          />
+        )}
       </div>
-      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.futureEstimatesDisclaimer}</p>
+      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.futureEstimatesDisclaimer}
+        {city.temp_2050_anomaly_low_emissions_c != null &&
+          ` ${t.lowEmissionsNote.replace('{n}', city.temp_2050_anomaly_low_emissions_c.toFixed(1))}`}
+        {(city.temp_2050_anomaly_low_emissions_c ?? 0) > city.temp_2050_anomaly_c && ` ${t.lowEmissionsWarmerNote}`}
+      </p>
     </Section>
   );
 
@@ -659,14 +696,6 @@ const DossierGame = ({
           icon={<Waves className="h-3.5 w-3.5" />}
           grade={METRIC_GRADES.coastalRisk(city.coastal_flood_risk)}
         />
-        {city.aridity_index != null && (
-          <MetricChip
-            label={t.aridityLabel}
-            value={city.aridity_index}
-            icon={<Droplets className="h-3.5 w-3.5" />}
-            grade={METRIC_GRADES.aridity(city.aridity_index)}
-          />
-        )}
         {city.carbon_footprint_tco2e_capita != null && (
           <MetricChip
             label={t.carbonLabel}
@@ -676,21 +705,8 @@ const DossierGame = ({
             grade={METRIC_GRADES.carbonFootprint(city.carbon_footprint_tco2e_capita)} poolNote={poolNote(t, 'carbon_footprint_tco2e_capita', city.carbon_footprint_tco2e_capita)}
           />
         )}
-        {city.warming_rate_c_per_decade != null && (
-          <MetricChip
-            label={t.warmingRateLabel}
-            value={city.warming_rate_c_per_decade.toFixed(2)}
-            unit="°C/dec"
-            icon={<Gauge className="h-3.5 w-3.5" />}
-            grade={METRIC_GRADES.warmingRate(city.warming_rate_c_per_decade)}
-          />
-        )}
       </div>
-      {/* Climate analogues (Bastin et al. 2019, PLOS ONE): fully authored,
-          per-city data that had no home anywhere in the app until now. Both
-          fields are optional — a handful of cities lack one or both — so
-          each chip (and the whole block) is omitted rather than showing a
-          placeholder when its analogue is missing. */}
+      <p className="text-xs leading-relaxed text-[#8f9dac]">{t.estimatesNote}</p>
       {(city.analogue_current || city.analogue_2050) && (
         <div className="flex flex-col gap-1.5">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -698,7 +714,7 @@ const DossierGame = ({
               <MetricChip
                 label={t.currentClimateTwin}
                 value={city.analogue_current.cityName}
-                subtext={`${city.analogue_current.country} · ${city.analogue_current.similarityPct}% match`}
+                subtext={`${city.analogue_current.country} · ${t.climateMatchLabel.replace('{n}', String(city.analogue_current.similarityPct))}`}
                 icon={<Globe className="h-3.5 w-3.5" />}
               />
             )}
@@ -706,7 +722,7 @@ const DossierGame = ({
               <MetricChip
                 label={t.futureClimateAnalogue}
                 value={city.analogue_2050.cityName}
-                subtext={`${city.analogue_2050.country} · ${city.analogue_2050.similarityPct}% match`}
+                subtext={`${city.analogue_2050.country} · ${t.climateMatchLabel.replace('{n}', String(city.analogue_2050.similarityPct))}`}
                 icon={<Globe2 className="h-3.5 w-3.5" />}
               />
             )}

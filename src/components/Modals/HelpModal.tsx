@@ -81,9 +81,11 @@ export const HelpModal = ({ isOpen, onClose, onOpenWelcome, t }: HelpModalProps)
           <section>
             <h3 className="text-sm font-semibold text-[#eef1f3]">{t.referencesAndAttribution}</h3>
             <ul className="mt-2 space-y-2 text-xs text-[#aeb8c2]">
+              <li>{t.sourceClimateToday}</li>
+              <li>{t.sourceProjections}</li>
               <li>{t.sourceKoppen}</li>
-              <li>{t.sourceAir}</li>
-              <li>{t.sourceSocio}</li>
+              <li>{t.sourceAnalogues}</li>
+              <li>{t.sourceEstimates}</li>
               <li>{t.osmCartoAttribution}</li>
               <li>
                 {t.accessUnscoredNote}

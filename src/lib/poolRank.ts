@@ -12,7 +12,7 @@ export type RankedField =
   | 'tree_canopy_pct'
   | 'uhi_index_c'
   | 'temp_2050_anomaly_c'
-  | 'heatwave_days_above_35c_2050'
+  | 'hottest_month_high_2050_c'
   | 'gdp_per_capita_ppp'
   | 'carbon_footprint_tco2e_capita';
 
