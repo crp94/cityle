@@ -23,7 +23,6 @@ type KoppenGroup = (typeof KOPPEN_GROUPS)[number];
 const MEGACITY_MIN = 10_000_000;
 const LARGE_MIN = 3_000_000;
 const MID_MIN = 1_000_000;
-const SMALL_MID_MIN = 250_000;
 
 type PopulationTier = 'megacity' | 'large' | 'mid' | 'small-mid';
 const POPULATION_TIERS: PopulationTier[] = ['megacity', 'large', 'mid', 'small-mid'];
@@ -40,12 +39,11 @@ const POPULATION_TIERS: PopulationTier[] = ['megacity', 'large', 'mid', 'small-m
 // requests bounded regardless of how the grid is used.
 const PAGE_SIZE = 48;
 
-function getPopulationTier(populationMetro: number): PopulationTier | null {
+function getPopulationTier(populationMetro: number): PopulationTier {
   if (populationMetro >= MEGACITY_MIN) return 'megacity';
   if (populationMetro >= LARGE_MIN) return 'large';
   if (populationMetro >= MID_MIN) return 'mid';
-  if (populationMetro >= SMALL_MID_MIN) return 'small-mid';
-  return null;
+  return 'small-mid';
 }
 
 function tierLabel(tier: PopulationTier, t: Translations): string {
@@ -136,8 +134,7 @@ export default function AlmanacPage() {
       if (selectedGroups.size > 0 && !selectedGroups.has(group)) return false;
 
       if (selectedTiers.size > 0) {
-        const tier = getPopulationTier(city.population_metro);
-        if (!tier || !selectedTiers.has(tier)) return false;
+        if (!selectedTiers.has(getPopulationTier(city.population_metro))) return false;
       }
 
       if (cleanQuery.length > 0) {

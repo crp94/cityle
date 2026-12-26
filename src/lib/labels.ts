@@ -18,6 +18,7 @@ const LABELS: Record<string, [es: string, it: string]> = {
   High: ['Alto', 'Alto'],
   Severe: ['Grave', 'Grave'],
   'Extremely High': ['Muy alto', 'Molto alto'],
+
   'Low (<0.30)': ['Baja (<0,30)', 'Bassa (<0,30)'],
   'Moderate (0.30-0.40)': ['Moderada (0,30-0,40)', 'Moderata (0,30-0,40)'],
   'High (0.40-0.50)': ['Alta (0,40-0,50)', 'Alta (0,40-0,50)'],
@@ -25,9 +26,7 @@ const LABELS: Record<string, [es: string, it: string]> = {
 
   // Air
   Good: ['Bueno', 'Buono'],
-  'Unhealthy (Sensitive)': ['Dañino (grupos sensibles)', 'Malsano (gruppi sensibili)'],
   Unhealthy: ['Dañino', 'Malsano'],
-  'Very Unhealthy': ['Muy dañino', 'Molto malsano'],
   Hazardous: ['Peligroso', 'Pericoloso'],
   'Optimal (WHO)': ['Óptimo (OMS)', 'Ottimo (OMS)'],
 
@@ -114,4 +113,17 @@ export const decimals = (text: string, locale: Locale) => (locale === 'en' ? tex
 /** The label in the player's language. Text that is not a known label comes back as it is. */
 export function labelText(label: string, locale: Locale): string {
   return locale === 'en' ? label : LABELS[label]?.[locale === 'es' ? 0 : 1] ?? label;
+}
+
+/** A band and not the decimal, because Gini figures differ by source, year and what is measured. */
+export function giniTier(gini: number): string {
+  if (gini < 0.3) return 'Low (<0.30)';
+  if (gini < 0.4) return 'Moderate (0.30-0.40)';
+  if (gini < 0.5) return 'High (0.40-0.50)';
+  return 'Very High (>0.50)';
+}
+
+/** Millions of people: one decimal, or two below a million so that small cities do not all read 0.1. */
+export function millions(population: number): string {
+  return (population / 1_000_000).toFixed(population < 1_000_000 ? 2 : 1);
 }

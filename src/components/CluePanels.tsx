@@ -17,7 +17,7 @@ import {
   Waves,
   Wind,
 } from 'lucide-react';
-import { METRIC_GRADES } from '../lib/colorGrading';
+import { METRIC_GRADES, type MetricGrade } from '../lib/colorGrading';
 import { Translations } from '../lib/i18n';
 import { percentBelow, type RankedField } from '../lib/poolRank';
 import { City } from '../lib/types';
@@ -27,11 +27,44 @@ import { MetricChip } from './MetricChip';
 import { Sparkline } from './Sparkline';
 import { useCityTexts } from '../lib/cityTexts';
 import { analogueName, countryName } from '../lib/placeNames';
-import { decimals } from '../lib/labels';
+import { decimals, giniTier, millions } from '../lib/labels';
 
 function poolNote(t: Translations, field: RankedField, value: number | undefined): string | undefined {
   if (value == null) return undefined;
   return t.higherThanPool.replace('{n}', String(percentBelow(field, value)));
+}
+
+/** A figure of the whole country, with its year; a dash where there is no recent one. */
+function CountryChip({
+  t,
+  label,
+  figure,
+  format,
+  unit,
+  icon,
+  gradeOf,
+}: {
+  t: Translations;
+  label: string;
+  figure?: [value: number, year: number];
+  format: (value: number) => string;
+  unit?: string;
+  icon?: ReactNode;
+  gradeOf?: (value: number) => MetricGrade;
+}) {
+  if (!figure) return <MetricChip locale={t.locale} label={label} value="—" subtext={t.noRecentFigure} icon={icon} />;
+  const [value, year] = figure;
+  return (
+    <MetricChip
+      locale={t.locale}
+      label={label}
+      value={format(value)}
+      unit={unit}
+      subtext={t.wholeCountry.replace('{year}', String(year))}
+      icon={icon}
+      grade={gradeOf?.(value)}
+    />
+  );
 }
 
 function Section({
@@ -79,7 +112,7 @@ function ClimateSources({ city, showStation, t }: { city: City; showStation: boo
           {showStation && source.station && ` · ${source.station}, ${source.km} km`}
         </li>
       ))}
-      <li>{t.pm25Label}: {t.estimateNoSource}</li>
+      <li>{t.pm25Label}: {t.pm25Source}</li>
     </ul>
   );
 }
@@ -119,18 +152,30 @@ export const ClimateAirPanel = ({ city, isRevealed, showFuture, t }: PanelProps 
   );
 };
 
-export const PeopleEconomyPanel = ({ city, t }: PanelProps) => (
+export const PeopleEconomyPanel = ({ city, t }: PanelProps) => {
+  const populationSource = {
+    agglomeration: t.populationSourceAgglomeration,
+    'dense-city': t.populationSourceDense,
+    national: t.populationSourceNational,
+  };
+  return (
   <Section index={2} title={t.panel2Title}>
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-      <MetricChip locale={t.locale} label={t.metroPop} value={(city.population_metro / 1_000_000).toFixed(1)} unit="M" icon={<Users className="h-3.5 w-3.5" />} />
-      <MetricChip locale={t.locale} label={t.densityLabel} value={city.density_urban_pop_km2} unit="/km²" grade={METRIC_GRADES.density(city.density_urban_pop_km2)} poolNote={poolNote(t, 'density_urban_pop_km2', city.density_urban_pop_km2)} />
-      <MetricChip locale={t.locale} label={t.giniLabel} value={city.gini_tier} subtext={t.directionalInequality} icon={<Building2 className="h-3.5 w-3.5" />} />
-      <MetricChip locale={t.locale} label={t.medianAgeLabel} value={city.median_age} unit={t.ageUnit} />
+      <MetricChip locale={t.locale} label={t.metroPop} value={millions(city.population_metro)} unit="M" icon={<Users className="h-3.5 w-3.5" />} />
+      {city.density_urban_pop_km2 == null ? (
+        <MetricChip locale={t.locale} label={t.densityLabel} value="—" subtext={t.noRecentFigure} />
+      ) : (
+        <MetricChip locale={t.locale} label={t.densityLabel} value={city.density_urban_pop_km2} unit="/km²" grade={METRIC_GRADES.density(city.density_urban_pop_km2)} poolNote={poolNote(t, 'density_urban_pop_km2', city.density_urban_pop_km2)} />
+      )}
+      <CountryChip t={t} label={t.giniLabel} figure={city.country_figures.gini} format={giniTier} icon={<Building2 className="h-3.5 w-3.5" />} />
+      <CountryChip t={t} label={t.medianAgeLabel} figure={city.country_figures.medianAge} format={(value) => value.toFixed(1)} unit={t.ageUnit} />
     </div>
-    <p className="text-xs leading-relaxed text-[#8f9dac]">{t.estimatesNote}</p>
+    <p className="text-xs leading-relaxed text-[#8f9dac]">
+      {t.metroPop}: {populationSource[city.population_count]}. {t.countrySources}
+    </p>
   </Section>
-
-);
+  );
+};
 
 export const MobilityFormPanel = ({ city, t }: PanelProps) => (
   <Section index={3} title={t.panel3Title}>
@@ -213,13 +258,14 @@ export const PlaceFactPanel = ({ city, isRevealed, showPhoto, t }: PanelProps & 
 export const BonusInsightPanel = ({ city, t }: PanelProps) => (
   <Section index={6} title={t.clueTabBonusInsight}>
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-      <MetricChip
-        locale={t.locale}
+      <CountryChip
+        t={t}
         label={t.gdpLabel}
-        value={(city.gdp_per_capita_ppp / 1000).toFixed(0)}
+        figure={city.country_figures.gdpPerPerson}
+        format={(value) => (value / 1000).toFixed(0)}
         unit="k USD"
         icon={<Landmark className="h-3.5 w-3.5" />}
-        grade={METRIC_GRADES.gdp(city.gdp_per_capita_ppp)} poolNote={poolNote(t, 'gdp_per_capita_ppp', city.gdp_per_capita_ppp)}
+        gradeOf={METRIC_GRADES.gdp}
       />
       <MetricChip
         locale={t.locale}
@@ -228,18 +274,17 @@ export const BonusInsightPanel = ({ city, t }: PanelProps) => (
         icon={<Waves className="h-3.5 w-3.5" />}
         grade={METRIC_GRADES.coastalRisk(city.coastal_flood_risk)}
       />
-      {city.carbon_footprint_tco2e_capita != null && (
-        <MetricChip
-          locale={t.locale}
-          label={t.carbonLabel}
-          value={city.carbon_footprint_tco2e_capita.toFixed(1)}
-          unit="t CO2e"
-          icon={<Flame className="h-3.5 w-3.5" />}
-          grade={METRIC_GRADES.carbonFootprint(city.carbon_footprint_tco2e_capita)} poolNote={poolNote(t, 'carbon_footprint_tco2e_capita', city.carbon_footprint_tco2e_capita)}
-        />
-      )}
+      <CountryChip
+        t={t}
+        label={t.carbonLabel}
+        figure={city.country_figures.co2PerPerson}
+        format={(value) => value.toFixed(value < 1 ? 2 : 1)}
+        unit="t CO₂"
+        icon={<Flame className="h-3.5 w-3.5" />}
+        gradeOf={METRIC_GRADES.carbonFootprint}
+      />
     </div>
-    <p className="text-xs leading-relaxed text-[#8f9dac]">{t.estimatesNote}</p>
+    <p className="text-xs leading-relaxed text-[#8f9dac]">{t.coastalRiskLabel}: {t.estimateNoSource}. {t.countrySources}</p>
     {(city.analogue_current || city.analogue_2050) && (
       <div className="flex flex-col gap-1.5">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -296,7 +341,6 @@ export function BaselineChips({ city, onOpenKoppen, t }: PanelProps & { onOpenKo
         label={t.pm25Label}
         value={city.pm25_annual_ugm3}
         unit="µg/m³"
-        subtext={city.aqi_tier}
         icon={<Wind className="h-3.5 w-3.5" />}
         grade={METRIC_GRADES.pm25(city.pm25_annual_ugm3)} poolNote={poolNote(t, 'pm25_annual_ugm3', city.pm25_annual_ugm3)}
       />

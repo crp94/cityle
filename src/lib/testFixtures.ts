@@ -32,14 +32,12 @@ export function makeCity(overrides: Partial<City> = {}): City {
     monthly_precip_mm: [50, 45, 50, 55, 60, 50, 40, 40, 50, 60, 55, 50],
 
     pm25_annual_ugm3: 10,
-    aqi_tier: 'Good',
     peak_smog_season: 'Winter',
 
     population_metro: 1_000_000,
+    population_count: 'agglomeration',
     density_urban_pop_km2: 3000,
-    gdp_per_capita_ppp: 30000,
-    gini_tier: 'Moderate (0.30-0.40)',
-    median_age: 40,
+    country_figures: {},
 
     transit_active_share_pct: 40,
     tree_canopy_pct: 20,

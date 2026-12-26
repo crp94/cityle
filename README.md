@@ -26,7 +26,7 @@ npm run build
 
 ## City pool
 
-Both Daily and Unlimited use `src/data/curated-cities.json`. The curated pool is hand-authored directly in `src/scripts/buildCuratedCities.ts` — the script reads no other file. Running it re-validates that source and re-derives the fields it computes (the 2050 monthly temperature and rainfall projections):
+Both Daily and Unlimited use `src/data/curated-cities.json`. The city list, texts and the last hand-typed estimates are in `src/scripts/buildCuratedCities.ts`; sourced numbers come from `src/data/climate.json`, `air.json`, `people.json` and `countries.json`, written by the Python scripts in `src/scripts/`, which name each source. Running it joins and checks them:
 
 ```bash
 npm run data:curate
@@ -38,7 +38,7 @@ The curation step is typed against the game's own `City` type, so every enum fie
 
 ## Data status
 
-Cityle is a game, not a scientific dataset. Coordinates and broad profiles are curated for play. Several climate, air-quality, mobility, economy, heat-risk, and 2050 fields in the working dataset are generated or modelled estimates and have not been independently verified city by city.
+Cityle is a game, not a scientific dataset. Coordinates and broad profiles are curated for play. Climate, air quality, city size and country figures have named sources, listed in the game's Help. Mobility, tree cover, heat island, water stress and flood risk are still estimates typed by hand, and the game says so.
 
 References such as IPCC AR6, Köppen–Geiger research, WHO air-quality guidance, UN-Habitat, and GHSL informed the schema and broad ranges. They are not direct per-value provenance. Do not use Cityle data for research, policy, health, investment, or planning decisions.
 

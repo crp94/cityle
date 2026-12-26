@@ -6,19 +6,17 @@ export type Continent =
   | 'South America'
   | 'Oceania';
 
-export type AQITier =
-  | 'Good'
-  | 'Moderate'
-  | 'Unhealthy (Sensitive)'
-  | 'Unhealthy'
-  | 'Very Unhealthy'
-  | 'Hazardous';
+/** `[value, year]`, or missing where there is no figure from 2010 or later. */
+type Figure = [value: number, year: number];
 
-export type GiniTier =
-  | 'Low (<0.30)'
-  | 'Moderate (0.30-0.40)'
-  | 'High (0.40-0.50)'
-  | 'Very High (>0.50)';
+export interface CountryFigures {
+  medianAge?: Figure;
+  /** At purchasing power parity, in 2021 dollars. */
+  gdpPerPerson?: Figure;
+  /** Tonnes of CO2 from fossil fuels and industry. */
+  co2PerPerson?: Figure;
+  gini?: Figure;
+}
 
 export type RiskLevel = 'None (Inland)' | 'Low' | 'Moderate' | 'High' | 'Severe' | 'Extremely High';
 
@@ -91,24 +89,22 @@ export interface City {
   hottest_month_high_2050_range_c?: [number, number];
   climate_sources?: { temp: ClimateSource; rain: ClimateSource; high: ClimateSource };
 
-  // Decarbonization
-  carbon_footprint_tco2e_capita?: number; // tCO2e/capita/year
-
   // 2. Climate Analogues (Current Twin & 2050 Future Analogue)
   analogue_current?: ClimateAnalogue;
   analogue_2050?: ClimateAnalogue;
 
   // 3. Air Quality & Pollution
   pm25_annual_ugm3: number;
-  aqi_tier: AQITier;
   peak_smog_season: string; // e.g. "Winter thermal inversion", "Summer ozone peak", "Spring dust"
 
   // 4. Socio-Economics & Demographics
   population_metro: number;
-  density_urban_pop_km2: number;
-  gdp_per_capita_ppp: number;
-  gini_tier: GiniTier;
-  median_age: number;
+  /** Which count `population_metro` is; see `src/scripts/people/build_people.py`. */
+  population_count: 'agglomeration' | 'dense-city' | 'national';
+  /** Of the UN's dense city. Missing where the UN has no usable record. */
+  density_urban_pop_km2?: number;
+  /** Figures of the whole country: no one publishes them for every city. */
+  country_figures: CountryFigures;
 
   // 5. Form & Mobility
   transit_active_share_pct: number; // % non-private car commuting

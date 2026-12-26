@@ -67,7 +67,7 @@ describe('labels', () => {
   it('exist for every tier, continent and climate class in the data', () => {
     const used = new Set(
       cities.flatMap((city) => [
-        city.continent, city.aqi_tier, city.gini_tier, city.coastal_flood_risk, city.water_stress_2050,
+        city.continent, city.coastal_flood_risk, city.water_stress_2050,
         city.koppen_current.name, city.koppen_2050.name,
       ])
     );
