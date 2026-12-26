@@ -1,5 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { archiveFinishedDaily, getArchiveCompletionMap, getLiveStreak, getPlayerStats, recordDailyResult } from './storage';
+import {
+  archiveFinishedDaily,
+  getArchiveCompletionMap,
+  getLiveStreak,
+  getPlayerStats,
+  getSettings,
+  recordDailyResult,
+  saveSettings,
+} from './storage';
 import type { GameState } from './types';
 
 beforeEach(() => {
@@ -11,6 +19,17 @@ beforeEach(() => {
   };
   vi.stubGlobal('localStorage', localStorage);
   vi.stubGlobal('window', { localStorage });
+});
+
+describe('getSettings', () => {
+  it('gives players from before the climate rules those rules, and keeps their other choices', () => {
+    localStorage.setItem('cityle_settings_v1', JSON.stringify({ difficulty: 'hard', livesMode: true }));
+    expect(getSettings()).toEqual({ difficulty: 'hard', livesMode: true, rules: 'climate' });
+  });
+  it('remembers the classic rules', () => {
+    saveSettings({ ...getSettings(), rules: 'classic' });
+    expect(getSettings().rules).toBe('classic');
+  });
 });
 
 describe('getLiveStreak', () => {

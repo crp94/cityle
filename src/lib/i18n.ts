@@ -162,6 +162,7 @@ export interface Translations {
   welcomePoints: string;
   welcomeClassic: string;
   missionSubtitleClimate: string;
+  missionSubtitlePhoto: string;
   briefingReadClimate: string;
   briefingGuessClimate: string;
   briefingUnlockClimate: string;
@@ -760,6 +761,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     welcomeStripes: 'The stripes show its year: colour is temperature, bars are rain. Each guess tells you how alike the two climates are, and whether the mystery city is warmer, wetter or bigger.',
     welcomePoints: 'You start with 100 points. Each wrong guess takes off 10, and each clue you open costs some too.',
     welcomeClassic: 'Prefer exact distances and directions? Choose the Classic rules under the search box before your first guess.',
+    missionSubtitlePhoto: 'Start from the photo, and match its climate.',
     missionSubtitleClimate: 'Read its year in the stripes, and match its climate.',
     briefingReadClimate: 'Colour is temperature, bars are rain, January first.',
     briefingGuessClimate: 'See how alike the climates are, and if the mystery city is warmer, wetter or bigger.',
@@ -1299,6 +1301,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     welcomeStripes: 'Las franjas muestran su año: el color es la temperatura y las barras, la lluvia. Cada intento te dice cuánto se parecen los dos climas y si la ciudad misteriosa es más cálida, lluviosa o grande.',
     welcomePoints: 'Empiezas con 100 puntos. Cada fallo resta 10, y cada pista que abras también cuesta.',
     welcomeClassic: '¿Prefieres distancias y direcciones exactas? Elige las reglas clásicas bajo el buscador antes del primer intento.',
+    missionSubtitlePhoto: 'Empieza por la foto y acierta su clima.',
     missionSubtitleClimate: 'Lee su año en las franjas y acierta su clima.',
     briefingReadClimate: 'El color es la temperatura y las barras, la lluvia, desde enero.',
     briefingGuessClimate: 'Mira cuánto se parecen los climas y si la ciudad es más cálida, lluviosa o grande.',
@@ -1838,6 +1841,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     welcomeStripes: 'Le strisce mostrano il suo anno: il colore è la temperatura, le barre la pioggia. Ogni tentativo ti dice quanto si somigliano i due climi e se la città misteriosa è più calda, piovosa o grande.',
     welcomePoints: 'Parti da 100 punti. Ogni errore ne toglie 10, e anche ogni indizio che apri ha un costo.',
     welcomeClassic: 'Preferisci distanze e direzioni esatte? Scegli le regole classiche sotto la ricerca prima del primo tentativo.',
+    missionSubtitlePhoto: 'Parti dalla foto e trova il suo clima.',
     missionSubtitleClimate: 'Leggi il suo anno nelle strisce e trova il suo clima.',
     briefingReadClimate: 'Il colore è la temperatura, le barre la pioggia, da gennaio.',
     briefingGuessClimate: 'Guarda quanto si somigliano i climi e se la città è più calda, piovosa o grande.',

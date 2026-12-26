@@ -757,7 +757,7 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
       />
 
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-3 py-4 sm:px-5 sm:py-6">
-        <MissionBriefing rules={rules} t={t} />
+        <MissionBriefing rules={rules} isPhotoMode={isPhotoMode} t={t} />
 
         <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-12 md:gap-5">
           <aside className="order-1 flex flex-col gap-3 md:order-2 md:col-span-5 md:sticky md:top-20">

@@ -4,7 +4,7 @@ import { ChevronDown, Target } from 'lucide-react';
 import { Translations } from '../lib/i18n';
 import type { Rules } from '../lib/types';
 
-export const MissionBriefing = ({ rules, t }: { rules: Rules; t: Translations }) => (
+export const MissionBriefing = ({ rules, isPhotoMode, t }: { rules: Rules; isPhotoMode: boolean; t: Translations }) => (
   <details className="nothing-widget group border-[#3FD17C]/30 bg-[#10141C]/92 p-3">
     <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-2.5">
@@ -16,7 +16,7 @@ export const MissionBriefing = ({ rules, t }: { rules: Rules; t: Translations })
               text-sm (14px), the smallest text on the page, which buried the
               hook. Now the loudest thing here besides the logo. */}
           <p className="text-xl font-bold leading-snug text-[#F4F6F8] sm:text-2xl">{t.missionBriefingTitle}</p>
-          <p className="mt-1 text-xs leading-relaxed text-[#8f9dac] sm:text-sm">{rules === 'climate' ? t.missionSubtitleClimate : t.missionBriefingSubtitle}</p>
+          <p className="mt-1 text-xs leading-relaxed text-[#8f9dac] sm:text-sm">{rules === 'climate' ? (isPhotoMode ? t.missionSubtitlePhoto : t.missionSubtitleClimate) : t.missionBriefingSubtitle}</p>
         </div>
       </div>
       <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#3FD17C]">

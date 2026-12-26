@@ -179,6 +179,15 @@ describe('generateShareText', () => {
     const titles = modes.map(({ mode }) => generateShareText(5, [], true, mode).split('\n')[0]);
     expect(new Set(titles).size).toBe(modes.length);
   });
+
+  it('shows matches and points for a climate game, and no distance', () => {
+    const [target, other] = makeCities(2);
+    const guesses = [evaluateGuess(other, target, 1), evaluateGuess(target, target, 2)];
+    const text = generateShareText(5, guesses, true, 'daily', 6, { target, points: 85 });
+    expect(text.split('\n')[0]).toBe('🏙️ Cityle #5 2/6 · 85/100');
+    expect(text).toMatch(/\d+%/);
+    expect(text).not.toContain('km');
+  });
 });
 
 describe('shouldLoseLife', () => {
