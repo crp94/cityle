@@ -27,6 +27,8 @@ import {
   savePlaylistState,
 } from '../../../lib/storage';
 import { City, Difficulty, GameStats, GuessResult, PlaylistState, RoundProgress } from '../../../lib/types';
+import { playlistText } from '../../../lib/playlistTexts';
+import { cityName } from '../../../lib/placeNames';
 
 const cities = citiesData as City[];
 
@@ -145,7 +147,7 @@ function PlaylistSummary({
         <p className="stamp text-[#3FD17C]">{t.playlistSummaryEyebrow}</p>
         <h2 className="text-3xl font-bold text-[#F4F6F8] sm:text-4xl">{t.marathonSummaryTitle}</h2>
         <p className="max-w-md text-sm leading-relaxed text-[#8f9dac]">
-          {t.playlistSummarySubtitle.replace('{name}', playlist.name)}
+          {t.playlistSummarySubtitle.replace('{name}', playlistText(playlist, t.locale).name)}
         </p>
         <p className="mt-2 text-4xl font-bold text-[#FFB238]">
           {score}
@@ -171,7 +173,7 @@ function PlaylistSummary({
                   <td className="py-2 pr-2">
                     <span className="inline-flex items-center gap-1.5">
                       {city && <span aria-hidden>{getCountryFlag(city.countryCode)}</span>}
-                      <span className="font-semibold text-[#F4F6F8]">{city?.name ?? round.targetCityId}</span>
+                      <span className="font-semibold text-[#F4F6F8]">{city ? cityName(city, t.locale) : round.targetCityId}</span>
                     </span>
                   </td>
                   <td className="py-2 pr-2 text-[#c5ced7]">
@@ -535,7 +537,7 @@ export default function PlaylistPlayPage({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="stamp text-[#FFB238]">{t.playlistPageEyebrow}</p>
-              <h1 className="text-2xl font-bold text-[#F4F6F8] sm:text-3xl">{playlist.name}</h1>
+              <h1 className="text-2xl font-bold text-[#F4F6F8] sm:text-3xl">{playlistText(playlist, locale).name}</h1>
             </div>
             <div className="flex items-center gap-3">
               <Link href="/playlists" className="text-xs font-semibold text-[#3FD17C] hover:text-[#34D67E]">
@@ -546,7 +548,7 @@ export default function PlaylistPlayPage({
               </Link>
             </div>
           </div>
-          <p className="max-w-2xl text-sm leading-relaxed text-[#8f9dac]">{playlist.blurb}</p>
+          <p className="max-w-2xl text-sm leading-relaxed text-[#8f9dac]">{playlistText(playlist, locale).blurb}</p>
           {isReady && !finishedRound && playlistState?.status === 'playing' && currentCity && (
             <div className="mt-1 flex items-center gap-3">
               <span className="stamp text-[#3FD17C]">

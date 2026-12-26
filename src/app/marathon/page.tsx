@@ -29,6 +29,7 @@ import {
   saveMarathonState,
 } from '../../lib/storage';
 import { City, Difficulty, GameStats, GuessResult, MarathonState, RoundProgress } from '../../lib/types';
+import { cityName } from '../../lib/placeNames';
 
 const cities = citiesData as City[];
 const MARATHON_ROUND_COUNT = 5;
@@ -160,7 +161,7 @@ function MarathonSummary({
                   <td className="py-2 pr-2">
                     <span className="inline-flex items-center gap-1.5">
                       {city && <span aria-hidden>{getCountryFlag(city.countryCode)}</span>}
-                      <span className="font-semibold text-[#F4F6F8]">{city?.name ?? round.targetCityId}</span>
+                      <span className="font-semibold text-[#F4F6F8]">{city ? cityName(city, t.locale) : round.targetCityId}</span>
                     </span>
                   </td>
                   <td className="py-2 pr-2 text-[#c5ced7]">
@@ -533,7 +534,7 @@ export default function MarathonPage() {
             locale={locale}
           />
         ) : (
-          <p className="text-sm text-[#8f9dac]">Loading today&apos;s marathon…</p>
+          <p className="text-sm text-[#8f9dac]">{t.marathonLoading}</p>
         )}
       </main>
     </div>

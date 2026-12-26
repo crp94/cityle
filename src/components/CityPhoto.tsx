@@ -2,9 +2,11 @@
 
 import React from 'react';
 import { City } from '../lib/types';
+import { Translations } from '../lib/i18n';
 
 interface CityPhotoProps {
   city: City;
+  t: Translations;
   // When true, suppresses anything that could name the target city before a
   // win: the descriptive image_caption (every one of the 255 captions in the
   // dataset names the city directly, e.g. "Nairobi skyline from Uhuru
@@ -22,9 +24,9 @@ interface CityPhotoProps {
   spoilerSafe?: boolean;
 }
 
-function redactCityName(text: string, cityName: string): string {
+function redactCityName(text: string, cityName: string, replacement: string): string {
   const escaped = cityName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp(escaped, 'gi'), 'this city');
+  return text.replace(new RegExp(escaped, 'gi'), replacement);
 }
 
 /**
@@ -32,11 +34,11 @@ function redactCityName(text: string, cityName: string): string {
  * Most cities in the pool do NOT have an image — this must degrade to rendering
  * nothing at all (never a placeholder image or generic icon) when image_url is absent.
  */
-export const CityPhoto: React.FC<CityPhotoProps> = ({ city, spoilerSafe = false }) => {
+export const CityPhoto: React.FC<CityPhotoProps> = ({ city, t, spoilerSafe = false }) => {
   if (!city.image_url) return null;
 
-  const altText = spoilerSafe ? 'Photo clue — city name hidden until you win' : city.image_caption || city.name;
-  const authorText = spoilerSafe && city.image_author ? redactCityName(city.image_author, city.name) : city.image_author;
+  const altText = spoilerSafe ? t.photoClueAlt : city.image_caption || city.name;
+  const authorText = spoilerSafe && city.image_author ? redactCityName(city.image_author, city.name, t.thisCity) : city.image_author;
 
   return (
     <figure className="nothing-widget flex flex-col overflow-hidden p-0">

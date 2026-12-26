@@ -8,6 +8,7 @@ import { AlmanacCard } from '../../components/AlmanacCard';
 import { getTranslation, Locale, Translations } from '../../lib/i18n';
 import { matchesCity } from '../../lib/citySearch';
 import { City, Continent } from '../../lib/types';
+import { labelText } from '../../lib/labels';
 
 const cities = citiesData as City[];
 
@@ -231,7 +232,7 @@ export default function AlmanacPage() {
               {CONTINENTS.map((continent) => (
                 <FilterChip
                   key={continent}
-                  label={continent}
+                  label={labelText(continent, locale)}
                   active={selectedContinents.has(continent)}
                   onClick={() => setSelectedContinents((prev) => toggleInSet(prev, continent))}
                 />

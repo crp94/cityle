@@ -1,6 +1,26 @@
 export type Locale = 'en' | 'es' | 'it';
 
 export interface Translations {
+  locale: Locale;
+  yearUnit: string;
+  ageUnit: string;
+  photoClueAlt: string;
+  thisCity: string;
+  headerTagline: string;
+  gameModeLabel: string;
+  statisticsLabel: string;
+  marathonLoading: string;
+  atlasTitle: string;
+  atlasHeading: string;
+  atlasIntro: string;
+  atlasCityA: string;
+  atlasCityB: string;
+  atlasSearchFirst: string;
+  atlasSearchSecond: string;
+  atlasSelect: string;
+  atlasChange: string;
+  atlasComparing: string;
+  atlasCompareOthers: string;
   appName: string;
   tagline: string;
   subTagline: string;
@@ -604,6 +624,26 @@ export interface Translations {
 
 export const TRANSLATIONS: Record<Locale, Translations> = {
   en: {
+    locale: 'en',
+    yearUnit: 'yr',
+    ageUnit: 'yr',
+    photoClueAlt: "Photo clue. The city stays hidden until the game ends.",
+    thisCity: "this city",
+    headerTagline: "urban climate deduction",
+    gameModeLabel: "Game mode",
+    statisticsLabel: "Statistics",
+    marathonLoading: "Loading today’s marathon…",
+    atlasTitle: "Cityle Atlas",
+    atlasHeading: "Compare any two cities",
+    atlasIntro: "Pick two cities to see their climate, population, transport and 2050 outlook side by side.",
+    atlasCityA: "City A",
+    atlasCityB: "City B",
+    atlasSearchFirst: "Search for the first city...",
+    atlasSearchSecond: "Search for the second city...",
+    atlasSelect: "select",
+    atlasChange: "Change",
+    atlasComparing: "Comparing {a} and {b}…",
+    atlasCompareOthers: "Compare different cities",
     appName: 'CITYLE',
     tagline: 'URBAN & CLIMATE',
     subTagline: 'CURATED URBAN-CLIMATE DEDUCTION',
@@ -1147,6 +1187,26 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     notesMoreHeading: 'More notes',
   },
   es: {
+    locale: 'es',
+    yearUnit: 'año',
+    ageUnit: 'años',
+    photoClueAlt: "Foto pista. La ciudad queda oculta hasta el final de la partida.",
+    thisCity: "esta ciudad",
+    headerTagline: "deducción de clima urbano",
+    gameModeLabel: "Modo de juego",
+    statisticsLabel: "Estadísticas",
+    marathonLoading: "Cargando el maratón de hoy…",
+    atlasTitle: "Atlas de Cityle",
+    atlasHeading: "Compara dos ciudades",
+    atlasIntro: "Elige dos ciudades para ver juntos su clima, su población, su transporte y su futuro en 2050.",
+    atlasCityA: "Ciudad A",
+    atlasCityB: "Ciudad B",
+    atlasSearchFirst: "Busca la primera ciudad...",
+    atlasSearchSecond: "Busca la segunda ciudad...",
+    atlasSelect: "elegir",
+    atlasChange: "Cambiar",
+    atlasComparing: "Comparando {a} y {b}…",
+    atlasCompareOthers: "Comparar otras ciudades",
     appName: 'CITYLE',
     tagline: 'URBANO Y CLIMA',
     subTagline: 'DEDUCCIÓN URBANA Y CLIMÁTICA CURADA',
@@ -1690,6 +1750,26 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     notesMoreHeading: 'Más notas',
   },
   it: {
+    locale: 'it',
+    yearUnit: 'anno',
+    ageUnit: 'anni',
+    photoClueAlt: "Foto indizio. La città resta nascosta fino alla fine della partita.",
+    thisCity: "questa città",
+    headerTagline: "deduzione di clima urbano",
+    gameModeLabel: "Modalità di gioco",
+    statisticsLabel: "Statistiche",
+    marathonLoading: "Caricamento della maratona di oggi…",
+    atlasTitle: "Atlante di Cityle",
+    atlasHeading: "Confronta due città",
+    atlasIntro: "Scegli due città per vedere fianco a fianco clima, popolazione, trasporti e prospettive al 2050.",
+    atlasCityA: "Città A",
+    atlasCityB: "Città B",
+    atlasSearchFirst: "Cerca la prima città...",
+    atlasSearchSecond: "Cerca la seconda città...",
+    atlasSelect: "scegli",
+    atlasChange: "Cambia",
+    atlasComparing: "Confronto tra {a} e {b}…",
+    atlasCompareOthers: "Confronta altre città",
     appName: 'CITYLE',
     tagline: 'URBANO E CLIMA',
     subTagline: 'DEDUZIONE URBANA E CLIMATICA CURATA',

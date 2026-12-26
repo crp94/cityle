@@ -27,6 +27,8 @@ describe('searchCities', () => {
   it('finds cities by country in Spanish and Italian', () => {
     expect(names('alemania')).toContain('Berlin');
     expect(names('germania')).toContain('Berlin');
+    expect(names('birmania')).toContain('Yangon');
+    expect(names('costa de marfil')).toContain('Abidjan');
   });
   it('only names cities that exist', () => {
     const ids = new Set(cities.map((city) => city.id));

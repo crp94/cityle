@@ -69,12 +69,12 @@ export const Header = ({
         <Image src="/cityle-logo.png" alt="" width={38} height={38} priority className="h-9 w-9 object-contain" />
         <div>
           <span className="sr-only font-mono text-xl font-bold tracking-[-0.08em] text-[#eef1f3] lg:not-sr-only lg:block">{t.appName}</span>
-          <span className="hidden text-[0.68rem] text-[#8f9dac] lg:block">urban climate deduction</span>
+          <span className="hidden text-[0.68rem] text-[#8f9dac] lg:block">{t.headerTagline}</span>
         </div>
       </div>
 
       <select
-        aria-label="Game mode"
+        aria-label={t.gameModeLabel}
         value={mode}
         onChange={(event) => onToggleMode(event.target.value as GameMode)}
         className="mr-auto h-11 min-w-0 max-w-64 flex-1 rounded border border-[#2a3340] bg-[#10151c] px-2 text-base font-semibold text-[#eef1f3] focus:border-[#3FD17C] focus:outline-none lg:hidden"
@@ -87,7 +87,7 @@ export const Header = ({
         <option value="photo">{t.photo}</option>
       </select>
 
-      <nav aria-label="Game mode" className="hidden flex-wrap items-center gap-1.5 lg:flex">
+      <nav aria-label={t.gameModeLabel} className="hidden flex-wrap items-center gap-1.5 lg:flex">
         <div className="flex rounded-md border border-[#2a3340] bg-[#10151c] p-1">
           <button
             onClick={() => onToggleMode('daily')}
@@ -171,7 +171,7 @@ export const Header = ({
           </span>
         )}
         <div className="hidden lg:block"><ExploreMenu t={t} /></div>
-        <label className="sr-only" htmlFor="locale">Language</label>
+        <label className="sr-only" htmlFor="locale">{t.languageLabel}</label>
         <select
           id="locale"
           value={locale}
@@ -182,8 +182,8 @@ export const Header = ({
           <option value="es">ES</option>
           <option value="it">IT</option>
         </select>
-        <button onClick={onOpenStats} aria-label="Statistics" className="icon-button"><BarChart3 className="h-4 w-4" /></button>
-        <span className="hidden lg:block"><button onClick={onOpenHelp} aria-label="How to play and methodology" className="icon-button"><HelpCircle className="h-4 w-4" /></button></span>
+        <button onClick={onOpenStats} aria-label={t.statisticsLabel} className="icon-button"><BarChart3 className="h-4 w-4" /></button>
+        <span className="hidden lg:block"><button onClick={onOpenHelp} aria-label={t.howToPlay} className="icon-button"><HelpCircle className="h-4 w-4" /></button></span>
         <PhoneMenu
           switches={[
             { icon: Swords, label: difficultyHint, isOn: difficulty === 'hard', isLocked: difficultyLocked, onToggle: onToggleDifficulty },

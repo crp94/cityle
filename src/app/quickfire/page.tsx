@@ -9,6 +9,8 @@ import { getTranslation, Locale, Translations } from '../../lib/i18n';
 import { generateQuestion, QuickfireFieldKey, QuickfireQuestion } from '../../lib/quickfireLogic';
 import { getQuickfireBestScore, saveQuickfireBestScore } from '../../lib/storage';
 import { City } from '../../lib/types';
+import { labelText } from '../../lib/labels';
+import { cityName, countryName } from '../../lib/placeNames';
 
 const cities = citiesData as City[];
 
@@ -119,9 +121,9 @@ function QuestionCard({
                 {getCountryFlag(city.countryCode)}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-[#F4F6F8]">{city.name}</span>
+                <span className="block truncate text-sm font-semibold text-[#F4F6F8]">{cityName(city, t.locale)}</span>
                 <span className="block truncate text-xs text-[#8f9dac]">
-                  {city.country} · {city.continent}
+                  {countryName(city, t.locale)} · {labelText(city.continent, t.locale)}
                 </span>
               </span>
               {showCorrectMark && (
@@ -259,7 +261,7 @@ export default function QuickfirePage() {
         // name just the first tied city, matching how the tap feedback only
         // highlights one "the correct answer was X" example.
         const correctCity = question.cities.find((city) => question.correctCityIds.includes(city.id));
-        setAnnouncement(t.quickfireIncorrectAnnounce.replace('{city}', correctCity?.name ?? ''));
+        setAnnouncement(t.quickfireIncorrectAnnounce.replace('{city}', correctCity ? cityName(correctCity, t.locale) : ''));
       }
 
       feedbackTimeoutRef.current = window.setTimeout(() => {

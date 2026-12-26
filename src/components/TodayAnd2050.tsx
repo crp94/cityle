@@ -1,6 +1,8 @@
 import type { Locale, Translations } from '../lib/i18n';
 import type { City } from '../lib/types';
 import { ClimateStripes, StripesLegend } from './ClimateStripes';
+import { analogueName } from '../lib/placeNames';
+import { decimals } from '../lib/labels';
 
 /** The revealed city's year today and as projected for 2050, one above the other. */
 export function TodayAnd2050({ city, locale, t }: { city: City; locale: Locale; t: Translations }) {
@@ -24,7 +26,7 @@ export function TodayAnd2050({ city, locale, t }: { city: City; locale: Locale; 
             <p className="flex flex-wrap justify-between gap-x-3 text-xs text-[#c8d0d8]">
               <strong className="text-[#eef1f3]">{label}</strong>
               <span>
-                {mean.toFixed(1)} °C · {Math.round(annualRain).toLocaleString()} mm {t.annualRainShort} · {koppen}
+                {decimals(mean.toFixed(1), locale)} °C · {Math.round(annualRain).toLocaleString(locale)} mm {t.annualRainShort} · {koppen}
               </span>
             </p>
             <ClimateStripes temps={temps} rain={rain} label={label} isSmall locale={locale} t={t} />
@@ -32,7 +34,7 @@ export function TodayAnd2050({ city, locale, t }: { city: City; locale: Locale; 
         );
       })}
       <p className="text-xs leading-relaxed text-[#aab6c2]">
-        {city.analogue_2050 && `${t.twin2050.replace('{city}', city.analogue_2050.cityName)} `}
+        {city.analogue_2050 && `${t.twin2050.replace('{city}', analogueName(city.analogue_2050, locale))} `}
         {t.futureEstimatesDisclaimer.split(':')[0]}.
       </p>
     </section>

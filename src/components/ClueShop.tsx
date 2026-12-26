@@ -15,6 +15,7 @@ import {
 } from './CluePanels';
 import { KoppenModal } from './KoppenModal';
 import { UrbanSprawlMap } from './UrbanSprawlMap';
+import { useCityTexts } from '../lib/cityTexts';
 
 interface ClueShopProps {
   city: City;
@@ -37,6 +38,7 @@ export function ClueShop({ city, openClues, onOpenClue, isHard, isPhotoMode, isR
   const isOpen = (clue: PaidClue) => isRevealed || openClues.includes(clue);
   const shown = selected && isOpen(selected) ? selected : undefined;
 
+  const texts = useCityTexts(city, locale);
   const labels: Record<PaidClue, string> = {
     climateAir: t.clueClimateNumbers,
     builtUpMap: t.clueBuiltUpMap,
@@ -55,7 +57,7 @@ export function ClueShop({ city, openClues, onOpenClue, isHard, isPhotoMode, isR
       </>
     ),
     builtUpMap: () => <UrbanSprawlMap key={city.id} city={city} isUnlocked guessCount={guessCount} t={t} />,
-    riddle: () => <p className="nothing-widget p-4 text-sm leading-relaxed text-[#d4dbe1]">{city.cryptic_clue}</p>,
+    riddle: () => <p className="nothing-widget p-4 text-sm leading-relaxed text-[#d4dbe1]">{texts.riddle}</p>,
     place: () => <PlaceFactPanel city={city} isRevealed={isRevealed} showPhoto={!isPhotoMode} t={t} />,
     peopleEconomy: () => <PeopleEconomyPanel city={city} t={t} />,
     mobilityForm: () => <MobilityFormPanel city={city} t={t} />,

@@ -9,6 +9,7 @@ import { SearchInput } from '../../components/SearchInput';
 import { getCountryFlag } from '../../lib/geo';
 import { getTranslation, Locale, Translations } from '../../lib/i18n';
 import { City } from '../../lib/types';
+import { cityName, countryName } from '../../lib/placeNames';
 
 const cities = citiesData as City[];
 
@@ -64,7 +65,7 @@ function CitySlot({
   // overridden via a derived `t` rather than by forking the component:
   // searchPlaceholder (per-slot) and the "⏎ GUESSES" hint label.
   const slotT = useMemo(
-    () => ({ ...t, searchPlaceholder: placeholder, guesses: 'select' }),
+    () => ({ ...t, searchPlaceholder: placeholder, guesses: t.atlasSelect }),
     [t, placeholder]
   );
 
@@ -76,8 +77,8 @@ function CitySlot({
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="text-2xl leading-none">{getCountryFlag(city.countryCode)}</span>
             <div className="min-w-0">
-              <div className="truncate font-semibold text-[#F4F6F8]">{city.name}</div>
-              <div className="truncate text-xs text-[#8f9dac]">{city.country}</div>
+              <div className="truncate font-semibold text-[#F4F6F8]">{cityName(city, t.locale)}</div>
+              <div className="truncate text-xs text-[#8f9dac]">{countryName(city, t.locale)}</div>
             </div>
           </div>
           <button
@@ -85,7 +86,7 @@ function CitySlot({
             onClick={onClear}
             className="shrink-0 text-xs font-semibold text-[#3FD17C] hover:text-[#34D67E]"
           >
-            Change
+            {t.atlasChange}
           </button>
         </div>
       ) : (
@@ -137,38 +138,37 @@ function AtlasPickerPageContent() {
           <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#3FD17C]/40 bg-[#3FD17C]/10 text-[#3FD17C]">
             <GitCompare className="h-5 w-5" />
           </span>
-          <span className="stamp text-[#3FD17C]">Cityle Atlas</span>
-          <h1 className="text-2xl font-bold text-[#F4F6F8] sm:text-3xl">Compare any two cities</h1>
+          <span className="stamp text-[#3FD17C]">{t.atlasTitle}</span>
+          <h1 className="text-2xl font-bold text-[#F4F6F8] sm:text-3xl">{t.atlasHeading}</h1>
           <p className="max-w-md text-sm leading-relaxed text-[#8f9dac]">
-            Pick two cities from the full pool to see them side by side — climate, population, mobility, and 2050
-            outlook.
+            {t.atlasIntro}
           </p>
         </header>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <CitySlot
-            slotLabel="City A"
+            slotLabel={t.atlasCityA}
             city={cityA}
             onSelect={setCityA}
             onClear={() => setCityA(null)}
             t={t}
-            placeholder="Search for the first city..."
+            placeholder={t.atlasSearchFirst}
             excludeId={cityB?.id}
           />
           <CitySlot
-            slotLabel="City B"
+            slotLabel={t.atlasCityB}
             city={cityB}
             onSelect={setCityB}
             onClear={() => setCityB(null)}
             t={t}
-            placeholder="Search for the second city..."
+            placeholder={t.atlasSearchSecond}
             excludeId={cityA?.id}
           />
         </div>
 
         {cityA && cityB && (
           <p role="status" aria-live="polite" className="text-center text-xs text-[#8f9dac]">
-            Comparing {cityA.name} and {cityB.name}…
+            {t.atlasComparing.replace('{a}', cityName(cityA, locale)).replace('{b}', cityName(cityB, locale))}
           </p>
         )}
 

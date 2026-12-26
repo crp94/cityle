@@ -10,6 +10,7 @@ import worldData from '../data/worldMapData.json';
 import { geoRobinson } from 'd3-geo-projection';
 import { Globe } from 'lucide-react';
 import { distanceBandText } from './ClimateGuesses';
+import { cityName, countryName } from '../lib/placeNames';
 
 interface RobinsonMapProps {
   guesses: GuessResult[];
@@ -287,7 +288,7 @@ export const RobinsonMap: React.FC<RobinsonMapProps> = ({
                 fontFamily="Space Mono, monospace"
                 className="drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
               >
-                ★ {targetCity?.name.toUpperCase()}
+                ★ {targetCity && cityName(targetCity, t.locale).toUpperCase()}
               </text>
             </g>
           )}
@@ -298,8 +299,8 @@ export const RobinsonMap: React.FC<RobinsonMapProps> = ({
           <div className="absolute bottom-2 left-2 right-2 p-1.5 rounded bg-[#10141C]/95 border border-[#2a3340] text-[0.65rem] mono text-[#F4F6F8] flex items-center justify-between shadow-xl backdrop-blur-xs animate-fadeIn">
             <div className="flex items-center gap-1.5 truncate">
               <span>{getCountryFlag(hoveredGuess.city.countryCode)}</span>
-              <strong className="text-[#34D67E]">{hoveredGuess.city.name}</strong>
-              <span className="text-[#7d8b99]">({hoveredGuess.city.country})</span>
+              <strong className="text-[#34D67E]">{cityName(hoveredGuess.city, t.locale)}</strong>
+              <span className="text-[#7d8b99]">({countryName(hoveredGuess.city, t.locale)})</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="text-[#FFB238]">

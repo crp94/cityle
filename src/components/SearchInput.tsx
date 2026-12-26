@@ -6,6 +6,7 @@ import { Translations } from '../lib/i18n';
 import { getCountryFlag } from '../lib/geo';
 import { searchCities } from '../lib/citySearch';
 import { Search, CornerDownLeft } from 'lucide-react';
+import { cityName, countryName } from '../lib/placeNames';
 
 interface SearchInputProps {
   cities: City[];
@@ -165,10 +166,10 @@ export const SearchInput: React.FC<SearchInputProps> = ({
                     </span>
                     <div>
                       <span className="font-semibold text-sm text-[#F4F6F8]">
-                        {city.name}
+                        {cityName(city, t.locale)}
                       </span>
                       <span className="text-xs text-[#7d8b99] ml-1.5">
-                        {city.country}
+                        {countryName(city, t.locale)}
                       </span>
                     </div>
                   </div>

@@ -1,4 +1,5 @@
-import type { City } from './types';
+import type { Locale } from './i18n';
+import type { City, ClimateAnalogue } from './types';
 
 /** Spanish and Italian names, listed only where they differ from the English one. */
 const CITY_NAMES: Record<'es' | 'it', Record<string, string>> = {
@@ -30,6 +31,9 @@ const CITY_NAMES: Record<'es' | 'it', Record<string, string>> = {
     'belgrade-rs': 'Belgrado', 'chisinau-md': 'Chisináu', 'nizhny-novgorod-ru': 'Nizhni Nóvgorod',
     'vilnius-lt': 'Vilna', 'tallinn-ee': 'Tallin', 'astrakhan-ru': 'Astracán', 'quebec-city-ca': 'Quebec',
     'montreal-ca': 'Montreal', 'dakar-sn': 'Dakar', 'casablanca-ma': 'Casablanca',
+    'rio-de-janeiro-br': 'Río de Janeiro', 'brasilia-br': 'Brasilia', 'kinshasa-cd': 'Kinsasa', 'mysuru-in': 'Mysore',
+    'zamboanga-city-ph': 'Zamboanga', 'abuja-ng': 'Abuya', 'ibadan-ng': 'Ibadán', 'barnaul-ru': 'Barnaúl',
+    'ulan-ude-ru': 'Ulán-Udé', 'kashgar-cn': 'Kasgar',
   },
   it: {
     'barcelona-es': 'Barcellona', 'london-gb': 'Londra', 'paris-fr': 'Parigi', 'berlin-de': 'Berlino',
@@ -49,6 +53,7 @@ const CITY_NAMES: Record<'es' | 'it', Record<string, string>> = {
     'kyiv-ua': 'Kiev', 'lviv-ua': 'Leopoli', 'prague-cz': 'Praga', 'belgrade-rs': 'Belgrado',
     'nizhny-novgorod-ru': 'Nižnij Novgorod', 'astrakhan-ru': "Astrachan'", 'zaragoza-es': 'Saragozza',
     'quebec-city-ca': 'Québec', 'san-juan-pr': 'San Juan', 'kinshasa-cd': 'Kinshasa', 'tashkent-uz': 'Tashkent',
+    'brasilia-br': 'Brasilia', 'mysuru-in': 'Mysore', 'zamboanga-city-ph': 'Zamboanga',
   },
 };
 
@@ -81,10 +86,39 @@ export function searchableNames(city: Pick<City, 'id' | 'name'>): string[] {
   return [...new Set([city.name, ...translated, ...(OTHER_NAMES[city.id] ?? [])])];
 }
 
-const countryNames = LOCALES.map((locale) => new Intl.DisplayNames([locale], { type: 'region' }));
+const countryNames = {
+  es: new Intl.DisplayNames(['es'], { type: 'region' }),
+  it: new Intl.DisplayNames(['it'], { type: 'region' }),
+};
+
+export function cityName(city: Pick<City, 'id' | 'name'>, locale: Locale): string {
+  return locale === 'en' ? city.name : CITY_NAMES[locale][city.id] ?? city.name;
+}
+
+/** Where the standard name is too official or not the usual one. */
+const COUNTRY_NAMES: Record<'es' | 'it', Record<string, string>> = {
+  es: { HK: 'Hong Kong', CI: 'Costa de Marfil', MM: 'Myanmar' },
+  it: { HK: 'Hong Kong', CD: 'Repubblica Democratica del Congo', MM: 'Myanmar' },
+};
+
+export function countryName(city: Pick<City, 'country' | 'countryCode'>, locale: Locale): string {
+  return locale === 'en' ? city.country : COUNTRY_NAMES[locale][city.countryCode] ?? countryNames[locale].of(city.countryCode) ?? city.country;
+}
+
+/** A climate twin is stored without its id, but ids are made from the English name and the country. */
+export function analogueName(twin: Pick<ClimateAnalogue, 'cityName' | 'countryCode'>, locale: Locale): string {
+  if (locale === 'en') return twin.cityName;
+  // Some ids dropped the accented letters, others only their accents.
+  const plain = twin.cityName.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const ids = [twin.cityName, plain].map(
+    (name) => `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${twin.countryCode.toLowerCase()}`
+  );
+  return ids.map((id) => CITY_NAMES[locale][id]).find(Boolean) ?? twin.cityName;
+}
 
 export function searchableCountryNames(city: Pick<City, 'country' | 'countryCode'>): string[] {
-  return [city.country, ...countryNames.map((names) => names.of(city.countryCode) ?? '')];
+  const standard = LOCALES.map((locale) => countryNames[locale].of(city.countryCode) ?? '');
+  return [city.country, ...standard, ...LOCALES.map((locale) => countryName(city, locale))];
 }
 
 /** Ids used above, so that a test can catch a misspelt one. */

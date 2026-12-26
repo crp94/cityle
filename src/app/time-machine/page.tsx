@@ -12,6 +12,8 @@ import { getCountryFlag } from '../../lib/geo';
 import { getTranslation, Locale, Translations } from '../../lib/i18n';
 import { buildSyntheticFutureTarget, getRandomTimeMachineTarget } from '../../lib/timeMachineLogic';
 import { City, GuessResult } from '../../lib/types';
+import { labelText } from '../../lib/labels';
+import { cityName, countryName } from '../../lib/placeNames';
 
 const cities = citiesData as City[];
 const MAX_GUESSES = 6;
@@ -93,10 +95,10 @@ function TimeMachineReveal({
 
       <p className="mt-4 stamp text-[0.62rem] text-[#8f9dac]">{t.timeMachineRevealIntro}</p>
       <p className="mt-1 text-lg font-semibold text-[#F4F6F8]">
-        {getCountryFlag(realTarget.countryCode)} {realTarget.name}
+        {getCountryFlag(realTarget.countryCode)} {cityName(realTarget, t.locale)}
       </p>
       <p className="mt-1 text-sm text-[#9aa7b3]">
-        {realTarget.country} · {realTarget.continent} ·{' '}
+        {countryName(realTarget, t.locale)} · {labelText(realTarget.continent, t.locale)} ·{' '}
         {won ? t.solvedInGuesses.replace('{n}', String(guesses.length)) : t.completedAttempts.replace('{n}', String(guesses.length))}
       </p>
 
@@ -234,18 +236,21 @@ export default function TimeMachinePage() {
 
               <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <MetricChip
+                  locale={t.locale}
                   label={t.koppen2050Label}
                   value={syntheticTarget.koppen_current.code}
                   subtext={syntheticTarget.koppen_current.name}
                   icon={<Clock4 className="h-3.5 w-3.5" />}
                 />
                 <MetricChip
+                  locale={t.locale}
                   label={t.timeMachineProjectedTempLabel}
                   value={syntheticTarget.temp_mean_annual_c.toFixed(1)}
                   unit="°C"
                   icon={<Thermometer className="h-3.5 w-3.5" />}
                 />
                 <MetricChip
+                  locale={t.locale}
                   label={t.rainShiftLabel}
                   value={rainShiftValue}
                   unit="%"

@@ -58,6 +58,7 @@ import {
   saveUnlimitedState,
 } from '../lib/storage';
 import { City, Difficulty, GameMode, GameState, GameStats, GameStatus, GuessResult, Rules } from '../lib/types';
+import { cityName } from '../lib/placeNames';
 
 const cities = citiesData as City[];
 const MAX_GUESSES = 6;
@@ -793,19 +794,19 @@ export function GameApp({ forcedMode, challengeTargetCity, initialDailyNumber }:
               {rules === 'climate' && (
                 <div className="mb-3 flex flex-col gap-1.5">
                   {isPhotoMode ? (
-                    <CityPhoto city={targetCity} spoilerSafe />
+                    <CityPhoto city={targetCity} spoilerSafe t={t} />
                   ) : (
                     <>
                       <div className="flex flex-wrap items-center justify-between gap-x-3">
                         <h3 className="text-sm font-semibold text-[#eef1f3]">
-                          {status === 'playing' ? t.mysteryYear : targetCity.name}
+                          {status === 'playing' ? t.mysteryYear : cityName(targetCity, locale)}
                         </h3>
                         <StripesLegend t={t} />
                       </div>
                       <ClimateStripes
                         temps={targetCity.monthly_temps_c}
                         rain={targetCity.monthly_precip_mm}
-                        label={status === 'playing' ? t.mysteryYear : targetCity.name}
+                        label={status === 'playing' ? t.mysteryYear : cityName(targetCity, locale)}
                         locale={locale}
                         t={t}
                       />

@@ -14,6 +14,9 @@ import { City, GameMode, GuessResult, Rules } from '../../lib/types';
 import { useDialogA11y } from '../../lib/useDialogA11y';
 import { RobinsonMap } from '../RobinsonMap';
 import { TodayAnd2050 } from '../TodayAnd2050';
+import { useCityTexts } from '../../lib/cityTexts';
+import { decimals, labelText } from '../../lib/labels';
+import { cityName, countryName } from '../../lib/placeNames';
 
 type ShareStatus = 'idle' | 'copied' | 'shared' | 'error';
 
@@ -93,6 +96,7 @@ export const VictoryModal = ({
   // `guesses[].city.id` and `targetCity.id` are already real, ordered city
   // ids straight from props — no additional data needed from GameApp to
   // build either link (see resultEncoding.ts / challengeCode.ts formats).
+  const texts = useCityTexts(targetCity, locale);
   const resultEncoded = useMemo(
     () =>
       encodeResult(
@@ -231,11 +235,11 @@ export const VictoryModal = ({
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#c8d0d8] sm:text-base">{ladderSubline}</p>
           <p className="mt-3 text-lg font-semibold text-[#F4F6F8]">
-            {getCountryFlag(targetCity.countryCode)} {targetCity.name}
+            {getCountryFlag(targetCity.countryCode)} {cityName(targetCity, locale)}
             {rules === 'climate' && won && <span className="text-[#3FD17C]"> · {t.pointsCount.replace('{n}', String(points))}</span>}
           </p>
           <p className="mt-1 text-sm text-[#9aa7b3]">
-            {targetCity.country} · {targetCity.continent} · {won ? t.solvedInGuesses.replace('{n}', String(guesses.length)) : t.completedAttempts.replace('{n}', String(guesses.length))}
+            {countryName(targetCity, locale)} · {labelText(targetCity.continent, locale)} · {won ? t.solvedInGuesses.replace('{n}', String(guesses.length)) : t.completedAttempts.replace('{n}', String(guesses.length))}
           </p>
         </div>
 
@@ -248,14 +252,14 @@ export const VictoryModal = ({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={targetCity.image_url}
-                alt={targetCity.image_caption || targetCity.name}
+                alt={texts.caption || cityName(targetCity, locale)}
                 loading="lazy"
                 className="h-48 w-full object-cover sm:h-56"
               />
             </div>
-            {(targetCity.image_caption || targetCity.image_author) && (
+            {(texts.caption || targetCity.image_author) && (
               <div className="mt-1.5 space-y-0.5 text-[0.68rem] leading-snug text-[#8f9dac]">
-                {targetCity.image_caption && <p>{targetCity.image_caption}</p>}
+                {texts.caption && <p>{texts.caption}</p>}
                 {targetCity.image_author && (
                   <p className="text-[#6d7a86]">
                     {t.photoCreditLabel} {[targetCity.image_author, targetCity.image_license].filter(Boolean).join(' · ')}
@@ -268,9 +272,9 @@ export const VictoryModal = ({
 
         <div className="rounded-md border border-[#FFB238]/25 bg-[#FFB238]/7 p-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-[#FFB238]">{t.planningFact}</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#d6dce1]">{targetCity.urban_fact}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#d6dce1]">{texts.fact}</p>
           <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[#FFB238]">{t.educationalDebrief}</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#d6dce1]">{targetCity.educational_debrief}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#d6dce1]">{texts.debrief}</p>
         </div>
 
         <div className="rounded-md border border-[#3FD17C]/25 bg-[#3FD17C]/7 p-3">
@@ -286,8 +290,8 @@ export const VictoryModal = ({
 
         <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
           <div className="result-stat"><span>{t.statClimate}</span><strong>{targetCity.koppen_current.code}</strong></div>
-          <div className="result-stat"><span>{t.statMeanTemp}</span><strong>{targetCity.temp_mean_annual_c.toFixed(1)}°C</strong></div>
-          <div className="result-stat"><span>{t.statMetro}</span><strong>{(targetCity.population_metro / 1_000_000).toFixed(1)}M</strong></div>
+          <div className="result-stat"><span>{t.statMeanTemp}</span><strong>{decimals(targetCity.temp_mean_annual_c.toFixed(1), locale)}°C</strong></div>
+          <div className="result-stat"><span>{t.statMetro}</span><strong>{decimals((targetCity.population_metro / 1_000_000).toFixed(1), locale)}M</strong></div>
           <div className="result-stat"><span>{t.statElevation}</span><strong>{targetCity.elevation_m}m</strong></div>
         </div>
 
