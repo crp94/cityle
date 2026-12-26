@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
       { source: '/:path((?!(?:en|es|it)(?:/|$)|_next/|_vercel/).*)', destination: '/en/:path' },
     ];
   },
+  async headers() {
+    return [
+      { source: '/fonts/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    ];
+  },
   async redirects() {
     return [
       { source: '/en', destination: '/', permanent: true },
