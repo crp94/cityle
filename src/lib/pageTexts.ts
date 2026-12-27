@@ -2,7 +2,7 @@ import type { Locale } from './i18n';
 
 /** Texts that only the server renders: titles, shared pages and preview images. Kept out of the browser's code. */
 const en = {
-  siteDescription: 'Identify a curated global city in six guesses using progressive climate, population, urban-form, and map clues.',
+  siteDescription: 'Find a city of the world in six guesses, with clues about its climate, population, urban form and map. A new city every day.',
   almanacTitle: 'City Almanac — Browse All 255 Cities | Cityle',
   almanacDescription:
     'Browse the full curated pool of 255 Cityle cities — photo, flag, and Köppen climate class for every one, filterable by continent, climate group, and population tier. No spoilers, no stats.',
@@ -100,7 +100,7 @@ const en = {
 export type PageTexts = typeof en;
 
 const es: PageTexts = {
-  siteDescription: 'Encuentra una ciudad del mundo en seis intentos con pistas sobre su clima, su población, su forma urbana y su mapa.',
+  siteDescription: 'Encuentra una ciudad del mundo en seis intentos con pistas sobre su clima, su población, su forma urbana y su mapa. Cada día, una ciudad nueva.',
   almanacTitle: 'Almanaque de ciudades — Las 255 ciudades | Cityle',
   almanacDescription:
     'Explora las 255 ciudades de Cityle: foto, bandera y clima de Köppen de cada una, con filtros por continente, grupo climático y población. Sin destripes ni estadísticas.',
@@ -195,7 +195,7 @@ const es: PageTexts = {
 };
 
 const it: PageTexts = {
-  siteDescription: 'Trova una città del mondo in sei tentativi con indizi su clima, popolazione, forma urbana e mappa.',
+  siteDescription: 'Trova una città del mondo in sei tentativi con indizi su clima, popolazione, forma urbana e mappa. Ogni giorno una città nuova.',
   almanacTitle: 'Almanacco delle città — Tutte le 255 città | Cityle',
   almanacDescription:
     'Esplora le 255 città di Cityle: foto, bandiera e clima di Köppen di ognuna, con filtri per continente, gruppo climatico e popolazione. Niente spoiler, niente statistiche.',

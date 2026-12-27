@@ -313,6 +313,7 @@ export interface Translations {
   futureEstimatesDisclaimer: string;
   footerTagline: string;
   madeByLabel: string;
+  moreGamesLabel: string;
   methodologySources: string;
   guessMap: string;
   cluesFraction: string;
@@ -640,7 +641,7 @@ export interface Translations {
 export const TRANSLATIONS: Record<Locale, Translations> = {
   en: {
     locale: 'en',
-    siteTitle: 'Cityle — Urban Climate Deduction',
+    siteTitle: 'Cityle — Guess the city from its climate',
     playCityle: 'Play Cityle',
     challengeShareText: 'Think you can find this city faster than me?',
     notesLanguageNote: '',
@@ -951,6 +952,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     futureEstimatesDisclaimer: 'Projections for 2041–2070 if emissions stay high (SSP3-7.0): the middle of five climate models, with the lowest and highest below.',
     footerTagline: 'CITYLE · a curated urban-climate deduction game',
     madeByLabel: 'Made by',
+    moreGamesLabel: 'More daily games',
     methodologySources: 'Methodology & sources',
     guessMap: 'Guess map',
     cluesFraction: 'Clues',
@@ -1529,6 +1531,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     futureEstimatesDisclaimer: 'Proyecciones para 2041–2070 si las emisiones siguen altas (SSP3-7.0): el valor central de cinco modelos climáticos, con el más bajo y el más alto debajo.',
     footerTagline: 'CITYLE · juego de deducción urbana y climática curado',
     madeByLabel: 'Hecho por',
+    moreGamesLabel: 'Más juegos diarios',
     methodologySources: 'Metodología y fuentes',
     guessMap: 'Mapa de intentos',
     cluesFraction: 'Pistas',
@@ -2107,6 +2110,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     futureEstimatesDisclaimer: 'Proiezioni per il 2041–2070 se le emissioni restano alte (SSP3-7.0): il valore centrale di cinque modelli climatici, con il più basso e il più alto sotto.',
     footerTagline: 'CITYLE · gioco di deduzione urbana e climatica curato',
     madeByLabel: 'Creato da',
+    moreGamesLabel: 'Altri giochi quotidiani',
     methodologySources: 'Metodologia e fonti',
     guessMap: 'Mappa tentativi',
     cluesFraction: 'Indizi',

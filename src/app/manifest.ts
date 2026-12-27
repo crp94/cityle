@@ -6,10 +6,10 @@ import type { MetadataRoute } from 'next';
 // wiring needed elsewhere.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Cityle — Urban Climate Deduction',
+    name: 'Cityle — Guess the city from its climate',
     short_name: 'Cityle',
     description:
-      'Identify a curated global city in six guesses using progressive climate, population, urban-form, and map clues.',
+      'Find a city of the world in six guesses, with clues about its climate, population, urban form and map. A new city every day.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0A0C10',

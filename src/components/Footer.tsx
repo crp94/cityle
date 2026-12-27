@@ -8,9 +8,17 @@ import { useLocale } from '@/lib/useLocale';
 
 const CREDIT_URL = 'https://carlosrodriguezpardo.es/';
 const CREDIT_NAME = 'Carlos Rodríguez-Pardo';
+const OTHER_GAMES = [
+  { name: 'Architectle', href: 'https://architectle.carlosrodriguezpardo.es' },
+  { name: 'Partido a Partido', href: 'https://atletixi.carlosrodriguezpardo.es' },
+  { name: 'Climatle', href: 'https://climatle.carlosrodriguezpardo.es' },
+  { name: 'GeoFauna', href: 'https://geofauna.carlosrodriguezpardo.es' },
+  { name: 'P-hackle', href: 'https://phackle.carlosrodriguezpardo.es' },
+  { name: 'Tileable', href: 'https://tileable.carlosrodriguezpardo.es' },
+];
 const LANGUAGE_NAMES = { en: 'English', es: 'Español', it: 'Italiano' };
 
-/** On every page: the credit line, and this page in the other languages. */
+/** On every page: the credit line, the author's other games, and this page in the other languages. */
 export default function Footer() {
   const pathname = usePathname();
   const locale = useLocale();
@@ -28,6 +36,18 @@ export default function Footer() {
         >
           {CREDIT_NAME}
         </a>
+      </p>
+      <p className="mt-1 flex flex-wrap justify-center gap-x-3 px-4">
+        <span className="py-1">{t.moreGamesLabel}</span>
+        {OTHER_GAMES.map((game) => (
+          <a
+            key={game.href}
+            href={game.href}
+            className="py-1 underline underline-offset-4 transition-colors hover:text-[#c5ced7]"
+          >
+            {game.name}
+          </a>
+        ))}
       </p>
       <nav aria-label={t.languageLabel} className="mt-1 flex justify-center gap-1">
         {LOCALES.map((other) => (
