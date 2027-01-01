@@ -14,6 +14,7 @@ const OTHER_GAMES = [
   { name: 'Climatle', href: 'https://climatle.carlosrodriguezpardo.es' },
   { name: 'GeoFauna', href: 'https://geofauna.carlosrodriguezpardo.es' },
   { name: 'P-hackle', href: 'https://phackle.carlosrodriguezpardo.es' },
+  { name: 'Slice', href: 'https://slice.carlosrodriguezpardo.es' },
   { name: 'Tileable', href: 'https://tileable.carlosrodriguezpardo.es' },
 ];
 const LANGUAGE_NAMES = { en: 'English', es: 'Español', it: 'Italiano' };
